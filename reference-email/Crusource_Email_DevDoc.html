@@ -1,0 +1,1685 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crusource Email Notification Developer Document</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #ff7700;
+      --orange-dark: #9c4409;
+      --orange-soft: #fff2e6;
+      --cream: #fffaf5;
+      --paper: #ffffff;
+      --ink: #272727;
+      --muted: #686868;
+      --line: #dddddd;
+      --line-soft: #eeeeee;
+      --callout: #fff8f2;
+      --shadow: 0 18px 48px rgba(92, 48, 13, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 4%, rgba(255, 119, 0, 0.10), transparent 26rem),
+        linear-gradient(180deg, #fff7ef 0, var(--cream) 30rem, #fffdfb 100%);
+      font-family: Inter, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+    code {
+      padding: 0.16rem 0.42rem;
+      border: 1px solid #f1d7c0;
+      border-radius: 0.38rem;
+      color: #823b08;
+      background: #fff9f4;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88em;
+      overflow-wrap: anywhere;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 4.5rem max(1.25rem, calc((100vw - 1240px) / 2)) 3.5rem;
+      color: #ffffff;
+      background: #2d211a;
+    }
+    .hero::after {
+      position: absolute;
+      right: -7rem;
+      bottom: -13rem;
+      width: 34rem;
+      height: 34rem;
+      border: 5rem solid rgba(255, 119, 0, 0.18);
+      border-radius: 50%;
+      content: "";
+    }
+    .eyebrow {
+      margin: 0 0 0.65rem;
+      color: #ffb36d;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(2.25rem, 5vw, 4.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 1.2rem 0 0;
+      color: #e7ddd6;
+      font-size: 1.04rem;
+    }
+    .stats {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    .stat {
+      min-width: 130px;
+      padding: 0.72rem 0.92rem;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 0.8rem;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(5px);
+    }
+    .stat strong { display: block; color: #ffffff; font-size: 1.35rem; line-height: 1.2; }
+    .stat span { color: #cfbfb4; font-size: 0.76rem; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 2rem;
+      width: min(1240px, calc(100% - 2.5rem));
+      margin: 2rem auto 5rem;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 1.25rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: rgba(255,255,255,0.92);
+      box-shadow: var(--shadow);
+    }
+    .sidebar label {
+      display: block;
+      margin: 0 0 0.4rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .search {
+      width: 100%;
+      padding: 0.72rem 0.78rem;
+      border: 1px solid var(--line);
+      border-radius: 0.65rem;
+      outline: none;
+      color: var(--ink);
+      background: var(--cream);
+      font: inherit;
+      font-size: 0.85rem;
+    }
+    .search:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,119,0,0.12); }
+    .nav-title {
+      margin: 1.2rem 0 0.4rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .sidebar nav { display: grid; gap: 0.2rem; }
+    .sidebar nav a {
+      padding: 0.52rem 0.6rem;
+      border-radius: 0.52rem;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .sidebar nav a:hover { color: var(--orange-dark); background: var(--orange-soft); }
+    .sidebar-note {
+      margin: 1rem 0 0;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    main { min-width: 0; }
+    .overview {
+      padding: clamp(1.35rem, 3vw, 2.2rem);
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .overview h2, .module-heading h2 { margin: 0; letter-spacing: -0.025em; }
+    .overview > p { margin: 0.65rem 0 0; color: var(--muted); }
+    .contract-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.25rem;
+    }
+    .contract {
+      padding: 1rem;
+      border: 1px solid var(--line-soft);
+      border-radius: 0.75rem;
+      background: #fffdfb;
+    }
+    .contract strong { display: block; margin-bottom: 0.2rem; font-size: 0.85rem; }
+    .contract span { color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+    .notice {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-left: 4px solid var(--orange);
+      border-radius: 0 0.65rem 0.65rem 0;
+      color: #6f3b13;
+      background: var(--callout);
+      font-size: 0.82rem;
+    }
+
+    .module { margin-top: 3rem; scroll-margin-top: 1.5rem; }
+    .module-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid #d66a17;
+    }
+    .module-heading p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.85rem; }
+    .count {
+      flex: none;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      color: var(--orange-dark);
+      background: var(--orange-soft);
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .template-card {
+      margin-top: 1rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--paper);
+      box-shadow: 0 10px 30px rgba(92, 48, 13, 0.05);
+      scroll-margin-top: 1rem;
+    }
+    .template-card[hidden], .module[hidden] { display: none; }
+    .card-head { padding: 1.2rem 1.3rem; border-bottom: 1px solid var(--line-soft); }
+    .card-kicker {
+      margin: 0 0 0.3rem;
+      color: var(--orange-dark);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+    .card-title-row { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+    .card-head h3 { margin: 0; font-size: 1.15rem; line-height: 1.35; letter-spacing: -0.018em; }
+    .source-link {
+      flex: none;
+      padding: 0.48rem 0.68rem;
+      border: 1px solid #f0c49e;
+      border-radius: 0.55rem;
+      color: var(--orange-dark);
+      background: var(--orange-soft);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .source-link:hover { border-color: var(--orange); }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1.25rem;
+      margin-top: 1rem;
+    }
+    .meta { min-width: 0; }
+    .meta-label {
+      display: block;
+      margin-bottom: 0.16rem;
+      color: var(--muted);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .meta-value { font-size: 0.8rem; line-height: 1.45; }
+    .variables { display: flex; flex-wrap: wrap; gap: 0.32rem; }
+
+    .preview-wrap { padding: 1.3rem; background: #faf8f6; }
+    .preview-label {
+      margin: 0 0 0.6rem;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .email-preview {
+      width: min(100%, 640px);
+      margin: 0 auto;
+      padding: 1.15rem;
+      border: 1px solid var(--line);
+      border-radius: 0.85rem;
+      background: #ffffff;
+    }
+    .email-mini-head {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      color: var(--orange);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .email-preview h4 { margin: 0; font-size: 1.2rem; line-height: 1.35; letter-spacing: -0.02em; }
+    .email-preview p { margin: 0.7rem 0 0; color: #3c3c3c; font-size: 0.8rem; line-height: 1.6; }
+    .data-table {
+      display: grid;
+      grid-template-columns: minmax(115px, 35%) 1fr;
+      margin-top: 0.85rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 0.55rem;
+      font-size: 0.72rem;
+    }
+    .data-table > div { padding: 0.55rem 0.65rem; border-bottom: 1px solid var(--line); }
+    .data-table > div:nth-last-child(-n + 2) { border-bottom: 0; }
+    .data-table .key { border-right: 1px solid var(--line); color: #555555; background: #fafafa; font-weight: 700; }
+    .message-block {
+      margin-top: 0.85rem;
+      padding: 0.8rem 0.95rem;
+      border-left: 4px solid var(--orange);
+      border-radius: 0 0.5rem 0.5rem 0;
+      color: #444444;
+      background: var(--callout);
+      font-size: 0.78rem;
+      font-style: italic;
+    }
+    .cta {
+      display: block;
+      width: min(260px, 100%);
+      margin: 1rem auto 0;
+      padding: 0.62rem 0.8rem;
+      border-radius: 0.5rem;
+      color: #ffffff;
+      background: var(--orange);
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .disclaimer {
+      margin-top: 1rem !important;
+      padding-top: 0.72rem;
+      border-top: 1px solid var(--line-soft);
+      color: #888888 !important;
+      text-align: center;
+      font-size: 0.64rem !important;
+    }
+    .empty-state {
+      display: none;
+      padding: 2rem;
+      border: 1px dashed var(--line);
+      border-radius: 1rem;
+      color: var(--muted);
+      background: #ffffff;
+      text-align: center;
+    }
+    .empty-state.visible { display: block; }
+    .page-footer {
+      padding: 2rem 1rem 3rem;
+      border-top: 1px solid #eadfd6;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.75rem;
+    }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .hero { padding-top: 3rem; }
+      .layout { width: min(100% - 1rem, 1240px); gap: 1rem; margin-top: 1rem; }
+      .sidebar nav, .contract-grid, .meta-grid { grid-template-columns: 1fr; }
+      .card-title-row { display: block; }
+      .source-link { display: inline-block; margin-top: 0.8rem; }
+      .preview-wrap, .card-head { padding: 1rem; }
+      .data-table { grid-template-columns: 42% 58%; }
+    }
+    @media print {
+      body { background: #ffffff; }
+      .hero { padding: 1.5rem; color: var(--ink); background: #ffffff; border-bottom: 2px solid var(--orange); }
+      .hero-copy, .stat span { color: var(--muted); }
+      .stat { border-color: var(--line); }
+      .stat strong { color: var(--ink); }
+      .sidebar { display: none; }
+      .layout { display: block; width: 100%; margin: 1rem 0; }
+      .overview, .template-card { box-shadow: none; break-inside: avoid; }
+      .module { break-before: page; }
+      .source-link { display: none; }
+    }
+  </style>
+  <style id="formal-document-overrides">
+    body,
+    button,
+    input {
+      font-family: "DM Sans", BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      color: #25211e;
+      background: #fffdf9;
+      line-height: 1.55;
+    }
+
+    code {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      color: #8f3f08;
+      background: transparent;
+      font-family: "DM Sans", BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+
+    .hero {
+      min-height: 0;
+      padding: 3.25rem max(1.5rem, calc((100vw - 1280px) / 2)) 2.8rem;
+      border-top: 6px solid var(--orange);
+      border-bottom: 1px solid #493a31;
+      color: #ffffff;
+      background: #241d19;
+    }
+
+    .hero::after {
+      top: 0;
+      right: max(1.5rem, calc((100vw - 1280px) / 2));
+      bottom: 0;
+      width: 180px;
+      height: auto;
+      border: 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 0;
+      background: repeating-linear-gradient(
+        135deg,
+        transparent 0,
+        transparent 17px,
+        rgba(255, 119, 0, 0.08) 18px,
+        rgba(255, 119, 0, 0.08) 19px
+      );
+    }
+
+    .hero .eyebrow {
+      margin-bottom: 0.7rem;
+      color: #ffae66;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-size: clamp(2.2rem, 4vw, 3.65rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      margin-top: 1rem;
+      color: #d7cec8;
+      font-size: 1rem;
+    }
+
+    .stats {
+      gap: 0;
+      margin-top: 2rem;
+    }
+
+    .stat {
+      min-width: 145px;
+      padding: 0 1.4rem;
+      border: 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 0;
+      background: transparent;
+      backdrop-filter: none;
+    }
+
+    .stat:first-child { padding-left: 0; border-left: 0; }
+    .stat strong { font-size: 1.2rem; }
+    .stat span { color: #bfb3ab; font-size: 0.72rem; }
+
+    .layout {
+      grid-template-columns: 286px minmax(0, 1fr);
+      width: min(1280px, calc(100% - 3rem));
+      margin: 0 auto 6rem;
+    }
+
+    .sidebar {
+      top: 1rem;
+      padding: 2rem 1.25rem 2.2rem;
+      border: 1px solid #d8e1e9;
+      border-radius: 0;
+      background: #f3f6f8;
+      box-shadow: none;
+    }
+
+    .sidebar label,
+    .nav-title {
+      color: #766d67;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+    }
+
+    .search {
+      padding: 0.72rem 0;
+      border: 0;
+      border-bottom: 1px solid #bdc9d4;
+      border-radius: 0;
+      color: #25303a;
+      background: transparent;
+      font-size: 0.82rem;
+    }
+
+    .search:focus {
+      border-color: var(--orange);
+      box-shadow: none;
+    }
+
+    .nav-title { margin-top: 1.7rem; }
+    .sidebar nav { gap: 0; }
+
+    .sidebar nav a {
+      position: relative;
+      padding: 0.58rem 0;
+      border-bottom: 1px solid #dfe7ee;
+      border-radius: 0;
+      color: #38434d;
+      font-size: 0.8rem;
+    }
+
+    .sidebar nav a::after {
+      position: absolute;
+      right: 0;
+      color: #b1a8a1;
+      content: "\2192";
+    }
+
+    .sidebar nav a:hover {
+      color: var(--orange-dark);
+      background: transparent;
+    }
+
+    .sidebar-note {
+      margin-top: 1.4rem;
+      padding-top: 1.2rem;
+      border-top: 2px solid #7e8b97;
+      font-size: 0.7rem;
+    }
+
+    main { padding-top: 3rem; }
+
+    .overview {
+      padding: 0 0 3rem;
+      border: 0;
+      border-bottom: 1px solid #a99f98;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .overview .eyebrow {
+      color: var(--orange-dark);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+    }
+
+    .overview h2,
+    .module-heading h2 {
+      letter-spacing: -0.025em;
+    }
+
+    .overview h2 { font-size: 1.8rem; }
+    .overview > p { max-width: 860px; color: #615953; }
+
+    .contract-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      margin-top: 1.75rem;
+      border-top: 1px solid #bfb7b1;
+      border-bottom: 1px solid #bfb7b1;
+    }
+
+    .contract {
+      min-height: 112px;
+      padding: 1.05rem 1.2rem;
+      border: 0;
+      border-right: 1px solid #e1dbd6;
+      border-bottom: 1px solid #e1dbd6;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .contract:nth-child(3n) { border-right: 0; }
+    .contract:nth-last-child(-n + 3) { border-bottom: 0; }
+    .contract strong { margin-bottom: 0.35rem; font-size: 0.8rem; }
+    .contract span { color: #685f59; font-size: 0.76rem; }
+
+    .notice {
+      margin-top: 1.5rem;
+      padding: 0.9rem 0 0.9rem 1.1rem;
+      border: 0;
+      border-left: 3px solid var(--orange);
+      border-radius: 0;
+      color: #67401f;
+      background: transparent;
+      font-size: 0.78rem;
+    }
+
+    .module {
+      margin-top: 4.5rem;
+      scroll-margin-top: 1rem;
+    }
+
+    .module-heading {
+      align-items: start;
+      margin-bottom: 0;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid #382e28;
+    }
+
+    .module-heading h2 { max-width: 780px; font-size: 1.65rem; line-height: 1.25; }
+    .module-heading p { max-width: 760px; margin-top: 0.4rem; color: #6c635d; font-size: 0.8rem; }
+
+    .count {
+      padding: 0.2rem 0;
+      border-radius: 0;
+      color: var(--orange-dark);
+      background: transparent;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .template-card {
+      margin: 0 -1.25rem;
+      padding: 0 1.25rem;
+      overflow: visible;
+      border: 0;
+      border-bottom: 1px solid #bfb7b1;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      scroll-margin-top: 1rem;
+    }
+
+    .template-card:nth-of-type(even) {
+      background: #fbfcfd;
+    }
+
+    .card-head {
+      padding: 2.35rem 0 1.5rem;
+      border: 0;
+    }
+
+    .card-kicker {
+      margin-bottom: 0.4rem;
+      color: #9b4a12;
+      font-size: 0.66rem;
+      letter-spacing: 0.13em;
+    }
+
+    .card-title-row {
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .card-head h3 {
+      max-width: 700px;
+      font-size: 1.25rem;
+      line-height: 1.35;
+    }
+
+    .source-actions {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .source-link,
+    .copy-source {
+      display: inline-flex;
+      min-height: 36px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.48rem 0.72rem;
+      border: 1px solid #b9afa8;
+      border-radius: 0.28rem;
+      color: #403832;
+      background: #ffffff;
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .copy-source {
+      border-color: #2f2722;
+      color: #ffffff;
+      background: #2f2722;
+    }
+
+    .source-link:hover { border-color: var(--orange); color: var(--orange-dark); }
+    .copy-source:hover { border-color: var(--orange); background: var(--orange); }
+    .copy-source:disabled { cursor: wait; opacity: 0.65; }
+
+    .meta-grid {
+      display: block;
+      margin-top: 1.25rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid #ded8d3;
+      border-bottom: 0;
+    }
+
+    .meta {
+      min-height: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 0.45rem;
+      padding: 0.28rem 0;
+      border: 0;
+    }
+
+    .meta:first-child { padding-left: 0; border-left: 0; }
+    .meta-label {
+      flex: 0 0 auto;
+      color: #5f5852;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      line-height: 1.45;
+      text-transform: none;
+      white-space: nowrap;
+    }
+
+    .meta-label::after {
+      color: #918780;
+      content: " -";
+      font-weight: 500;
+    }
+
+    .meta-value,
+    .variables {
+      flex: 1 1 420px;
+      min-width: min(100%, 260px);
+    }
+
+    .meta-value {
+      color: #2f2925;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
+    .variables {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.24rem 0.65rem;
+    }
+
+    .variables code { font-size: 0.82rem; }
+
+    .preview-wrap {
+      padding: 0 0 2.8rem;
+      background: transparent;
+    }
+
+    .preview-label {
+      margin: 0 0 0.8rem;
+      color: #6e655f;
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+    }
+
+    .email-preview,
+    .email-preview * {
+      font-family: Inter, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .email-preview {
+      width: min(100%, 700px);
+      margin: 0;
+      padding: 1.35rem;
+      border: 1px solid #cfc8c3;
+      border-radius: 0.7rem;
+      background: #ffffff;
+    }
+
+    .email-mini-head {
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .email-preview h4 { font-size: 1.16rem; }
+    .data-table { border-radius: 0.35rem; }
+
+    .empty-state {
+      border: 0;
+      border-bottom: 1px solid #bfb7b1;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .copy-toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 20;
+      max-width: min(420px, calc(100% - 2.5rem));
+      padding: 0.8rem 1rem;
+      border-left: 4px solid var(--orange);
+      color: #ffffff;
+      background: #2f2722;
+      box-shadow: 0 10px 30px rgba(35, 27, 22, 0.2);
+      font-size: 0.78rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .copy-toast.visible { opacity: 1; transform: translateY(0); }
+    .copy-toast.error { border-left-color: #f2b17b; }
+
+    .page-footer {
+      padding: 2rem 1.5rem;
+      border-top: 1px solid #bfb7b1;
+      color: #6d645e;
+      background: #faf8f6;
+      text-align: left;
+    }
+
+    @media (max-width: 1080px) {
+      .layout { grid-template-columns: 246px minmax(0, 1fr); gap: 2.25rem; }
+      .meta:nth-child(3),
+      .meta:nth-child(4) { padding-left: 0; border-left: 0; border-top: 0; }
+    }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; width: min(100% - 2rem, 760px); }
+      .sidebar { position: static; padding: 1.6rem 1.2rem; border: 1px solid #d8e1e9; border-bottom: 1px solid #d8e1e9; }
+      .sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+      main { padding-top: 0; }
+      .contract-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contract:nth-child(3n) { border-right: 1px solid #e1dbd6; }
+      .contract:nth-child(2n) { border-right: 0; }
+      .contract:nth-last-child(-n + 3) { border-bottom: 1px solid #e1dbd6; }
+      .contract:nth-last-child(-n + 2) { border-bottom: 0; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 2.4rem 1rem 2rem; }
+      .hero::after { display: none; }
+      .stats { gap: 0.8rem 0; }
+      .stat { min-width: 33.333%; padding: 0 0.75rem; }
+      .layout { width: min(100% - 2rem, 760px); }
+      .sidebar nav, .contract-grid, .meta-grid { grid-template-columns: 1fr; }
+      .contract,
+      .contract:nth-child(2n),
+      .contract:nth-child(3n),
+      .contract:nth-last-child(-n + 2),
+      .contract:nth-last-child(-n + 3) { min-height: 0; border-right: 0; border-bottom: 1px solid #e1dbd6; }
+      .contract:last-child { border-bottom: 0; }
+      .module { margin-top: 3.5rem; }
+      .module-heading { display: block; }
+      .count { display: inline-block; margin-top: 0.6rem; }
+      .card-title-row { display: block; }
+      .template-card {
+        margin-right: -0.75rem;
+        margin-left: -0.75rem;
+        padding-right: 0.75rem;
+        padding-left: 0.75rem;
+      }
+      .source-actions { margin-top: 1rem; align-items: stretch; }
+      .source-link,
+      .copy-source { flex: 1; }
+      .meta { min-height: 0; padding: 0.34rem 0; border-left: 0; border-top: 0; }
+      .meta-value,
+      .variables { flex-basis: 100%; min-width: 0; }
+      .preview-wrap, .card-head { padding-left: 0; padding-right: 0; }
+      .email-preview { padding: 1rem; }
+    }
+
+    @media print {
+      .hero { padding: 1.5rem 0; }
+      .hero::after, .copy-source, .copy-toast { display: none; }
+      .layout { width: 100%; }
+      .template-card { break-inside: auto; }
+      .email-preview { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <p class="eyebrow">Crusource internal engineering reference</p>
+    <h1>Email notification templates</h1>
+    <p class="hero-copy">The implementation reference for system-triggered emails across employee, department, customer, demand, feedback, and interview workflows.</p>
+    <div class="stats" aria-label="Document summary">
+      <div class="stat"><strong>27</strong><span>active templates</span></div>
+      <div class="stat"><strong>6</strong><span>workflow modules</span></div>
+      <div class="stat"><strong>v2.0</strong><span>16 July 2026</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Document navigation">
+      <label for="template-search">Find a notification</label>
+      <input class="search" id="template-search" type="search" placeholder="Search title, file, variable..." autocomplete="off">
+      <p class="nav-title">Modules</p>
+      <nav>
+        <a href="#overview">Implementation contract</a>
+        <a href="#company-lifecycle">1. Company &amp; employees</a>
+        <a href="#departments">2. Departments</a>
+        <a href="#feedback">3. Feedback</a>
+        <a href="#customers">4. Customers</a>
+        <a href="#demands">5. Demands</a>
+        <a href="#interviews">6. Interviews</a>
+      </nav>
+      <p class="sidebar-note">SA = Super Admin, DM = Delivery Manager, HR = HR/Admin user. Search filters the notification entries in place.</p>
+    </aside>
+
+    <main>
+      <section class="overview" id="overview">
+        <p class="eyebrow">Source of truth</p>
+        <h2>Implementation contract</h2>
+        <p>Each entry below maps one product condition to its root-level HTML file. The linked HTML files are authoritative for production markup; the compact previews here document their exact body copy, data rows, callouts, CTA labels, and runtime variables.</p>
+        <div class="contract-grid">
+          <div class="contract"><strong>Layout</strong><span>640px white card, 16px radius, 1px <code>#DDDDDD</code> border, and a <code>#FFFAF5</code> canvas.</span></div>
+          <div class="contract"><strong>Header</strong><span>Crusource links to <code>https://crusource.com</code>; Login links to <code>https://crusource.com/login</code>.</span></div>
+          <div class="contract"><strong>CTA</strong><span>Centered 260px button with an 8px radius and <code>#FF7700</code> background. Omit it only where documented.</span></div>
+          <div class="contract"><strong>Footer</strong><span>Contact Support uses <code>mailto:support@seedicon.com</code>, followed by the Bangalore office address and &copy; 2026 Crusource. All rights reserved.</span></div>
+          <div class="contract"><strong>Typography</strong><span>Inter with the established email-safe fallbacks. Mobile headings reduce to 22px and body copy to 14px.</span></div>
+          <div class="contract"><strong>Callouts</strong><span>Messages and comments use <code>#FFF8F2</code> with a 4px orange left border, matching the announcement template.</span></div>
+        </div>
+        <div class="notice"><strong>Delivery note:</strong> the source files intentionally leave the HTML <code>&lt;title&gt;</code> empty and do not define an email subject or preheader. Configure those values in the notification service; do not infer them from the body heading. <strong>Copy note:</strong> the Copy email template action reads and copies the complete linked HTML file. When viewing this document through <code>file://</code>, browser security may block that read; serve the project folder through localhost for reliable clipboard access.</div>
+      </section>
+
+      <section class="module" id="company-lifecycle">
+        <div class="module-heading"><div><h2>1. Company Onboarding, Employee Lifecycle &amp; Communication</h2><p>Company activation, account access, announcements, profile changes, and offboarding.</p></div><span class="count">6 templates</span></div>
+
+        <article class="template-card" id="template-01" data-template="Company_Onboarding_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 01</p>
+            <div class="card-title-row"><h3>Company onboarding is completed by SA</h3><a class="source-link" href="../Company_Onboarding_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Super Admin (SA)</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">Onboard your first customer &rarr; <code>{{OnboardCustomerURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{CompanyName}}</code><code>{{OnboardCustomerURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Company_Onboarding_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>Welcome to Crusource, {{CompanyName}}!</h4>
+            <p>We are pleased to confirm that {{CompanyName}} has been successfully onboarded onto Crusource. Your account is now active and ready to use.</p>
+            <p>You can now set up your teams, add customers, and start managing hiring demands from a single platform. To get started, we recommend onboarding your first customer.</p>
+            <a class="cta" href="../Company_Onboarding_Template.html">Onboard your first customer</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-02" data-template="Employee_Onboarding_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 02</p>
+            <div class="card-title-row"><h3>SA or HR onboards a new employee</h3><a class="source-link" href="../Employee_Onboarding_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Onboarded employee</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">Log In to Crusource &rarr; <code>{{PortalURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{EmployeeName}}</code><code>{{CompanyName}}</code><code>{{EmployeeEmail}}</code><code>{{TemporaryPassword}}</code><code>{{EmployeeRole}}</code><code>{{PortalURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Employee_Onboarding_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>Welcome aboard, {{EmployeeName}}!</h4>
+            <p>You have been added to Crusource by {{CompanyName}} and here are the details for you to log in into your account.</p>
+            <div class="data-table"><div class="key">Login Email</div><div>{{EmployeeEmail}}</div><div class="key">Temporary Password</div><div>{{TemporaryPassword}}</div><div class="key">Role</div><div>{{EmployeeRole}}</div></div>
+            <p>For security, we recommend changing your password after your first login.</p>
+            <a class="cta" href="../Employee_Onboarding_Template.html">Log In to Crusource</a>
+            <p class="disclaimer">Need to update your password? Use the change password link in your account settings after logging in.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-03" data-template="Announcement_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 03</p>
+            <div class="card-title-row"><h3>SA or HR sends an announcement</h3><a class="source-link" href="../Announcement_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">All selected employees</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">None</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{AnnouncementTitle}}</code><code>{{AnnouncementMessage}}</code><code>{{SenderName}}</code><code>{{CompanyName}}</code></div></div>
+              <div class="meta"><span class="meta-label">Special UI</span><div class="meta-value">Announcement message callout</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>{{AnnouncementTitle}}</h4>
+            <div class="message-block">{{AnnouncementMessage}}</div>
+            <p>This message was shared by {{SenderName}} on behalf of {{CompanyName}}.</p>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-04" data-template="Employee_Offboarding_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 04</p>
+            <div class="card-title-row"><h3>HR offboards an employee</h3><a class="source-link" href="../Employee_Offboarding_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Offboarded employee, their manager, and CC recipients</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Handover Checklist &rarr; <code>{{HandoverChecklistURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{EmployeeName}}</code><code>{{CompanyName}}</code><code>{{LastWorkingDay}}</code><code>{{NoticePeriod}}</code><code>{{ManagerName}}</code><code>{{HandoverChecklistURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Employee_Offboarding_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>Offboarding Notice for {{EmployeeName}}</h4>
+            <p>This is to confirm that {{EmployeeName}} has been marked for offboarding from {{CompanyName}}.</p>
+            <div class="data-table"><div class="key">Last Working Day</div><div>{{LastWorkingDay}}</div><div class="key">Notice Period</div><div>{{NoticePeriod}}</div><div class="key">Reporting Manager</div><div>{{ManagerName}}</div></div>
+            <p>Please ensure all pending work, active demands, and ongoing responsibilities are handed over to the designated replacement before the last working day.</p>
+            <a class="cta" href="../Employee_Offboarding_Template.html">View Handover Checklist</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-05" data-template="Password_Reset_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 05</p>
+            <div class="card-title-row"><h3>SA resets the password for an employee</h3><a class="source-link" href="../Password_Reset_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Employee whose password was reset</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">Log In to Crusource &rarr; <code>{{PortalURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{EmployeeEmail}}</code><code>{{NewPassword}}</code><code>{{PortalURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Password_Reset_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>Your password has been reset</h4>
+            <p>Your password on Crusource was reset by an administrator. You can now log in using the updated credentials below.</p>
+            <div class="data-table"><div class="key">Login Email</div><div>{{EmployeeEmail}}</div><div class="key">New Password</div><div>{{NewPassword}}</div></div>
+            <p>For your security, we recommend changing this password immediately after logging in.</p>
+            <a class="cta" href="../Password_Reset_Template.html">Log In to Crusource</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-06" data-template="Employee_Profile_Updated_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 06</p>
+            <div class="card-title-row"><h3>HR manually edits an employee profile</h3><a class="source-link" href="../Employee_Profile_Updated_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Employee whose profile was edited</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">Review My Profile &rarr; <code>{{ProfileURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{ProfileURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Employee_Profile_Updated_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>Your profile was recently updated</h4>
+            <p>Some information on your Crusource profile was recently updated by your HR team.</p>
+            <p>Please review your profile to confirm the details are accurate. If you notice anything incorrect, reach out to your HR team.</p>
+            <a class="cta" href="../Employee_Profile_Updated_Template.html">Review My Profile</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+      </section>
+
+      <section class="module" id="departments">
+        <div class="module-heading"><div><h2>2. Department Management</h2><p>Department creation, head assignment, detail updates, and deletion.</p></div><span class="count">4 templates</span></div>
+
+        <article class="template-card" id="template-07" data-template="Department_Created_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 07</p>
+            <div class="card-title-row"><h3>SA or HR adds a new department</h3><a class="source-link" href="../Department_Created_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Super Admin (SA) and HR</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Department &rarr; <code>{{DepartmentURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{CompanyName}}</code><code>{{DepartmentName}}</code><code>{{DepartmentHeadName}}</code><code>{{CreatedBy}}</code><code>{{DepartmentURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Department_Created_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>Department created successfully</h4>
+            <p>A new department has been added to {{CompanyName}} on Crusource.</p>
+            <div class="data-table"><div class="key">Department Name</div><div>{{DepartmentName}}</div><div class="key">Department Head</div><div>{{DepartmentHeadName}}</div><div class="key">Created By</div><div>{{CreatedBy}}</div></div>
+            <a class="cta" href="../Department_Created_Template.html">View Department</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-08" data-template="Department_Head_Assigned_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 08</p>
+            <div class="card-title-row"><h3>A new department is created and a department head is assigned</h3><a class="source-link" href="../Department_Head_Assigned_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Assigned department head</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Department &rarr; <code>{{DepartmentURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{DepartmentName}}</code><code>{{CompanyName}}</code><code>{{DepartmentURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Department_Head_Assigned_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>You are now the head of {{DepartmentName}}</h4>
+            <p>You have been assigned as the Department Head for {{DepartmentName}} at {{CompanyName}}.</p>
+            <p>You will now be able to view and manage activities related to this department on Crusource.</p>
+            <a class="cta" href="../Department_Head_Assigned_Template.html">View Department</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-09" data-template="Department_Details_Updated_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 09</p>
+            <div class="card-title-row"><h3>SA or HR edits a department</h3><a class="source-link" href="../Department_Details_Updated_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">SA, HR, and employees in that department</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Department &rarr; <code>{{DepartmentURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{DepartmentName}}</code><code>{{DepartmentURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Department_Details_Updated_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>{{DepartmentName}} details have been updated</h4>
+            <p>Some information for the {{DepartmentName}} department was recently updated on Crusource.</p>
+            <a class="cta" href="../Department_Details_Updated_Template.html">View Department</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-10" data-template="Department_Deleted_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 10</p>
+            <div class="card-title-row"><h3>SA deletes a department</h3><a class="source-link" href="../Department_Deleted_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">SA, HR, and all employees in that department</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View My Profile &rarr; <code>{{ProfileURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{DepartmentName}}</code><code>{{CompanyName}}</code><code>{{ProfileURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Department_Deleted_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>{{DepartmentName}} has been deleted</h4>
+            <p>The {{DepartmentName}} department has been deleted from {{CompanyName}} on Crusource.</p>
+            <p>All employees previously part of this department have been moved to the default Ungrouped department.</p>
+            <a class="cta" href="../Department_Deleted_Template.html">View My Profile</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+      </section>
+
+      <section class="module" id="feedback">
+        <div class="module-heading"><div><h2>3. Employee Feedback</h2><p>Employee-submitted company feedback and its review details.</p></div><span class="count">1 template</span></div>
+
+        <article class="template-card" id="template-11" data-template="Employee_Feedback_Received_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 11</p>
+            <div class="card-title-row"><h3>An employee submits feedback to the company</h3><a class="source-link" href="../Employee_Feedback_Received_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Super Admin (SA) and HR</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Feedback &rarr; <code>{{FeedbackURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{EmployeeName}}</code><code>{{FeedbackMessage}}</code><code>{{SubmissionDate}}</code><code>{{FeedbackURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Special UI</span><div class="meta-value">Announcement-style feedback callout</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>New feedback received</h4>
+            <p>{{EmployeeName}} has submitted new feedback on Crusource.</p>
+            <div class="message-block">&ldquo;{{FeedbackMessage}}&rdquo;</div>
+            <div class="data-table"><div class="key">Submitted By</div><div>{{EmployeeName}}</div><div class="key">Date</div><div>{{SubmissionDate}}</div></div>
+            <a class="cta" href="../Employee_Feedback_Received_Template.html">View Feedback</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+      </section>
+
+      <section class="module" id="customers">
+        <div class="module-heading"><div><h2>4. Customer Management</h2><p>Customer submission, approval, corrections, resubmission, and POC assignment.</p></div><span class="count">5 templates</span></div>
+
+        <article class="template-card" id="template-12" data-template="Customer_Awaiting_Approval_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 12</p>
+            <div class="card-title-row"><h3>HR adds a new customer</h3><a class="source-link" href="../Customer_Awaiting_Approval_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Super Admin (SA)</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">Review Customer &rarr; <code>{{CustomerURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{HRName}}</code><code>{{CustomerName}}</code><code>{{DateAdded}}</code><code>{{CustomerURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Customer_Awaiting_Approval_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>New customer awaiting your approval</h4>
+            <p>{{HRName}} has added a new customer, {{CustomerName}}, to Crusource. This customer needs your approval before it becomes active in the portal.</p>
+            <div class="data-table"><div class="key">Customer Name</div><div>{{CustomerName}}</div><div class="key">Added By</div><div>{{HRName}}</div><div class="key">Date Added</div><div>{{DateAdded}}</div></div>
+            <a class="cta" href="../Customer_Awaiting_Approval_Template.html">Review Customer</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-13" data-template="Customer_Corrections_Required_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 13</p>
+            <div class="card-title-row"><h3>SA rejects the customer details</h3><a class="source-link" href="../Customer_Corrections_Required_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">HR</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">Edit Customer Details &rarr; <code>{{CustomerURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{CustomerName}}</code><code>{{SAName}}</code><code>{{RejectionReason}}</code><code>{{CustomerURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Customer_Corrections_Required_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>{{CustomerName}} needs a few corrections</h4>
+            <p>The details submitted for {{CustomerName}} have been reviewed and require corrections before approval.</p>
+            <div class="data-table"><div class="key">Rejected By</div><div>{{SAName}}</div><div class="key">Reason</div><div>{{RejectionReason}}</div></div>
+            <p>Please update the customer details and resubmit for approval.</p>
+            <a class="cta" href="../Customer_Corrections_Required_Template.html">Edit Customer Details</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-14" data-template="Customer_Resubmitted_For_Approval_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 14</p>
+            <div class="card-title-row"><h3>HR resubmits the customer details</h3><a class="source-link" href="../Customer_Resubmitted_For_Approval_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Super Admin (SA)</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">Review Customer &rarr; <code>{{CustomerURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{CustomerName}}</code><code>{{HRName}}</code><code>{{CustomerURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Customer_Resubmitted_For_Approval_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>{{CustomerName}} resubmitted for approval</h4>
+            <p>{{HRName}} has updated and resubmitted the details for {{CustomerName}}. Please review the changes and approve or reject the customer.</p>
+            <a class="cta" href="../Customer_Resubmitted_For_Approval_Template.html">Review Customer</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-15" data-template="Customer_Approved_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 15</p>
+            <div class="card-title-row"><h3>SA approves the customer</h3><a class="source-link" href="../Customer_Approved_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">HR and Super Admin (SA)</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Customer &rarr; <code>{{CustomerURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{CustomerName}}</code><code>{{CustomerURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Customer_Approved_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>{{CustomerName}} is now onboarded</h4>
+            <p>{{CustomerName}} has been approved and is now active in the Crusource portal. You can begin adding demands and Candidates for this customer.</p>
+            <a class="cta" href="../Customer_Approved_Template.html">View Customer</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-16" data-template="Customer_POC_Assigned_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 16</p>
+            <div class="card-title-row"><h3>HR adds a new POC for a customer</h3><a class="source-link" href="../Customer_POC_Assigned_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Employee added as the POC</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Customer &rarr; <code>{{CustomerURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{CustomerName}}</code><code>{{HRName}}</code><code>{{CustomerURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Customer_POC_Assigned_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>You are now the POC for {{CustomerName}}</h4>
+            <p>You have been added as the Point of Contact (POC) for {{CustomerName}} on Crusource.</p>
+            <div class="data-table"><div class="key">Customer</div><div>{{CustomerName}}</div><div class="key">Added By</div><div>{{HRName}}</div></div>
+            <a class="cta" href="../Customer_POC_Assigned_Template.html">View Customer</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+      </section>
+
+      <section class="module" id="demands">
+        <div class="module-heading"><div><h2>5. Demand Management</h2><p>Demand creation, assignment, candidate activity, budget decisions, status, priority, comments, and edits.</p></div><span class="count">10 templates</span></div>
+
+        <article class="template-card" id="template-17" data-template="Demand_Added_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 17</p>
+            <div class="card-title-row"><h3>SA, DM, or HR adds a new customer demand</h3><a class="source-link" href="../Demand_Added_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Super Admin (SA) and Demand Owner / Delivery Manager (DM)</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Demand &rarr; <code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{CustomerName}}</code><code>{{DemandTitle}}</code><code>{{AddedBy}}</code><code>{{NumberOfPositions}}</code><code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Demand_Added_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>New demand added under {{CustomerName}}</h4>
+            <p>A new hiring demand has been added under {{CustomerName}}.</p>
+            <div class="data-table"><div class="key">Demand Title</div><div>{{DemandTitle}}</div><div class="key">Customer</div><div>{{CustomerName}}</div><div class="key">Added By</div><div>{{AddedBy}}</div><div class="key">Positions</div><div>{{NumberOfPositions}}</div></div>
+            <a class="cta" href="../Demand_Added_Template.html">View Demand</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-18" data-template="Demand_Assigned_To_Recruiter_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 18</p>
+            <div class="card-title-row"><h3>SA or HR assigns a demand to a recruiter</h3><a class="source-link" href="../Demand_Assigned_To_Recruiter_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Assigned recruiter</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Demand &rarr; <code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{DemandTitle}}</code><code>{{CustomerName}}</code><code>{{AssignedBy}}</code><code>{{DemandPriority}}</code><code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Demand_Assigned_To_Recruiter_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>A new demand has been assigned to you</h4>
+            <p>You have been assigned to work on the following demand.</p>
+            <div class="data-table"><div class="key">Demand Title</div><div>{{DemandTitle}}</div><div class="key">Customer</div><div>{{CustomerName}}</div><div class="key">Assigned By</div><div>{{AssignedBy}}</div><div class="key">Priority</div><div>{{DemandPriority}}</div></div>
+            <a class="cta" href="../Demand_Assigned_To_Recruiter_Template.html">View Demand</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-19" data-template="Candidate_Added_To_Demand_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 19</p>
+            <div class="card-title-row"><h3>A recruiter adds a candidate to a demand</h3><a class="source-link" href="../Candidate_Added_To_Demand_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Demand owner</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Candidate &rarr; <code>{{CandidateURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{RecruiterName}}</code><code>{{DemandTitle}}</code><code>{{CandidateName}}</code><code>{{CandidateURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Candidate_Added_To_Demand_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>A new candidate has been added</h4>
+            <p>{{RecruiterName}} has added a new candidate to the demand {{DemandTitle}}.</p>
+            <div class="data-table"><div class="key">Candidate Name</div><div>{{CandidateName}}</div><div class="key">Demand</div><div>{{DemandTitle}}</div><div class="key">Added By</div><div>{{RecruiterName}}</div></div>
+            <a class="cta" href="../Candidate_Added_To_Demand_Template.html">View Candidate</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-20" data-template="Budget_Increase_Requested_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 20</p>
+            <div class="card-title-row"><h3>HR, DM, or a recruiter requests a budget increase</h3><a class="source-link" href="../Budget_Increase_Requested_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Super Admin (SA)</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">Review Request &rarr; <code>{{BudgetRequestURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{RequestedBy}}</code><code>{{DemandTitle}}</code><code>{{CurrentBudget}}</code><code>{{RequestedBudget}}</code><code>{{BudgetRequestURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Budget_Increase_Requested_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>Budget increase requested</h4>
+            <p>{{RequestedBy}} has requested a budget increase for the demand {{DemandTitle}}. Please review and approve or reject this request.</p>
+            <div class="data-table"><div class="key">Demand</div><div>{{DemandTitle}}</div><div class="key">Current Budget</div><div>{{CurrentBudget}}</div><div class="key">Requested Budget</div><div>{{RequestedBudget}}</div><div class="key">Requested By</div><div>{{RequestedBy}}</div></div>
+            <a class="cta" href="../Budget_Increase_Requested_Template.html">Review Request</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-21" data-template="Budget_Increase_Approved_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 21</p>
+            <div class="card-title-row"><h3>SA approves the budget increase</h3><a class="source-link" href="../Budget_Increase_Approved_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Demand owner, HR, SA, and assigned recruiter</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Demand &rarr; <code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{DemandTitle}}</code><code>{{OldBudget}}</code><code>{{NewBudget}}</code><code>{{SAName}}</code><code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Budget_Increase_Approved_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>Budget increase approved for {{DemandTitle}}</h4>
+            <p>The requested budget increase for {{DemandTitle}} has been approved.</p>
+            <div class="data-table"><div class="key">Previous Budget</div><div>{{OldBudget}}</div><div class="key">Updated Budget</div><div>{{NewBudget}}</div><div class="key">Approved By</div><div>{{SAName}}</div></div>
+            <a class="cta" href="../Budget_Increase_Approved_Template.html">View Demand</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-22" data-template="Budget_Increase_Rejected_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 22</p>
+            <div class="card-title-row"><h3>SA rejects the budget increase</h3><a class="source-link" href="../Budget_Increase_Rejected_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Requesting user, demand owner, HR, and assigned recruiter</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Demand &rarr; <code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{DemandTitle}}</code><code>{{CurrentBudget}}</code><code>{{RequestedBudget}}</code><code>{{SAName}}</code><code>{{RejectionReason}}</code><code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Special UI</span><div class="meta-value">Announcement-style rejection reason callout</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>Budget increase rejected for {{DemandTitle}}</h4>
+            <p>The requested budget increase for {{DemandTitle}} has been reviewed and rejected.</p>
+            <div class="data-table"><div class="key">Current Budget</div><div>{{CurrentBudget}}</div><div class="key">Requested Budget</div><div>{{RequestedBudget}}</div><div class="key">Rejected By</div><div>{{SAName}}</div></div>
+            <div class="message-block">&ldquo;{{RejectionReason}}&rdquo;</div>
+            <a class="cta" href="../Budget_Increase_Rejected_Template.html">View Demand</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-23" data-template="Demand_Status_Updated_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 23</p>
+            <div class="card-title-row"><h3>SA or HR changes the demand status</h3><a class="source-link" href="../Demand_Status_Updated_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">SA, HR, and assigned recruiter</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Demand &rarr; <code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{DemandTitle}}</code><code>{{OldStatus}}</code><code>{{NewStatus}}</code><code>{{UpdatedBy}}</code><code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Demand_Status_Updated_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>Status updated for {{DemandTitle}}</h4>
+            <p>The status of the demand {{DemandTitle}} has been updated.</p>
+            <div class="data-table"><div class="key">Previous Status</div><div>{{OldStatus}}</div><div class="key">Updated Status</div><div>{{NewStatus}}</div><div class="key">Updated By</div><div>{{UpdatedBy}}</div></div>
+            <a class="cta" href="../Demand_Status_Updated_Template.html">View Demand</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-24" data-template="Demand_Priority_Updated_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 24</p>
+            <div class="card-title-row"><h3>SA or HR changes the demand priority</h3><a class="source-link" href="../Demand_Priority_Updated_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">SA, HR, and assigned recruiter</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Demand &rarr; <code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{DemandTitle}}</code><code>{{OldPriority}}</code><code>{{NewPriority}}</code><code>{{UpdatedBy}}</code><code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Demand_Priority_Updated_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>Priority updated for {{DemandTitle}}</h4>
+            <p>The priority of the demand {{DemandTitle}} has been updated.</p>
+            <div class="data-table"><div class="key">Previous Priority</div><div>{{OldPriority}}</div><div class="key">Updated Priority</div><div>{{NewPriority}}</div><div class="key">Updated By</div><div>{{UpdatedBy}}</div></div>
+            <a class="cta" href="../Demand_Priority_Updated_Template.html">View Demand</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-25" data-template="Demand_Comment_Added_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 25</p>
+            <div class="card-title-row"><h3>SA or HR comments on a demand</h3><a class="source-link" href="../Demand_Comment_Added_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Assigned recruiter</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Comment &rarr; <code>{{CommentURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{DemandTitle}}</code><code>{{CommenterName}}</code><code>{{CommentText}}</code><code>{{CommentURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Special UI</span><div class="meta-value">Announcement-style comment callout</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>New comment on {{DemandTitle}}</h4>
+            <p>{{CommenterName}} has added a new comment on the demand {{DemandTitle}}.</p>
+            <div class="message-block">&ldquo;{{CommentText}}&rdquo;</div>
+            <a class="cta" href="../Demand_Comment_Added_Template.html">View Comment</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+
+        <article class="template-card" id="template-26" data-template="Demand_Details_Updated_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 26</p>
+            <div class="card-title-row"><h3>SA or HR edits the demand details</h3><a class="source-link" href="../Demand_Details_Updated_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">SA, HR, and assigned recruiter</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Demand &rarr; <code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{DemandTitle}}</code><code>{{UpdatedBy}}</code><code>{{DemandURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Demand_Details_Updated_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>{{DemandTitle}} has been updated</h4>
+            <p>The details of the demand {{DemandTitle}} have been updated by {{UpdatedBy}}. Please review the demand for the latest information.</p>
+            <a class="cta" href="../Demand_Details_Updated_Template.html">View Demand</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+      </section>
+
+      <section class="module" id="interviews">
+        <div class="module-heading"><div><h2>6. Interview Scheduling</h2><p>Interview date, time, mode, attendees, and joining details.</p></div><span class="count">1 template</span></div>
+
+        <article class="template-card" id="template-27" data-template="Interview_Scheduled_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 27</p>
+            <div class="card-title-row"><h3>An interview is scheduled with a candidate</h3><a class="source-link" href="../Interview_Scheduled_Template.html" target="_blank">Open source HTML</a></div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">All attendees, including Talent Acquisition participants and the candidate</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">View Interview Details &rarr; <code>{{InterviewURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{DemandTitle}}</code><code>{{CandidateName}}</code><code>{{InterviewDate}}</code><code>{{InterviewTime}}</code><code>{{InterviewMode}}</code><code>{{InterviewerNames}}</code><code>{{InterviewLocationOrLink}}</code><code>{{InterviewURL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Interview_Scheduled_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap"><p class="preview-label">Exact body preview</p><div class="email-preview">
+            <div class="email-mini-head"><span>Crusource</span><span>Login</span></div>
+            <h4>Interview scheduled</h4>
+            <p>An interview has been scheduled for the position {{DemandTitle}}. Details are below.</p>
+            <div class="data-table"><div class="key">Candidate</div><div>{{CandidateName}}</div><div class="key">Date</div><div>{{InterviewDate}}</div><div class="key">Time</div><div>{{InterviewTime}}</div><div class="key">Mode</div><div>{{InterviewMode}}</div><div class="key">Interviewer(s)</div><div>{{InterviewerNames}}</div><div class="key">Location / Link</div><div>{{InterviewLocationOrLink}}</div></div>
+            <p>Please make sure to join a few minutes before the scheduled time.</p>
+            <a class="cta" href="../Interview_Scheduled_Template.html">View Interview Details</a>
+            <p class="disclaimer">This is an automated notification from Crusource. Please do not reply to this email.</p>
+          </div></div>
+        </article>
+      </section>
+
+      <div class="empty-state" id="empty-state">No notification template matches this search.</div>
+    </main>
+  </div>
+
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
+
+  <footer class="page-footer">Crusource Email Notification Developer Document &middot; Version 2.0 &middot; Internal engineering and product use</footer>
+
+  <script>
+    (function () {
+      var search = document.getElementById("template-search");
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".template-card"));
+      var modules = Array.prototype.slice.call(document.querySelectorAll(".module"));
+      var emptyState = document.getElementById("empty-state");
+      var copyToast = document.getElementById("copy-toast");
+      var toastTimer;
+
+      function showToast(message, isError) {
+        window.clearTimeout(toastTimer);
+        copyToast.textContent = message;
+        copyToast.classList.toggle("error", Boolean(isError));
+        copyToast.classList.add("visible");
+        toastTimer = window.setTimeout(function () {
+          copyToast.classList.remove("visible");
+        }, 3600);
+      }
+
+      function readWithXhr(url) {
+        return new Promise(function (resolve, reject) {
+          var request = new XMLHttpRequest();
+          request.open("GET", url, true);
+          request.onload = function () {
+            if ((request.status >= 200 && request.status < 300) || (request.status === 0 && request.responseText)) {
+              resolve(request.responseText);
+              return;
+            }
+            reject(new Error("Unable to read template source."));
+          };
+          request.onerror = function () {
+            reject(new Error("Unable to read template source."));
+          };
+          request.send();
+        });
+      }
+
+      function readTemplateSource(url) {
+        if (!window.fetch) return readWithXhr(url);
+
+        return window.fetch(url, { cache: "no-store" }).then(function (response) {
+          if (!response.ok && response.status !== 0) {
+            throw new Error("Unable to read template source.");
+          }
+          return response.text();
+        }).catch(function () {
+          return readWithXhr(url);
+        });
+      }
+
+      function legacyCopy(text) {
+        var input = document.createElement("textarea");
+        input.value = text;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.left = "-9999px";
+        input.style.top = "0";
+        document.body.appendChild(input);
+        input.focus();
+        input.select();
+        var copied = document.execCommand("copy");
+        document.body.removeChild(input);
+        if (!copied) throw new Error("Clipboard access was denied.");
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            legacyCopy(text);
+          });
+        }
+        legacyCopy(text);
+        return Promise.resolve();
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll(".source-link")).forEach(function (sourceLink) {
+        var actions = document.createElement("div");
+        var copyButton = document.createElement("button");
+
+        actions.className = "source-actions";
+        copyButton.className = "copy-source";
+        copyButton.type = "button";
+        copyButton.textContent = "Copy email template";
+        copyButton.setAttribute("aria-label", "Copy " + sourceLink.closest(".template-card").getAttribute("data-template") + " HTML");
+
+        sourceLink.parentNode.insertBefore(actions, sourceLink);
+        actions.appendChild(sourceLink);
+        actions.appendChild(copyButton);
+
+        copyButton.addEventListener("click", function () {
+          var originalLabel = copyButton.textContent;
+          copyButton.disabled = true;
+          copyButton.textContent = "Copying...";
+
+          readTemplateSource(sourceLink.href)
+            .then(copyText)
+            .then(function () {
+              copyButton.textContent = "Copied";
+              showToast(sourceLink.closest(".template-card").getAttribute("data-template") + " copied to the clipboard.", false);
+            })
+            .catch(function () {
+              copyButton.textContent = "Copy unavailable";
+              showToast("The browser blocked local file access. Open the project through localhost, then try again.", true);
+            })
+            .then(function () {
+              window.setTimeout(function () {
+                copyButton.disabled = false;
+                copyButton.textContent = originalLabel;
+              }, 1800);
+            });
+        });
+      });
+
+      search.addEventListener("input", function () {
+        var query = search.value.trim().toLowerCase();
+        var visibleCount = 0;
+
+        cards.forEach(function (card) {
+          var matches = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+          card.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+
+        modules.forEach(function (module) {
+          module.hidden = !module.querySelector(".template-card:not([hidden])");
+        });
+
+        emptyState.classList.toggle("visible", visibleCount === 0);
+      });
+
+      window.addEventListener("load", function () {
+        var target = window.location.hash && document.querySelector(window.location.hash);
+        if (target) {
+          window.setTimeout(function () {
+            target.scrollIntoView({ block: "start" });
+          }, 100);
+        }
+      });
+    }());
+  </script>
+</body>
+</html>
