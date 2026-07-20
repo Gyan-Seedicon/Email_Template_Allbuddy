@@ -23,7 +23,7 @@
     * Row 2: Centered Social Media Icons (Instagram, X, LinkedIn, YouTube) copied from reference files.
     * Row 3: Centered text: `Get the allbuddy app` (with `allbuddy` bolded).
     * Row 4: App Store | Play Store buttons side-by-side with a tight `8px` gap, explicitly scaled to equal height (`36px`).
-    * Row 5: Single line: `Copyright © 2026 allbuddy. All rights reserved. | Privacy Policy`.
+    * Row 5: Single line: `Copyright © 2026 seedicon. All rights reserved. | Privacy Policy`.
     * Row 6: Centered Location: `Bangalore, India`.
 * **Typography**:
   * **Global Font**: Use only the `Inter` font globally.
