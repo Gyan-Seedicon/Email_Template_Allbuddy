@@ -1,0 +1,17 @@
+{
+  "name": "allbuddy-email-templates",
+  "version": "1.0.0",
+  "description": "Production-ready responsive email notification templates for AllBuddy",
+  "main": "scripts/sync_devdoc.js",
+  "scripts": {
+    "sync": "node scripts/sync_devdoc.js"
+  },
+  "keywords": [
+    "allbuddy",
+    "email-templates",
+    "responsive-email",
+    "html-email"
+  ],
+  "author": "AllBuddy Engineering",
+  "license": "ISC"
+}

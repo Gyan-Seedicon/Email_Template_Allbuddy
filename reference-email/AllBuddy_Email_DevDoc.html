@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AllBuddy Email Notification Developer Document</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.toggleVars = function (btn) {
+      var container = btn.parentNode;
+      var hiddenSpan = container.querySelector(".more-vars");
+      if (!hiddenSpan) return;
+      if (hiddenSpan.style.display === "none" || hiddenSpan.style.display === "") {
+        hiddenSpan.style.display = "inline";
+        btn.textContent = "Show less";
+      } else {
+        hiddenSpan.style.display = "none";
+        btn.textContent = "+" + btn.getAttribute("data-count") + " more";
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --primary: #913175;
+      --primary-dark: #5e1d4b;
+      --primary-soft: #f6edf4;
+      --canvas: #f1edf2;
+      --paper: #ffffff;
+      --ink: #222222;
+      --muted: #666666;
+      --line: #dddddd;
+      --line-soft: #eeeeee;
+      --callout: #fbf5f9;
+      --shadow: 0 18px 48px rgba(145, 49, 117, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body, button, input, select, textarea {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 4%, rgba(145, 49, 117, 0.08), transparent 26rem),
+        linear-gradient(180deg, #fbf7fa 0, var(--canvas) 30rem, #f7f3f6 100%);
+      font-family: "DM Sans", BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .var-toggle-btn {
+      display: inline-block;
+      vertical-align: middle;
+      background: var(--primary);
+      color: #ffffff;
+      border: 0;
+      border-radius: 0.38rem;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.18rem 0.52rem;
+      cursor: pointer;
+      margin-left: 0.25rem;
+      line-height: 1.4;
+      transition: background 0.15s ease;
+    }
+    .var-toggle-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .channel-badge {
+      display: inline-block;
+      padding: 0.18rem 0.5rem;
+      border-radius: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-right: 0.25rem;
+    }
+    .channel-badge-email {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #e5cde0;
+    }
+    .channel-badge-inapp {
+      background: #eef4ff;
+      color: #1a56db;
+      border: 1px solid #c3ddfd;
+    }
+    .channel-badge-whatsapp {
+      background: #eafaf1;
+      color: #0d783d;
+      border: 1px solid #b7f0ce;
+    }
+
+    .spec-doc-btn, .nav-highlight-btn, .hero-spec-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.9rem;
+      border-radius: 0.55rem;
+      background: linear-gradient(135deg, #913175 0%, #c2389a 100%);
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(145, 49, 117, 0.25);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .spec-doc-btn:hover, .nav-highlight-btn:hover, .hero-spec-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(145, 49, 117, 0.38);
+      color: #ffffff !important;
+    }
+    .nav-highlight-btn {
+      margin-top: 0.8rem;
+      text-align: center;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    a { color: inherit; }
+    code {
+      padding: 0.16rem 0.42rem;
+      border: 1px solid #e5cde0;
+      border-radius: 0.38rem;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.88em;
+      overflow-wrap: anywhere;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 4.5rem max(1.25rem, calc((100vw - 1240px) / 2)) 3.5rem;
+      color: #ffffff;
+      background: #251020;
+    }
+    .hero::after {
+      position: absolute;
+      right: -7rem;
+      bottom: -13rem;
+      width: 34rem;
+      height: 34rem;
+      border: 5rem solid rgba(145, 49, 117, 0.22);
+      border-radius: 50%;
+      content: "";
+    }
+    .eyebrow {
+      margin: 0 0 0.65rem;
+      color: #e28ac7;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0;
+      font-size: clamp(2.25rem, 5vw, 4.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 1.2rem 0 0;
+      color: #e5d4e1;
+      font-size: 1.04rem;
+    }
+    .stats {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    .stat {
+      min-width: 130px;
+      padding: 0.72rem 0.92rem;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 0.8rem;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(5px);
+    }
+    .stat strong { display: block; color: #ffffff; font-size: 1.35rem; line-height: 1.2; }
+    .stat span { color: #d8c3d3; font-size: 0.76rem; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 2rem;
+      width: min(1240px, calc(100% - 2.5rem));
+      margin: 2rem auto 5rem;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 1.25rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: rgba(255,255,255,0.95);
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 2.5rem);
+      overflow-y: auto;
+    }
+    .sidebar label {
+      display: block;
+      margin: 0 0 0.4rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .search {
+      width: 100%;
+      padding: 0.72rem 0.78rem;
+      border: 1px solid var(--line);
+      border-radius: 0.65rem;
+      outline: none;
+      color: var(--ink);
+      background: #faf7f9;
+      font: inherit;
+      font-size: 0.85rem;
+    }
+    .search:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(145,49,117,0.12); }
+    .nav-title, .nav-group-title {
+      margin: 1.2rem 0 0.4rem;
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .nav-item-link {
+      display: flex;
+      align-items: center;
+      padding: 0.42rem 0.5rem;
+      border-radius: 0.4rem;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #333333;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .nav-item-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .nav-seq {
+      display: inline-block;
+      min-width: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 6px;
+    }
+    .sidebar nav { display: grid; gap: 0.2rem; }
+    .sidebar nav a {
+      padding: 0.52rem 0.6rem;
+      border-radius: 0.52rem;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .sidebar nav a:hover { color: var(--primary-dark); background: var(--primary-soft); }
+    .sidebar-note {
+      margin: 1rem 0 0;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line-soft);
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    main { min-width: 0; }
+    .overview {
+      padding: clamp(1.35rem, 3vw, 2.2rem);
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .overview h2, .module-heading h2 { margin: 0; letter-spacing: -0.025em; }
+    .overview > p { margin: 0.65rem 0 0; color: var(--muted); }
+    .contract-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin-top: 1.25rem;
+    }
+    .contract {
+      padding: 1rem;
+      border: 1px solid var(--line-soft);
+      border-radius: 0.75rem;
+      background: #fdfbfd;
+    }
+    .contract strong { display: block; margin-bottom: 0.2rem; font-size: 0.85rem; color: var(--primary-dark); }
+    .contract span { color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+    .notice {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 0.65rem 0.65rem 0;
+      color: #551e45;
+      background: var(--callout);
+      font-size: 0.82rem;
+    }
+
+    .module { margin-top: 3rem; scroll-margin-top: 1.5rem; }
+    .module-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid var(--primary);
+    }
+    .module-heading p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.85rem; }
+    .count {
+      flex: none;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .template-card {
+      margin-top: 1rem;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--paper);
+      box-shadow: 0 10px 30px rgba(145, 49, 117, 0.05);
+      scroll-margin-top: 1rem;
+    }
+    .template-card[hidden], .module[hidden] { display: none; }
+    .card-head { padding: 1.2rem 1.3rem; border-bottom: 1px solid var(--line-soft); }
+    .card-kicker {
+      margin: 0 0 0.3rem;
+      color: var(--primary);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+    .card-title-row { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+    .card-head h3 { margin: 0; font-size: 1.15rem; line-height: 1.35; letter-spacing: -0.018em; }
+    .source-actions {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .source-link,
+    .copy-source {
+      display: inline-flex;
+      min-height: 36px;
+      align-items: center;
+      justify-content: center;
+      padding: 0.48rem 0.72rem;
+      border: 1px solid #d4c2ce;
+      border-radius: 0.55rem;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .copy-source {
+      border-color: var(--primary);
+      color: #ffffff;
+      background: var(--primary);
+    }
+    .source-link:hover { border-color: var(--primary); background: #f0e1ec; }
+    .copy-source:hover { border-color: var(--primary-dark); background: var(--primary-dark); }
+    .copy-source:disabled { cursor: wait; opacity: 0.65; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 1.25rem;
+      margin-top: 1rem;
+    }
+    .meta { min-width: 0; }
+    .meta-label {
+      display: block;
+      margin-bottom: 0.16rem;
+      color: var(--muted);
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .meta-value { font-size: 0.8rem; line-height: 1.45; }
+    .variables { display: flex; flex-wrap: wrap; gap: 0.32rem; }
+
+    .preview-wrap { padding: 1.3rem; background: #faf7f9; }
+    .preview-label {
+      margin: 0 0 0.6rem;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .email-preview {
+      width: min(100%, 600px);
+      margin: 0 auto;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .email-mini-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid #eeeeee;
+      background: #f8f8f8;
+    }
+    .email-mini-head .logo {
+      color: var(--primary);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .email-mini-head .login {
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .email-preview-body {
+      padding: 24px;
+    }
+    .email-preview h4 { margin: 0 0 12px 0; font-size: 1.25rem; line-height: 1.35; color: #222222; }
+    .email-preview p { margin: 0 0 16px 0; color: #555555; font-size: 0.85rem; line-height: 1.5; }
+    .check-list {
+      margin: 0 0 20px 0;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #222222;
+    }
+    .check-item img {
+      width: 20px;
+      height: 20px;
+    }
+    .cta {
+      display: block;
+      width: min(280px, 100%);
+      margin: 1.2rem auto 0;
+      padding: 0.68rem 1rem;
+      border-radius: 8px;
+      color: #ffffff;
+      background: var(--primary);
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .disclaimer {
+      margin-top: 1.5rem !important;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--line-soft);
+      color: #888888 !important;
+      text-align: center;
+      font-size: 0.72rem !important;
+    }
+    .empty-state {
+      display: none;
+      padding: 2rem;
+      border: 1px dashed var(--line);
+      border-radius: 1rem;
+      color: var(--muted);
+      background: #ffffff;
+      text-align: center;
+    }
+    .empty-state.visible { display: block; }
+
+    .copy-toast {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 20;
+      max-width: min(420px, calc(100% - 2.5rem));
+      padding: 0.8rem 1rem;
+      border-left: 4px solid var(--primary);
+      color: #ffffff;
+      background: #251020;
+      box-shadow: 0 10px 30px rgba(37, 16, 32, 0.3);
+      font-size: 0.78rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .copy-toast.visible { opacity: 1; transform: translateY(0); }
+    .copy-toast.error { border-left-color: #e28ac7; }
+
+    .page-footer {
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      background: #faf7f9;
+      text-align: left;
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .hero { padding-top: 3rem; }
+      .layout { width: min(100% - 1rem, 1240px); gap: 1rem; margin-top: 1rem; }
+      .sidebar nav, .contract-grid, .meta-grid { grid-template-columns: 1fr; }
+      .card-title-row { display: block; }
+      .source-actions { margin-top: 0.8rem; }
+      .preview-wrap, .card-head { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <p class="eyebrow">AllBuddy internal engineering reference</p>
+    <h1>Email notification templates</h1>
+    <p class="hero-copy">The production reference for system-triggered emails across user onboarding, event hosting, networking, and payout verification workflows.</p>
+    <div class="stats" aria-label="Document summary">
+      <div class="stat"><strong id="stat-template-count">14</strong><span>active email templates</span></div>
+      <div class="stat"><strong id="stat-module-count">2</strong><span>notification parts</span></div>
+      <div class="stat"><strong>v1.0</strong><span>21 July 2026</span></div>
+      
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Document navigation">
+      <label for="template-search">Find a notification</label>
+      <input class="search" id="template-search" type="search" placeholder="Search title, file, variable..." autocomplete="off">
+      <p class="nav-title">Modules</p>
+      <nav id="sidebar-nav">
+        <a href="#overview">Implementation contract</a>
+        
+        <p class="nav-group-title">Part 1: Events &amp; Hosting (13)</p>
+        <a href="#notification-1" class="nav-item-link"><span class="nav-seq">1</span> User Onboarding</a>
+        <a href="#notification-2" class="nav-item-link"><span class="nav-seq">2</span> Bank Account Verified</a>
+        <a href="#notification-3" class="nav-item-link"><span class="nav-seq">3</span> Bank Account Verification Failed</a>
+        <a href="#notification-4" class="nav-item-link"><span class="nav-seq">4</span> Event Created (Host)</a>
+        <a href="#notification-5" class="nav-item-link"><span class="nav-seq">5</span> Booking Confirmation (Attendee)</a>
+        <a href="#notification-7a" class="nav-item-link"><span class="nav-seq">7A</span> Event Booking Closed – Paid (Host)</a>
+        <a href="#notification-7b" class="nav-item-link"><span class="nav-seq">7B</span> Event Booking Closed – Free (Host)</a>
+        <a href="#notification-8" class="nav-item-link"><span class="nav-seq">8</span> One Day Before Event (Attendee)</a>
+        <a href="#notification-9" class="nav-item-link"><span class="nav-seq">9</span> One Day Before Event (Host)</a>
+        <a href="#notification-14" class="nav-item-link"><span class="nav-seq">14</span> Event Cancelled (Attendees)</a>
+        <a href="#notification-15" class="nav-item-link"><span class="nav-seq">15</span> Event Cancelled (Host)</a>
+        <a href="#notification-17" class="nav-item-link"><span class="nav-seq">17</span> Earnings Settled &amp; Withdrawal (Host)</a>
+        <a href="#notification-18" class="nav-item-link"><span class="nav-seq">18</span> Weekly Discovery Notification (All)</a>
+
+        <p class="nav-group-title">Part 2: Networking (1)</p>
+        <a href="#notification-n2" class="nav-item-link"><span class="nav-seq">N2</span> Space Invitation (Invited Member)</a>
+      </nav>
+      <p class="sidebar-note">Search filters the notification entries in real-time. Use Copy Email Template to copy raw HTML source.</p>
+    </aside>
+
+    <main id="main-content">
+      <section class="overview" id="overview">
+        <p class="eyebrow" style="color: var(--primary); font-weight: 800; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;">Source of truth</p>
+        <h2>Implementation contract</h2>
+        <p>Each entry below maps one product condition to its root-level HTML file. The linked HTML files are authoritative for production markup; the compact previews here document their exact body copy, checkmark lists, callouts, CTA labels, and runtime variables.</p>
+        <div class="contract-grid">
+          <div class="contract"><strong>Layout</strong><span>600px white card, 16px radius, 1px <code>#DDDDDD</code> border, and a <code>#f1edf2</code> canvas.</span></div>
+          <div class="contract"><strong>Header</strong><span><code>allbuddy</code> links to <code>https://allbuddy.com</code>; <code>Login</code> links to <code>https://allbuddy.com/login</code> with <code>#F8F8F8</code> block background.</span></div>
+          <div class="contract"><strong>CTA</strong><span>Centered primary <code>#913175</code> button with an 8px radius and white Inter text.</span></div>
+          <div class="contract"><strong>Footer</strong><span>Social media icons (X, LinkedIn, Instagram, YouTube), App Store &amp; Play Store badges (36px height), &copy; 2026 allbuddy. All rights reserved. | Privacy Policy, and Bangalore, India.</span></div>
+          <div class="contract"><strong>Typography</strong><span>Inter font globally with email-safe fallbacks. Mobile headings reduce to 20px and body copy to 15px.</span></div>
+          <div class="contract"><strong>Checkmark Lists</strong><span>2-column table layout directly on card surface using 20x20px green check icon and 500 font-weight Inter text.</span></div>
+        </div>
+        <div class="notice"><strong>Delivery note:</strong> source files leave the HTML <code>&lt;title&gt;</code> aligned to the notification condition. Configure subject lines and preheaders in the notification service. <strong>Copy note:</strong> the Copy email template action reads and copies the complete linked HTML file.</div>
+      </section>
+
+      <!-- PART 1: EVENTS & HOSTING EMAIL TEMPLATES -->
+      <section class="module" id="part1">
+        <div class="module-heading">
+          <div>
+            <h2>Part 1: Events &amp; Hosting Email Templates</h2>
+            <p>Onboarding, bank account verification, event creation, ticket bookings, reminders, cancellations, and settlements.</p>
+          </div>
+          <span class="count">13 templates</span>
+        </div>
+        
+        <!-- NOTIFICATION 1 -->
+        <article class="template-card" id="notification-1" data-template="Welcome_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 1</p>
+            <div class="card-title-row">
+              <h3>User Onboarding</h3>
+              <a class="source-link" href="../Welcome_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Onboarded User</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; Start Networking</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{First Name}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Welcome_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Welcome_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 2 -->
+        <article class="template-card" id="notification-2" data-template="Payout_Bank_Verification_Success_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 2</p>
+            <div class="card-title-row">
+              <h3>Bank Account Verified</h3>
+              <a class="source-link" href="../Payout_Bank_Verification_Success_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Event Host / Organizer</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; Manage Payout Settings</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{First Name}}</code><code>{{Last 4 Digits}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Payout_Bank_Verification_Success_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Payout_Bank_Verification_Success_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 3 -->
+        <article class="template-card" id="notification-3" data-template="Payout_Bank_Verification_Error_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 3</p>
+            <div class="card-title-row">
+              <h3>Bank Account Verification Failed</h3>
+              <a class="source-link" href="../Payout_Bank_Verification_Error_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Event Host / Organizer</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; Update Bank Details &amp; Contact Support</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{First Name}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Payout_Bank_Verification_Error_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Payout_Bank_Verification_Error_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 4 -->
+        <article class="template-card" id="notification-4" data-template="Event_Created_Success_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 4</p>
+            <div class="card-title-row">
+              <h3>Event Created (Host)</h3>
+              <a class="source-link" href="../Event_Created_Success_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Event Host</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; View Event &amp; {{Virtual Meeting Link}} &amp; Share Event</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{Host Name}}</code><code>{{Event Name}}</code><code>{{Start Date &amp; Time}}</code><code>{{End Date &amp; Time}}</code><code>{{Event Location}}</code><span class="more-vars" style="display:none;"><code>{{Event URL}}</code><code>{{Event Category}}</code><code>{{Event Format}}</code><code>{{Venue Name}}</code><code>{{Venue Address}}</code><code>{{Virtual Meeting Link}}</code><code>{{Max Capacity}}</code><code>{{Visibility}}</code><code>{{Ticket Price}}</code><code>{{Share Event URL}}</code></span> <button type="button" class="var-toggle-btn" data-count="10" onclick="window.toggleVars(this)">+10 more</button></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Event_Created_Success_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Event_Created_Success_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 5 -->
+        <article class="template-card" id="notification-5" data-template="Booking_Confirmation_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 5</p>
+            <div class="card-title-row">
+              <h3>Booking Confirmation (Attendee)</h3>
+              <a class="source-link" href="../Booking_Confirmation_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Event Attendee</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; View Event &amp; &amp;rarr; Contact the Organizer &amp; View Ticket</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{Attendee Name}}</code><code>{{Event Name}}</code><code>{{Ticket Type}}</code><code>{{Ticket ID}}</code><code>{{Event Date}}</code><span class="more-vars" style="display:none;"><code>{{Event Time}}</code><code>{{Venue / Virtual Link}}</code><code>{{Event URL}}</code><code>{{Order ID}}</code><code>{{Booking Date}}</code><code>{{Ticket Count}}</code><code>{{Payment Method}}</code><code>{{Total Amount}}</code><code>{{Contact Organizer URL}}</code><code>{{Ticket URL}}</code></span> <button type="button" class="var-toggle-btn" data-count="10" onclick="window.toggleVars(this)">+10 more</button></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Booking_Confirmation_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Booking_Confirmation_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 7A -->
+        <article class="template-card" id="notification-7a" data-template="Paid_Event_Booking_Closed_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 7A</p>
+            <div class="card-title-row">
+              <h3>Event Booking Closed – Paid (Host)</h3>
+              <a class="source-link" href="../Paid_Event_Booking_Closed_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Event Host</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; View Full Booking &amp;amp; Revenue Report</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{Host Name}}</code><code>{{Event Name}}</code><code>{{Total Bookings}}</code><code>{{Gross Revenue}}</code><code>{{Platform Fee}}</code><span class="more-vars" style="display:none;"><code>{{GST Amount}}</code><code>{{Net Payout}}</code><code>{{Payout Date}}</code><code>{{Booking Revenue Report URL}}</code></span> <button type="button" class="var-toggle-btn" data-count="4" onclick="window.toggleVars(this)">+4 more</button></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Paid_Event_Booking_Closed_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Paid_Event_Booking_Closed_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 7B -->
+        <article class="template-card" id="notification-7b" data-template="Free_Event_Booking_Closed_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 7B</p>
+            <div class="card-title-row">
+              <h3>Event Booking Closed – Free (Host)</h3>
+              <a class="source-link" href="../Free_Event_Booking_Closed_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Event Host</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; View Event Summary</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{Host Name}}</code><code>{{Event Name}}</code><code>{{Event Summary URL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Free_Event_Booking_Closed_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Free_Event_Booking_Closed_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 8 -->
+        <article class="template-card" id="notification-8" data-template="Attendee_Event_Reminder_One_Day_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 8</p>
+            <div class="card-title-row">
+              <h3>One Day Before Event (Attendee)</h3>
+              <a class="source-link" href="../Attendee_Event_Reminder_One_Day_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Event Attendee</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; View Ticket &amp; View Event Details</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{Attendee Name}}</code><code>{{Event Name}}</code><code>{{Event Date}}</code><code>{{Event Time}}</code><code>{{Venue / Virtual Link}}</code><span class="more-vars" style="display:none;"><code>{{Reporting Time}}</code><code>{{Ticket URL}}</code><code>{{Event URL}}</code></span> <button type="button" class="var-toggle-btn" data-count="3" onclick="window.toggleVars(this)">+3 more</button></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Attendee_Event_Reminder_One_Day_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Attendee_Event_Reminder_One_Day_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 9 -->
+        <article class="template-card" id="notification-9" data-template="Host_Event_Reminder_One_Day_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 9</p>
+            <div class="card-title-row">
+              <h3>One Day Before Event (Host)</h3>
+              <a class="source-link" href="../Host_Event_Reminder_One_Day_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Event Host</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; View Event Overview &amp; View Attendee List</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{Host Name}}</code><code>{{Event Name}}</code><code>{{Event Date}}</code><code>{{Event Time}}</code><code>{{Venue / Virtual Link}}</code><span class="more-vars" style="display:none;"><code>{{Total Registrations}}</code><code>{{Event Overview URL}}</code><code>{{Attendee List URL}}</code></span> <button type="button" class="var-toggle-btn" data-count="3" onclick="window.toggleVars(this)">+3 more</button></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Host_Event_Reminder_One_Day_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Host_Event_Reminder_One_Day_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 14 -->
+        <article class="template-card" id="notification-14" data-template="Attendee_Event_Cancelled_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 14</p>
+            <div class="card-title-row">
+              <h3>Event Cancelled (Attendees)</h3>
+              <a class="source-link" href="../Attendee_Event_Cancelled_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Event Attendees</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; Cancellation Details</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{Attendee Name}}</code><code>{{Event Name}}</code><code>{{Cancellation Details URL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Attendee_Event_Cancelled_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Attendee_Event_Cancelled_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 15 -->
+        <article class="template-card" id="notification-15" data-template="Host_Event_Cancelled_Confirmation_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 15</p>
+            <div class="card-title-row">
+              <h3>Event Cancelled (Host)</h3>
+              <a class="source-link" href="../Host_Event_Cancelled_Confirmation_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Event Host</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; View Cancellation Summary</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{Host Name}}</code><code>{{Event Name}}</code><code>{{Cancellation Summary URL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Host_Event_Cancelled_Confirmation_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Host_Event_Cancelled_Confirmation_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 17 -->
+        <article class="template-card" id="notification-17" data-template="Earnings_Settled_Withdrawal_Available_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 17</p>
+            <div class="card-title-row">
+              <h3>Earnings Settled &amp; Withdrawal (Host)</h3>
+              <a class="source-link" href="../Earnings_Settled_Withdrawal_Available_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Event Host</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; Review Settlement &amp;amp; Withdraw</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{Host Name}}</code><code>{{Event Name}}</code><code>{{Total Bookings}}</code><code>{{Net Payout}}</code><code>{{Settlement Date}}</code><span class="more-vars" style="display:none;"><code>{{Settlement Withdrawal URL}}</code></span> <button type="button" class="var-toggle-btn" data-count="1" onclick="window.toggleVars(this)">+1 more</button></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Earnings_Settled_Withdrawal_Available_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Earnings_Settled_Withdrawal_Available_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 18 -->
+        <article class="template-card" id="notification-18" data-template="Weekly_Discovery_Notification_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 18</p>
+            <div class="card-title-row">
+              <h3>Weekly Discovery Notification (All)</h3>
+              <a class="source-link" href="../Weekly_Discovery_Notification_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">All Registered Users</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; View Event</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{First Name}}</code><code>{{Event 1 Name}}</code><code>{{Event 1 Date &amp; Time}}</code><code>{{Event 1 Location}}</code><code>{{Event 1 URL}}</code><span class="more-vars" style="display:none;"><code>{{Event 2 Name}}</code><code>{{Event 2 Date &amp; Time}}</code><code>{{Event 2 Location}}</code><code>{{Event 2 URL}}</code><code>{{Event 3 Name}}</code><code>{{Event 3 Date &amp; Time}}</code><code>{{Event 3 Location}}</code><code>{{Event 3 URL}}</code><code>{{Event 4 Name}}</code><code>{{Event 4 Date &amp; Time}}</code><code>{{Event 4 Location}}</code><code>{{Event 4 URL}}</code><code>{{Event 5 Name}}</code><code>{{Event 5 Date &amp; Time}}</code><code>{{Event 5 Location}}</code><code>{{Event 5 URL}}</code><code>{{Event 6 Name}}</code><code>{{Event 6 Date &amp; Time}}</code><code>{{Event 6 Location}}</code><code>{{Event 6 URL}}</code></span> <button type="button" class="var-toggle-btn" data-count="20" onclick="window.toggleVars(this)">+20 more</button></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Weekly_Discovery_Notification_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Weekly_Discovery_Notification_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+      </section>
+
+      <!-- PART 2: NETWORKING EMAIL TEMPLATES -->
+      <section class="module" id="part2">
+        <div class="module-heading">
+          <div>
+            <h2>Part 2: Networking Email Templates</h2>
+            <p>Space invitations and member onboarding notifications.</p>
+          </div>
+          <span class="count">1 templates</span>
+        </div>
+        
+        <!-- NOTIFICATION N2 -->
+        <article class="template-card" id="notification-n2" data-template="Space_Invitation_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification N2</p>
+            <div class="card-title-row">
+              <h3>Space Invitation (Invited Member)</h3>
+              <a class="source-link" href="../Space_Invitation_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Invited Member</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; Accept Invitation &amp; View Space Details</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{Invitee Name}}</code><code>{{Space Name}}</code><code>{{Creator Name}}</code><code>{{Accept Invitation URL}}</code><code>{{Space Details URL}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Space_Invitation_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Space_Invitation_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+      </section>
+      <div class="empty-state" id="empty-state">No notification template matches this search.</div>
+    </main>
+  </div>
+
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite"></div>
+
+  <footer class="page-footer">AllBuddy Email Notification Developer Document &middot; Version 1.0 &middot; Internal engineering and product reference</footer>
+
+  <script>
+    (function () {
+      var search = document.getElementById("template-search");
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".template-card"));
+      var modules = Array.prototype.slice.call(document.querySelectorAll(".module"));
+      var emptyState = document.getElementById("empty-state");
+      var copyToast = document.getElementById("copy-toast");
+      var toastTimer;
+
+      function showToast(message, isError) {
+        window.clearTimeout(toastTimer);
+        copyToast.textContent = message;
+        copyToast.classList.toggle("error", Boolean(isError));
+        copyToast.classList.add("visible");
+        toastTimer = window.setTimeout(function () {
+          copyToast.classList.remove("visible");
+        }, 3600);
+      }
+
+      function readWithXhr(url) {
+        return new Promise(function (resolve, reject) {
+          var request = new XMLHttpRequest();
+          request.open("GET", url, true);
+          request.onload = function () {
+            if ((request.status >= 200 && request.status < 300) || (request.status === 0 && request.responseText)) {
+              resolve(request.responseText);
+              return;
+            }
+            reject(new Error("Unable to read template source."));
+          };
+          request.onerror = function () {
+            reject(new Error("Unable to read template source."));
+          };
+          request.send();
+        });
+      }
+
+      function readTemplateSource(url) {
+        if (!window.fetch) return readWithXhr(url);
+
+        return window.fetch(url, { cache: "no-store" }).then(function (response) {
+          if (!response.ok && response.status !== 0) {
+            throw new Error("Unable to read template source.");
+          }
+          return response.text();
+        }).catch(function () {
+          return readWithXhr(url);
+        });
+      }
+
+      function legacyCopy(text) {
+        var input = document.createElement("textarea");
+        input.value = text;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.left = "-9999px";
+        input.style.top = "0";
+        document.body.appendChild(input);
+        input.focus();
+        input.select();
+        var copied = document.execCommand("copy");
+        document.body.removeChild(input);
+        if (!copied) throw new Error("Clipboard access was denied.");
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            legacyCopy(text);
+          });
+        }
+        legacyCopy(text);
+        return Promise.resolve();
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll(".source-link")).forEach(function (sourceLink) {
+        var actions = document.createElement("div");
+        var copyButton = document.createElement("button");
+
+        actions.className = "source-actions";
+        copyButton.className = "copy-source";
+        copyButton.type = "button";
+        copyButton.textContent = "Copy email template";
+        copyButton.setAttribute("aria-label", "Copy " + sourceLink.closest(".template-card").getAttribute("data-template") + " HTML");
+
+        sourceLink.parentNode.insertBefore(actions, sourceLink);
+        actions.appendChild(sourceLink);
+        actions.appendChild(copyButton);
+
+        copyButton.addEventListener("click", function () {
+          var originalLabel = copyButton.textContent;
+          copyButton.disabled = true;
+          copyButton.textContent = "Copying...";
+
+          readTemplateSource(sourceLink.href)
+            .then(copyText)
+            .then(function () {
+              copyButton.textContent = "Copied";
+              showToast(sourceLink.closest(".template-card").getAttribute("data-template") + " copied to the clipboard.", false);
+            })
+            .catch(function () {
+              copyButton.textContent = "Copy unavailable";
+              showToast("The browser blocked local file access. Open the project through localhost, then try again.", true);
+            })
+            .then(function () {
+              window.setTimeout(function () {
+                copyButton.disabled = false;
+                copyButton.textContent = originalLabel;
+              }, 1800);
+            });
+        });
+      });
+
+      search.addEventListener("input", function () {
+        var query = search.value.trim().toLowerCase();
+        var visibleCount = 0;
+
+        cards.forEach(function (card) {
+          var matches = !query || card.textContent.toLowerCase().indexOf(query) !== -1;
+          card.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+
+        var navLinks = Array.prototype.slice.call(document.querySelectorAll("#sidebar-nav .nav-item-link"));
+        navLinks.forEach(function (link) {
+          var matches = !query || link.textContent.toLowerCase().indexOf(query) !== -1;
+          link.style.display = matches ? "flex" : "none";
+        });
+
+        modules.forEach(function (module) {
+          module.hidden = !module.querySelector(".template-card:not([hidden])");
+        });
+
+        emptyState.classList.toggle("visible", visibleCount === 0);
+      });
+
+      window.addEventListener("load", function () {
+        var target = window.location.hash && document.querySelector(window.location.hash);
+        if (target) {
+          window.setTimeout(function () {
+            target.scrollIntoView({ block: "start" });
+          }, 100);
+        }
+      });
+    }());
+  </script>
+
+  <script>
+    (function () {
+      function resizeIframe(iframe) {
+        try {
+          var doc = iframe.contentDocument || iframe.contentWindow.document;
+          var height = doc.documentElement.scrollHeight || doc.body.scrollHeight;
+          iframe.style.height = height + 'px';
+        } catch (e) {
+          iframe.style.height = '600px';
+        }
+      }
+
+      window.addEventListener("load", function () {
+        var iframes = Array.prototype.slice.call(document.querySelectorAll(".template-iframe"));
+        iframes.forEach(function (iframe) {
+          iframe.addEventListener("load", function () {
+            resizeIframe(iframe);
+          });
+          // Also resize immediately in case it is already loaded
+          if (iframe.contentDocument && iframe.contentDocument.readyState === 'complete') {
+            resizeIframe(iframe);
+          }
+        });
+      });
+    }());
+  </script>
+</body>
+</html>

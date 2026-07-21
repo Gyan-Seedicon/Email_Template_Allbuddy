@@ -4,33 +4,44 @@ This repository contains production-ready, responsive HTML email templates for *
 
 ## 📂 Repository Structure
 
-* 📄 [Welcome_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Welcome_Template.html) - The primary onboarding and welcoming email template. Used as the base baseline for all future template designs.
-* 📄 [Event_Created_Success_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Event_Created_Success_Template.html) - Event creation confirmation email with event summary and cover-photo card.
-* 📄 [Booking_Confirmation_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Booking_Confirmation_Template.html) - Attendee booking confirmation email with QR e-ticket, event card, order summary, and helpful links.
-* 📄 [Paid_Event_Booking_Closed_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Paid_Event_Booking_Closed_Template.html) - Paid event booking-closed email with revenue summary and payout details.
-* 📄 [Earnings_Settled_Withdrawal_Available_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Earnings_Settled_Withdrawal_Available_Template.html) - Host settlement email for available withdrawal after event completion.
-* 📄 [Weekly_Discovery_Notification_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Weekly_Discovery_Notification_Template.html) - Marketing discovery email with responsive two-column event cards.
-* 📄 [Free_Event_Booking_Closed_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Free_Event_Booking_Closed_Template.html) - Free event booking-closed email with event summary CTA.
-* 📄 [Attendee_Event_Reminder_One_Day_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Attendee_Event_Reminder_One_Day_Template.html) - Attendee one-day event reminder with ticket QR and event details.
-* 📄 [Host_Event_Reminder_One_Day_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Host_Event_Reminder_One_Day_Template.html) - Host one-day event reminder with checklist and event overview details.
-* 📄 [Attendee_Event_Cancelled_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Attendee_Event_Cancelled_Template.html) - Attendee event-cancelled notice with cancellation and discovery CTAs.
-* 📄 [Host_Event_Cancelled_Confirmation_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Host_Event_Cancelled_Confirmation_Template.html) - Host event-cancelled confirmation with cancellation summary CTA.
-* 📄 [Payout_Bank_Verification_Success_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Payout_Bank_Verification_Success_Template.html) - Success-state payout bank verification email template.
-* 📄 [Payout_Bank_Verification_Error_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Payout_Bank_Verification_Error_Template.html) - Error-state payout bank verification email template.
-* 📄 [index.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/index.html) - Dev entrypoint template.
-* 📁 `reference-email/` - Reference branding files and legacy design blocks:
-  * 📄 [Context.md](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/reference-email/Context.md) - The design system manual, layout principles, and production specifications.
-  * 📄 [Combined_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/reference-email/Combined_Template.html) - Standard branding references.
+* 📄 [Welcome_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Welcome_Template.html) - The primary onboarding and welcoming email template.
+* 📄 [Space_Invitation_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Space_Invitation_Template.html) - Networking Space invitation email template.
+* 📄 [Payout_Verification_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Payout_Verification_Template.html) - Bank account payout verification template.
+* 📁 `reference-email/` - Reference branding files and developer documentation:
+  * 📄 [AllBuddy_Email_DevDoc.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/reference-email/AllBuddy_Email_DevDoc.html) - Interactive developer reference document featuring search/filter, template HTML copy actions, and visual previews.
+  * 📄 [Context.md](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/reference-email/Context.md) - Design system manual, layout principles, and production specifications.
+  * 📄 [Combined_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/reference-email/Combined_Template.html) - Standard branding reference.
+* 📁 `scripts/` - Utility scripts:
+  * 📄 `sync_devdoc.js` - Automated sync engine to keep Developer Documentation synchronized with template changes.
+
+## ⚡ Developer Documentation & Sync Script
+
+### How to Run the Sync Script
+Whenever you add a new template or edit any existing root-level template HTML file, run the sync script to automatically update [AllBuddy_Email_DevDoc.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/reference-email/AllBuddy_Email_DevDoc.html):
+
+```bash
+# Using npm
+npm run sync
+
+# OR using node directly
+node scripts/sync_devdoc.js
+```
+
+The script will:
+1. Scan all root-level `*_Template.html` files.
+2. Parse runtime variables, headings, CTAs, and body markup.
+3. Dynamically update `reference-email/AllBuddy_Email_DevDoc.html`.
+4. Output a concise summary report to the console showing added, updated, or removed templates.
 
 ## 🎨 Branding Guidelines
 
 * **Primary Brand Color**: `#913175` (Purple)
 * **Background Color**: `#f1edf2` (Soft lavender-grey backdrop)
 * **Typography**: Global `Inter` font stack.
-* **Layout Structure**: White rounded card container (`border-radius: 16px`) centered on the `#f1edf2` background, with a clean top header and mockup-aligned footer.
+* **Layout Structure**: White rounded card container (`border-radius: 16px`) centered on the `#f1edf2` background, with a clean top header and Eventbrite-style footer.
 
 ## 📱 Mobile Optimizations
 
-* **Margins**: Set container wrappers to `padding: 12px 12px` on mobile viewports (≤ 480px) to guarantee a visual side margin and prevent edge-to-edge layouts.
-* **Fluid Scaling**: All tables use fluid `width="100%"` attributes with `max-width` CSS constraints to prevent Outlook and Gmail layout collapse bugs.
-* **Header Auto-scale**: Logos and links auto-scale typography (`22px` for logo) and padding (`16px`) on mobile viewports to prevent crowded lines.
+* **Margins**: Container wrappers use `padding: 12px 12px` on mobile viewports (≤ 480px) to guarantee side margins and prevent edge-to-edge rendering.
+* **Fluid Scaling**: Tables use `width="100%"` with `max-width` CSS constraints to prevent Outlook and Gmail rendering bugs.
+* **Header Scaling**: Logo and links auto-scale typography (`22px` for logo) on mobile viewports.
