@@ -7,6 +7,8 @@ This repository contains production-ready, responsive HTML email templates for *
 * 📄 [Welcome_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Welcome_Template.html) - The primary onboarding and welcoming email template.
 * 📄 [Space_Invitation_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Space_Invitation_Template.html) - Networking Space invitation email template.
 * 📄 [Payout_Verification_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Payout_Verification_Template.html) - Bank account payout verification template.
+* 📄 [index.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/index.html) - Root entry point that automatically redirects to the Developer Documentation.
+* 📄 [vercel.json](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/vercel.json) - Vercel deployment config that rewrites root URL `/` to `reference-email/AllBuddy_Email_DevDoc.html`.
 * 📁 `reference-email/` - Reference branding files and developer documentation:
   * 📄 [AllBuddy_Email_DevDoc.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/reference-email/AllBuddy_Email_DevDoc.html) - Interactive developer reference document featuring search/filter, template HTML copy actions, and visual previews.
   * 📄 [Context.md](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/reference-email/Context.md) - Design system manual, layout principles, and production specifications.
