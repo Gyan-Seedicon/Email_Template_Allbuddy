@@ -1,0 +1,558 @@
+const {
+  Document, Packer, Paragraph, TextRun, HeadingLevel, Table, TableRow, TableCell,
+  WidthType, BorderStyle, ShadingType, AlignmentType, PageBreak, LevelFormat,
+  VerticalAlign, Footer, PageNumber, TableOfContents,
+} = require("docx");
+const fs = require("fs");
+
+// ---------- Brand palette ----------
+const BRAND = "913175";
+const BRAND_TINT = "F4E7EF";   // light tint for header/callout fills
+const BRAND_TINT2 = "FBF5F8";  // very light tint for zebra rows
+const INK = "222222";
+const SUBHEAD_INK = "1A1A1A";
+const GRAY = "6E6E6E";
+const LINE = "E3D8E0";
+const FONT = "Calibri";
+const FULL_W = 9360; // usable width at 1in margins, Letter
+
+// ---------- numbering ----------
+const numberingConfig = {
+  config: [
+    {
+      reference: "bullets",
+      levels: [
+        { level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
+          style: { paragraph: { indent: { left: 460, hanging: 260 } } } },
+      ],
+    },
+  ],
+};
+
+// ---------- small helpers ----------
+function h2(text) {
+  return new Paragraph({
+    heading: HeadingLevel.HEADING_2,
+    spacing: { before: 340, after: 130 },
+    border: { bottom: { color: BRAND, space: 3, style: BorderStyle.SINGLE, size: 6 } },
+    children: [new TextRun({ text, bold: true, color: BRAND, size: 27, font: FONT })],
+  });
+}
+function h3(text) {
+  return new Paragraph({
+    heading: HeadingLevel.HEADING_3,
+    spacing: { before: 220, after: 90 },
+    children: [new TextRun({ text, bold: true, color: "3A3A3A", size: 22, font: FONT })],
+  });
+}
+function label(text) {
+  return new Paragraph({
+    spacing: { before: 260, after: 30 },
+    children: [new TextRun({ text: text.toUpperCase(), bold: true, color: BRAND, size: 17, font: FONT })],
+  });
+}
+function p(text, opts = {}) {
+  return new Paragraph({
+    spacing: { after: opts.after ?? 150, line: 270 },
+    children: [new TextRun({ text, font: FONT, size: opts.size ?? 21, color: opts.color ?? INK, italics: !!opts.italics, bold: !!opts.bold })],
+  });
+}
+function bul(text) {
+  return new Paragraph({
+    numbering: { reference: "bullets", level: 0 },
+    spacing: { after: 90 },
+    children: [new TextRun({ text, font: FONT, size: 21, color: INK })],
+  });
+}
+function bulLead(lead, rest) {
+  return new Paragraph({
+    numbering: { reference: "bullets", level: 0 },
+    spacing: { after: 90 },
+    children: [
+      new TextRun({ text: lead + ": ", bold: true, color: SUBHEAD_INK, font: FONT, size: 21 }),
+      new TextRun({ text: rest, font: FONT, size: 21, color: INK }),
+    ],
+  });
+}
+function hr() {
+  return new Paragraph({
+    spacing: { before: 60, after: 220 },
+    border: { bottom: { color: BRAND, space: 1, style: BorderStyle.SINGLE, size: 4 } },
+    children: [new TextRun({ text: "", size: 2 })],
+  });
+}
+function quoteBlock(text, attribution) {
+  return [
+    new Paragraph({
+      spacing: { before: 160, after: 30 },
+      indent: { left: 360 },
+      border: { left: { color: BRAND, space: 12, style: BorderStyle.SINGLE, size: 18 } },
+      children: [new TextRun({ text: `"${text}"`, italics: true, color: "3A3A3A", font: FONT, size: 21 })],
+    }),
+    new Paragraph({
+      indent: { left: 360 },
+      spacing: { after: 210 },
+      border: { left: { color: BRAND, space: 12, style: BorderStyle.SINGLE, size: 18 } },
+      children: [new TextRun({ text: attribution, bold: true, color: BRAND, font: FONT, size: 19 })],
+    }),
+  ];
+}
+function calloutBox(titleText, bodyText) {
+  return new Table({
+    width: { size: FULL_W, type: WidthType.DXA },
+    columnWidths: [FULL_W],
+    borders: {
+      top: { style: BorderStyle.SINGLE, size: 4, color: BRAND }, bottom: { style: BorderStyle.SINGLE, size: 4, color: BRAND },
+      left: { style: BorderStyle.SINGLE, size: 4, color: BRAND }, right: { style: BorderStyle.SINGLE, size: 4, color: BRAND },
+      insideHorizontal: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" }, insideVertical: { style: BorderStyle.NONE, size: 0, color: "FFFFFF" },
+    },
+    rows: [new TableRow({ children: [new TableCell({
+      width: { size: FULL_W, type: WidthType.DXA },
+      shading: { type: ShadingType.CLEAR, fill: BRAND_TINT },
+      margins: { top: 160, bottom: 170, left: 220, right: 220 },
+      children: [
+        new Paragraph({ spacing: { after: 70 }, children: [new TextRun({ text: titleText, bold: true, color: BRAND, font: FONT, size: 21 })] }),
+        new Paragraph({ children: [new TextRun({ text: bodyText, font: FONT, size: 21, color: INK })] }),
+      ],
+    })] })],
+  });
+}
+function dataTable(headers, rows, colWidths) {
+  const mkCell = (text, i, isHeader, shade) => new TableCell({
+    width: { size: colWidths[i], type: WidthType.DXA },
+    shading: { type: ShadingType.CLEAR, fill: shade },
+    verticalAlign: VerticalAlign.CENTER,
+    margins: { top: 100, bottom: 100, left: 130, right: 130 },
+    children: [new Paragraph({ children: [new TextRun({ text, bold: isHeader, color: isHeader ? "FFFFFF" : INK, font: FONT, size: 19 })] })],
+  });
+  const headerRow = new TableRow({ tableHeader: true, children: headers.map((hd, i) => mkCell(hd, i, true, BRAND)) });
+  const bodyRows = rows.map((r, ridx) => new TableRow({ children: r.map((c, i) => mkCell(c, i, false, ridx % 2 === 0 ? "FFFFFF" : BRAND_TINT2)) }));
+  return new Table({
+    width: { size: colWidths.reduce((a, b) => a + b, 0), type: WidthType.DXA },
+    columnWidths: colWidths,
+    borders: {
+      top: { style: BorderStyle.SINGLE, size: 2, color: LINE }, bottom: { style: BorderStyle.SINGLE, size: 2, color: LINE },
+      left: { style: BorderStyle.SINGLE, size: 2, color: LINE }, right: { style: BorderStyle.SINGLE, size: 2, color: LINE },
+      insideHorizontal: { style: BorderStyle.SINGLE, size: 2, color: LINE }, insideVertical: { style: BorderStyle.SINGLE, size: 2, color: LINE },
+    },
+    rows: [headerRow, ...bodyRows],
+  });
+}
+function ctaRun(text) {
+  return new TextRun({ text: "  " + text + "  ", bold: true, color: "FFFFFF", font: FONT, size: 19, shading: { type: ShadingType.CLEAR, fill: BRAND } });
+}
+function ghostCtaRun(text) {
+  return new TextRun({ text: "  " + text + "  ", bold: true, color: BRAND, font: FONT, size: 19 });
+}
+function heroOption(labelText, headline, sub, primary, secondary, micro) {
+  const out = [];
+  out.push(new Paragraph({ spacing: { before: 260, after: 70 }, children: [new TextRun({ text: labelText, bold: true, color: BRAND, size: 19, font: FONT })] }));
+  out.push(new Paragraph({
+    spacing: { after: 90 }, indent: { left: 300 },
+    border: { left: { color: BRAND, space: 12, style: BorderStyle.SINGLE, size: 22 } },
+    children: [new TextRun({ text: headline, bold: true, color: SUBHEAD_INK, size: 29, font: FONT })],
+  }));
+  out.push(new Paragraph({ spacing: { after: 110 }, indent: { left: 300 }, children: [new TextRun({ text: sub, color: INK, size: 21, font: FONT })] }));
+  out.push(new Paragraph({ spacing: { after: 60 }, indent: { left: 300 }, children: [ctaRun(primary), ghostCtaRun(secondary)] }));
+  if (micro) out.push(new Paragraph({ spacing: { after: 260 }, indent: { left: 300 }, children: [new TextRun({ text: micro, italics: true, color: GRAY, size: 18, font: FONT })] }));
+  return out;
+}
+function partDivider(kicker, title, deck) {
+  const out = [];
+  out.push(new Paragraph({ children: [new PageBreak()] }));
+  out.push(new Paragraph({
+    spacing: { before: 400, after: 60 },
+    border: { top: { color: BRAND, space: 8, style: BorderStyle.SINGLE, size: 14 } },
+    children: [new TextRun({ text: kicker.toUpperCase(), bold: true, color: BRAND, size: 20, font: FONT })],
+  }));
+  out.push(new Paragraph({
+    heading: HeadingLevel.HEADING_1,
+    spacing: { after: deck ? 90 : 300 },
+    children: [new TextRun({ text: title, bold: true, color: SUBHEAD_INK, size: 44, font: FONT })],
+  }));
+  if (deck) {
+    out.push(new Paragraph({
+      spacing: { after: 300 },
+      border: { bottom: { color: BRAND, space: 10, style: BorderStyle.SINGLE, size: 14 } },
+      children: [new TextRun({ text: deck, italics: true, color: GRAY, size: 22, font: FONT })],
+    }));
+  }
+  return out;
+}
+
+const body = [];
+
+// ================= COVER PAGE =================
+body.push(new Paragraph({ spacing: { before: 1400 }, alignment: AlignmentType.CENTER,
+  children: [new TextRun({ text: "ALL BUDDY", bold: true, color: BRAND, size: 60, font: FONT })] }));
+body.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 160, after: 0 },
+  children: [new TextRun({ text: "Landing Page Content & GTM / SEO Strategy", color: SUBHEAD_INK, size: 30, font: FONT })] }));
+body.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 220, after: 220 },
+  border: { bottom: { color: BRAND, space: 8, style: BorderStyle.SINGLE, size: 10 } },
+  children: [new TextRun({ text: " ", size: 2 })] }));
+body.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 60 },
+  children: [new TextRun({ text: "From first hello to CRM-synced relationship", italics: true, color: GRAY, size: 23, font: FONT })] }));
+body.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 700 },
+  children: [new TextRun({ text: "Prepared August 2026  ·  Based on a live audit of allbuddy.ai and the current competitive field", color: GRAY, size: 18, font: FONT })] }));
+
+body.push(new Paragraph({ children: [new PageBreak()] }));
+
+// ================= HOW TO USE =================
+body.push(h2("How This Document Is Organized"));
+body.push(p("This is a single working document, not a mockup — the focus is content, structure, and strategy, styled just enough to be easy to navigate. Hand Part 2 directly to design/dev as the copy source of truth."));
+body.push(bulLead("Part 1 — Strategic Foundation", "where All Buddy actually sits against the competitive field, who the homepage needs to convince, and the SEO plan behind the copy."));
+body.push(bulLead("Part 2 — Landing Page Copy", "section-by-section, ready to build: SEO metadata, hero options, features, Spaces, pricing, FAQ, and everything between."));
+body.push(bulLead("Part 3 — SEO Content Roadmap", "what to build next once the homepage ships — comparison pages, blog pillars, and technical SEO items."));
+body.push(new Paragraph({ spacing: { before: 200 } }));
+body.push(calloutBox("Two things flagged up front",
+  "1) The live product uses \"All Buddy\" (two words) throughout its UI, so this document does too — flag if \"AllBuddy\" as one word is the intended direction going forward. 2) CRM sync is marked \"coming soon\" on the current site and the public events directory currently shows 0 of 0 events — copy below is written to stay accurate to what's actually live today, with coming-soon items clearly marked as such."));
+
+// ================= PART 1 =================
+body.push(...partDivider("Part One", "Strategic Foundation", "Where All Buddy sits, who it needs to convince, and the SEO logic behind the page"));
+
+body.push(h2("1.1  Where All Buddy Sits in a Market That Split Into Five"));
+body.push(p("Two years ago, \"digital business card\" was one category. It isn't anymore. Your own research shows it clearly: five distinct segments now compete for the same moment — someone meeting someone new. All Buddy's opening is that almost nobody else tries to own more than one of them at a time."));
+body.push(dataTable(
+  ["Segment", "Representative Players", "What They Own", "The Opening for All Buddy"],
+  [
+    ["Digital Business Card & NFC", "Popl, Blinq, HiHello, Wave Connect, Linq, Mobilo, V1CE, Uniqode, Tapt, Dot, Haystack, Beaconstac", "The moment of exchange — sharing contact info fast, and sharing it well", "Most stop at the handshake. Few remember why the contact mattered a month later."],
+    ["Event Networking & Lead Capture", "Swapcard, Brella, vFairs, Cvent, Whova, EventMobi, Leadature, iCapture", "The event itself — agendas, matchmaking, badge scanning at scale", "Built for the organizer running the event, not the attendee who has to remember 40 people afterward."],
+    ["CRM & Contact Intelligence", "HubSpot, Salesforce, Pipedrive, Zoho CRM, Attio, Clay, Folk", "What happens after a contact lands in the system — pipeline, deals, enrichment", "Nobody opens a full CRM after a coffee chat. Too heavy for the moment of capture."],
+    ["Professional Identity", "Linktree, Bento, Carrd, About.me, Taplink", "The public, broadcast-facing profile or bio link", "One-way personal branding tools, not two-way relationship memory."],
+    ["AI Networking & Contact Memory", "Dex, Clay Earth, Monica, Affinity", "Remembering individual relationships and nudging you to reach out", "Almost entirely solo tools — no shared way for a team to build one network from one event."],
+  ],
+  [1650, 2600, 2500, 2610]
+));
+body.push(p("All Buddy's opening: it's already touching four of these five tiers in one app — a shareable digital card, event discovery, contextual contact memory, and team Spaces — with CRM sync rolling out now to close the loop on the third.", { after: 260 }));
+
+body.push(h2("1.2  Positioning Statement"));
+body.push(quoteBlock(
+  "For professionals and teams who network in person, All Buddy is the app that turns every handshake into a remembered, followed-up, CRM-ready contact — without ever opening a spreadsheet. Unlike card-only apps, All Buddy remembers the context. Unlike personal CRMs, All Buddy works for a team, not just one person in it.",
+  "— working positioning statement, for internal alignment"
+));
+
+body.push(h2("1.3  Who the Homepage Has to Convince"));
+body.push(dataTable(
+  ["Persona", "What They're Actually Googling", "What Wins Them Over"],
+  [
+    ["Sales & BD reps working events", "\"event lead capture app\", \"digital business card for sales teams\"", "CRM sync, the leaderboard, Spaces"],
+    ["Founders & execs who network solo", "\"app to remember people I meet\", \"personal CRM\"", "Voice notes, gentle reminders, zero setup"],
+    ["Event & marketing teams running a booth", "\"team digital business card\", \"shared contacts app for events\"", "Spaces, instant invites, live leaderboard"],
+    ["Recruiters & talent teams (untested, worth piloting)", "\"career fair contact app\", \"candidate tracking on the go\"", "Fast tagging, follow-up cadences"],
+  ],
+  [2200, 3580, 3580]
+));
+
+body.push(h2("1.4  Four Messaging Pillars"));
+body.push(p("Every section of the page should be proving one of these four promises. If a section doesn't clearly serve one, cut it."));
+body.push(bulLead("Capture anything, instantly", "scan, tap, or type — nothing gets lost in the shuffle of an event"));
+body.push(bulLead("Remember why it mattered", "voice notes and context, not just a name and a job title"));
+body.push(bulLead("Never miss a follow-up", "reminders and templates that turn \"I'll reach out\" into done"));
+body.push(bulLead("Built for teams, not just individuals", "Spaces make the network the company's, not just one rep's", { after: 260 }));
+
+body.push(h2("1.5  Audit — What allbuddy.ai Already Gets Right, and What to Fix"));
+body.push(p("A live pass on the current site before writing new copy. This isn't a criticism list — several of these are genuine, underused strengths."));
+body.push(dataTable(
+  ["Area", "Finding", "Recommendation"],
+  [
+    ["Hero headline", "\"Never Forget Who You Met, Where You Met, or What You Discussed\" is strong and memorable, but carries zero target keywords", "Keep the headline as-is; move keyword weight into the subheadline (see Part 2)"],
+    ["Primary navigation", "\"Event Features,\" \"Digital Card,\" \"Network Features,\" and \"CRM\" all currently link to \"/\"", "Point each to a real on-page anchor or subpage — both for UX and for internal-linking SEO value"],
+    ["Testimonials eyebrow", "Currently reads \"...people who use Seedicon...\" — Seedicon is the parent company, not the product", "Replace with \"All Buddy\" (fixed copy in Part 2)"],
+    ["\"Smart Relationship Management\" subhead", "Contains a duplicated, garbled fragment from what reads like a past edit", "Rewrite clean (fixed copy in Part 2)"],
+    ["Public events directory", "Live, but currently shows 0 of 0 events", "Don't lead marketing with \"browse events\" until it's seeded; use a waitlist / \"coming to your city\" state instead"],
+    ["Legal & security footer", "Already unusually thorough for this stage — DPA, data retention policy, InfoSec policy, a dedicated business-card-processing policy", "Surface this as a trust row directly on the homepage, not just buried in the footer"],
+    ["Language switcher", "Six languages already live in the UI", "Confirm hreflang tags are implemented so this localization work also earns international SEO credit"],
+    ["Free plan", "Genuinely generous — 100 contacts, unlimited events, no time limit, not a crippled trial", "State this explicitly and often. It directly answers the #1 complaint in Popl, HiHello, Wave, and Blinq reviews: cost and paywalls"],
+  ],
+  [1900, 3730, 3730]
+));
+
+body.push(h2("1.6  SEO Strategy Behind the Copy"));
+body.push(h3("1.6.1  Keyword Clusters"));
+body.push(dataTable(
+  ["Cluster", "Example Terms", "Where It Lives On-Page"],
+  [
+    ["Category / card", "digital business card app, NFC business card app, business card scanner app", "Meta title, hero subhead, features H2"],
+    ["CRM / relationship", "personal CRM app, networking CRM, contact management app", "Meta description, integrations section, FAQ"],
+    ["Event / team", "event lead capture app, shared contacts app for teams, team business card app", "Spaces section, personas section"],
+    ["Long-tail informational", "how to remember people you meet at events, how to follow up after networking", "Blog pillar content, FAQ (see Part 3)"],
+    ["Competitor / branded", "Popl alternative, Blinq alternative, best digital business card apps", "Dedicated comparison pages (see Part 3)"],
+  ],
+  [2200, 3580, 3580]
+));
+body.push(h3("1.6.2  The Comparison-Page Pattern Already Works in This Category"));
+body.push(p("G2's own \"Blinq Alternatives\" page — the one your research cites — follows a simple, proven structure: a short intro, a ranked list of alternatives with one honest line each, and an FAQ block answering \"how does X compare to Y.\" That structure is exactly why aggregator pages outrank the products themselves for their own competitor names. All Buddy should own that structure for its own name (see Part 3 for the specific pages to build)."));
+body.push(h3("1.6.3  AI Answer Engines Are Now a Discovery Channel"));
+body.push(p("Popl already publishes a dedicated machine-readable summary of its own positioning for AI models to read and cite. That's still novel enough in this category to be a real edge rather than table stakes. Keep FAQ answers on the homepage factual, specific, and self-contained — sentences a model can lift and cite cleanly — and consider a short plain-language summary page listing what All Buddy does, who it's for, and how it differs from a card-only app or a personal CRM (full recommendation in Part 3)."));
+
+body.push(h2("1.7  Go-to-Market Notes"));
+body.push(bulLead("The free plan is the wedge", "frictionless signup, real value proven at one event, before Pro ever comes up"));
+body.push(bulLead("Spaces is a built-in viral loop", "one person invites five teammates to a Space, and that's five new signups per event at zero acquisition cost — this is worth stating plainly to the team, not just to visitors"));
+body.push(bulLead("The leaderboard is a free activation hook", "gamified booth competition demonstrates team value inside the free tier, which is a low-cost path toward a Pro conversation"));
+body.push(bulLead("Upgrade the testimonials next", "generic five-star quotes are a soft trust signal at this stage; named, verifiable customer logos or short case studies will outperform them as soon as a few are available", { after: 260 }));
+
+// ================= PART 2 =================
+body.push(...partDivider("Part Two", "Landing Page Copy", "Ready to hand to design and development, section by section"));
+
+body.push(h2("SEO Metadata"));
+body.push(bulLead("Title tag (option A, benefit-led)", "\"All Buddy — Never Forget Who You Met or Why It Mattered\""));
+body.push(bulLead("Title tag (option B, keyword-led)", "\"All Buddy: Digital Business Card & Networking CRM App\""));
+body.push(bulLead("Meta description (~155 characters)", "\"Scan a card, tap NFC, or leave a voice note — All Buddy remembers who you met, reminds you to follow up, and syncs to your CRM. Free to start.\""));
+body.push(bulLead("URL", "allbuddy.ai (keep)"));
+body.push(bulLead("Open Graph title/description", "reuse Title Option A and the meta description above for consistent link previews on LinkedIn, X, and WhatsApp share cards", { after: 260 }));
+
+body.push(h2("Primary Navigation"));
+body.push(p("Logo  ·  Product ▾ (Digital Card, Spaces, Reminders, CRM Sync)  ·  Solutions ▾ (For Sales Teams, For Events, For Founders)  ·  Pricing  ·  Blog  ·  Sign In  ·  [ Get Started Free ]", { after: 100 }));
+body.push(p("Every item should route to a real anchor or page — this alone fixes the dead-link issue flagged in the audit.", { italics: true, color: GRAY, size: 19, after: 260 }));
+
+body.push(h2("Hero Section — Three Headline Directions"));
+body.push(p("Three directions worth testing against each other rather than picking blind. Option A is closest to what's already live and proven; B and C are built for different traffic sources."));
+body.push(...heroOption(
+  "OPTION A — Emotional / brand (keep close to current, strengthen the subhead)",
+  "Never Forget Who You Met, Where You Met, or What You Discussed.",
+  "All Buddy is the networking app that turns every business card, badge scan, and voice note into a contact you'll actually follow up with — synced straight to your CRM.",
+  "Get Started Free", "See How Spaces Works",
+  "Free forever for your first 100 contacts. No credit card."
+));
+body.push(...heroOption(
+  "OPTION B — SEO / organic search-forward",
+  "The Digital Business Card That Remembers Everyone You Meet",
+  "Scan, tag, and follow up with every contact from every event — solo or as a team — in one app built for real relationships, not just QR codes.",
+  "Get Started Free", "Watch 60-Second Demo",
+  "Best suited as the version indexed for \"digital business card app\" search traffic."
+));
+body.push(...heroOption(
+  "OPTION C — Team / enterprise-forward",
+  "One Shared Network. Every Contact Your Team Makes.",
+  "Spaces turn your team's conference contacts into one searchable, CRM-ready network — instead of forty business cards in forty different pockets.",
+  "Start a Space Free", "Talk to Sales",
+  "Best suited for outbound, LinkedIn ads, or a dedicated /for/sales-teams page."
+));
+
+body.push(h2("Trust Bar"));
+body.push(p("A stats strip rather than customer logos is the more honest choice at this stage — it turns real, verifiable product facts into a scannable line directly under the hero:", { after: 100 }));
+body.push(p("100 free contacts, no time limit   ·   Unlimited events   ·   6 languages supported   ·   DPA available on request", { bold: true, color: SUBHEAD_INK, after: 260 }));
+
+body.push(h2("The Problem"));
+body.push(label("The problem"));
+body.push(h3("You Have 1,000+ Contacts. But Can You Find the One That Matters?"));
+body.push(p("Cards get lost before you're back at your desk. Contacts get saved with a name and nothing else. The follow-up you meant to send is still sitting, unsent, three weeks later. And when the rep who met them leaves the company, the relationship leaves too."));
+body.push(bul("Cards get lost before you're back at your desk"));
+body.push(bul("Contacts get saved with a name and nothing else"));
+body.push(bul("Follow-ups you meant to send — still haven't", { }));
+
+body.push(h2("All Buddy Digital Card — Core Features"));
+body.push(label("All Buddy Digital Card"));
+body.push(h3("Save Contacts in Seconds. Never Lose a Valuable Connection Again."));
+body.push(new Paragraph({ heading: HeadingLevel.HEADING_3, spacing: { before: 200, after: 70 }, children: [new TextRun({ text: "Scan & Tag Instantly", bold: true, color: BRAND, size: 21, font: FONT })] }));
+body.push(p("Point your camera at a physical card, or type the details manually. Tag every contact the moment you meet them, so nothing gets lost in a pile of cards at the bottom of a bag."));
+body.push(new Paragraph({ heading: HeadingLevel.HEADING_3, spacing: { before: 160, after: 70 }, children: [new TextRun({ text: "Record Contextual Voice Notes", bold: true, color: BRAND, size: 21, font: FONT })] }));
+body.push(p("Say what you'll forget. Attach a quick voice memo right after the conversation — what you talked about, what they need, what to bring up next time."));
+body.push(new Paragraph({ heading: HeadingLevel.HEADING_3, spacing: { before: 160, after: 70 }, children: [new TextRun({ text: "Smart Follow-Ups & Reminders", bold: true, color: BRAND, size: 21, font: FONT })] }));
+body.push(p("Reach out personally over WhatsApp or email using your own templates, or set a follow-up task and let All Buddy remind you before the moment passes."));
+body.push(new Paragraph({ heading: HeadingLevel.HEADING_3, spacing: { before: 160, after: 70 }, children: [new TextRun({ text: "Deep Smart Search", bold: true, color: BRAND, size: 21, font: FONT })] }));
+body.push(p("Find anyone in seconds, even years later. Search and filter by name, company, tag, or the event where you met them.", { after: 260 }));
+
+body.push(h2("How It Works"));
+body.push(label("How it works"));
+body.push(h3("From Handshake to Follow-Up in Three Steps"));
+body.push(bulLead("1. Capture", "scan a card, tap NFC, or share your digital card at any event"));
+body.push(bulLead("2. Remember", "add a voice note or tag while the conversation is still fresh"));
+body.push(bulLead("3. Follow up", "get reminded, send a templated message, and watch it sync to your CRM", { after: 260 }));
+
+body.push(h2("The Team Feature That Changes Everything — Spaces"));
+body.push(label("The team feature that changes everything"));
+body.push(h3("Build a Shared Contact Hub for Every Event."));
+body.push(p("A Space is a shared, purpose-built folder for one event, meeting, or project. Invite the team, and every card anyone scans lands in the same place — searchable, attributed, and safe even if someone leaves the company."));
+body.push(bulLead("Dedicated Spaces", "spin up a shared folder for any event in seconds — no setup, no spreadsheet"));
+body.push(bulLead("Instant Invites", "add teammates with a single link; they're capturing into the same Space within a minute"));
+body.push(bulLead("One Shared Home for Every Card", "every contact scanned by anyone on the team lands in one central, searchable Space — not forty different phones"));
+body.push(bulLead("Live Leaderboard", "see who's collected the most contacts in real time — turns a quiet booth shift into friendly competition"));
+body.push(new Paragraph({ spacing: { before: 160 } }));
+body.push(calloutBox("Why Spaces matter", "When a contact lives in one rep's personal phone, the company loses it the day that rep does. Spaces make the network something the team owns together — not something that walks out the door."));
+body.push(new Paragraph({ spacing: { after: 200 } }));
+
+body.push(h2("Works With Your Stack — Integrations"));
+body.push(label("Works with your stack — coming soon"));
+body.push(h3("Drop Into Your Existing CRM — No Manual Entry"));
+body.push(p("Scan a card at a conference and push clean, structured contact data straight into the tools your team already runs on."));
+body.push(p("HubSpot   ·   Salesforce   ·   Gmail   ·   WhatsApp   ·   LinkedIn   ·   Slack   ·   Google Sheets", { bold: true, color: SUBHEAD_INK }));
+body.push(p("Direct CRM sync is rolling out now. Until then, export every contact to a clean Excel or CSV file in one tap — no re-typing, no lost fields.", { italics: true, color: GRAY, size: 19, after: 260 }));
+
+body.push(h2("Built for How You Actually Network — Personas"));
+body.push(label("Built for how you actually network"));
+body.push(h3("Whether You're Working a Booth or Working a Room"));
+body.push(new Paragraph({ heading: HeadingLevel.HEADING_3, spacing: { before: 180, after: 60 }, children: [new TextRun({ text: "For Sales & BD Teams", bold: true, color: BRAND, size: 20, font: FONT })] }));
+body.push(p("Turn every conference into pipeline the CRM can see. Spaces keep the whole team's leads in one place — CRM sync means no rep has to type a card into Salesforce by hand."));
+body.push(new Paragraph({ heading: HeadingLevel.HEADING_3, spacing: { before: 140, after: 60 }, children: [new TextRun({ text: "For Founders & Executives", bold: true, color: BRAND, size: 20, font: FONT })] }));
+body.push(p("No CRM login required to remember someone matters. Scan, voice-note, and let All Buddy send the reminder before the relationship goes cold."));
+body.push(new Paragraph({ heading: HeadingLevel.HEADING_3, spacing: { before: 140, after: 60 }, children: [new TextRun({ text: "For Event & Marketing Teams", bold: true, color: BRAND, size: 20, font: FONT })] }));
+body.push(p("Run the booth, not the spreadsheet. Invite the whole team to one Space and let the leaderboard do the motivating."));
+body.push(new Paragraph({ heading: HeadingLevel.HEADING_3, spacing: { before: 140, after: 60 }, children: [new TextRun({ text: "For Recruiters & Talent Teams", bold: true, color: BRAND, size: 20, font: FONT })] }));
+body.push(p("Career fairs move fast. Tag candidates the moment you meet them and set a follow-up cadence before the next info session starts.", { after: 100 }));
+body.push(p("Flagged as an untested but promising persona — worth a dedicated landing page to validate before investing in it heavily.", { italics: true, color: GRAY, size: 19, after: 260 }));
+
+body.push(h2("Why Teams Choose All Buddy — Comparison"));
+body.push(label("Why teams choose All Buddy"));
+body.push(h3("One App Instead of Four"));
+body.push(p("Most tools in this space are good at one thing. All Buddy is built to be good at the whole arc — from the handshake to the CRM. This is a category-level comparison by design, not a named-competitor takedown, so it stays accurate as any one competitor's product changes."));
+body.push(dataTable(
+  ["Capability", "Card-Only Apps", "Personal CRMs", "Event Lead Tools", "All Buddy"],
+  [
+    ["Digital card & QR sharing", "Yes", "No", "Sometimes", "Yes"],
+    ["Voice notes & context capture", "Rare", "Sometimes", "No", "Yes"],
+    ["Follow-up reminders & templates", "Rare", "Yes", "Sometimes", "Yes"],
+    ["Shared team Space for one event", "Sometimes, paid", "No — solo tools", "Yes, enterprise-priced", "Yes, on the free plan"],
+    ["CRM sync", "Sometimes, paid", "Rare", "Yes", "Rolling out"],
+    ["Usable free plan", "Rare", "Sometimes", "Rare", "Yes"],
+  ],
+  [2760, 1650, 1650, 1650, 1650]
+));
+
+body.push(h2("Transparent Pricing"));
+body.push(label("Transparent pricing"));
+body.push(h3("Free to Start. Built to Scale."));
+body.push(p("Host and attend unlimited events, then manage contacts free. Upgrade when the team needs more."));
+body.push(new Table({
+  width: { size: FULL_W, type: WidthType.DXA }, columnWidths: [4680, 4680],
+  borders: {
+    top: { style: BorderStyle.SINGLE, size: 2, color: LINE }, bottom: { style: BorderStyle.SINGLE, size: 2, color: LINE },
+    left: { style: BorderStyle.SINGLE, size: 2, color: LINE }, right: { style: BorderStyle.SINGLE, size: 2, color: LINE },
+    insideHorizontal: { style: BorderStyle.SINGLE, size: 2, color: LINE }, insideVertical: { style: BorderStyle.SINGLE, size: 2, color: LINE },
+  },
+  rows: [new TableRow({ children: [
+    new TableCell({ width: { size: 4680, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: "FFFFFF" }, margins: { top: 180, bottom: 180, left: 200, right: 200 }, children: [
+      new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "Free", bold: true, color: BRAND, size: 24, font: FONT })] }),
+      new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: "₹0 / forever", bold: true, color: SUBHEAD_INK, size: 20, font: FONT })] }),
+      new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "Unlimited event hosting and attendance", size: 19, font: FONT, color: INK })] }),
+      new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "Up to 100 contacts with full context", size: 19, font: FONT, color: INK })] }),
+      new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "Business card scanning", size: 19, font: FONT, color: INK })] }),
+      new Paragraph({ spacing: { after: 140 }, children: [new TextRun({ text: "Digital business card and Spaces", size: 19, font: FONT, color: INK })] }),
+      new Paragraph({ children: [ctaRun("Get Started Free")] }),
+    ]}),
+    new TableCell({ width: { size: 4680, type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: BRAND_TINT2 }, margins: { top: 180, bottom: 180, left: 200, right: 200 }, children: [
+      new Paragraph({ spacing: { after: 40 }, children: [new TextRun({ text: "Pro & Enterprise", bold: true, color: BRAND, size: 24, font: FONT })] }),
+      new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: "Custom / flexible pricing", bold: true, color: SUBHEAD_INK, size: 20, font: FONT })] }),
+      new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "Everything in Free", size: 19, font: FONT, color: INK })] }),
+      new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "Unlimited contacts & team Spaces", size: 19, font: FONT, color: INK })] }),
+      new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: "CRM integrations & custom data exports", size: 19, font: FONT, color: INK })] }),
+      new Paragraph({ spacing: { after: 140 }, children: [new TextRun({ text: "Advanced analytics, dedicated support & onboarding", size: 19, font: FONT, color: INK })] }),
+      new Paragraph({ children: [ctaRun("Talk to Us")] }),
+    ]}),
+  ]})],
+}));
+body.push(new Paragraph({ spacing: { after: 260 } }));
+
+body.push(h2("Real Professionals, Real Results — Testimonials"));
+body.push(h3("Real Professionals. Real Results."));
+body.push(p("The people who use All Buddy don't go back to the old way.", { italics: true, color: GRAY, after: 140 }));
+body.push(...quoteBlock("I used to leave conferences with 40 cards and follow up with maybe 5. Now I scan and message before I've left the venue.", "Rajan S. — Head of Partnerships, Fintech"));
+body.push(...quoteBlock("Spaces changed our expo workflow. Six of us collected contacts, and everything landed in one shared folder by morning.", "Ananya T. — Business Development Director"));
+body.push(...quoteBlock("Analytics, bulk messaging, attendee management, and a networking CRM in one free app — exactly what serious events needed.", "Vivek M. — Founder, Executive Events Agency"));
+
+body.push(h2("Frequently Asked Questions"));
+const faqs = [
+  ["What is All Buddy?", "All Buddy is a networking app that helps you save contacts, remember what you talked about, get reminded to follow up, and keep a whole team's event contacts in one shared place."],
+  ["Is All Buddy free to use?", "Yes. The free plan includes unlimited event hosting and attendance, up to 100 contacts with full context, business card scanning, and a digital card with Spaces — no credit card required."],
+  ["What is a Space?", "A Space is a shared folder for one event, meeting, or project. Invite the team, and everyone's scanned contacts land in the same searchable place, instead of staying trapped in individual phones."],
+  ["Does All Buddy connect to my CRM?", "Direct CRM sync with tools like HubSpot and Salesforce is rolling out now. In the meantime, every contact can be exported to a clean CSV or Excel file whenever the team is ready to import them."],
+  ["How do follow-up reminders work?", "Add a follow-up task to any contact and All Buddy sends a reminder before it slips. Reach out using message templates over WhatsApp or email, right from the app."],
+  ["What happens to a Space if someone leaves the team?", "Nothing. Contacts captured inside a Space belong to the Space, not to any one person, so the team's network stays intact even if a teammate moves on."],
+  ["Is my contact data secure?", "Yes. All Buddy is built on documented data-processing, retention, and information-security policies, with a Data Processing Agreement available for teams that need one."],
+  ["Can I use All Buddy without a team?", "Yes. All Buddy works just as well for individual networking as it does for teams — Spaces are there whenever collaboration makes sense."],
+  ["Which languages does All Buddy support?", "All Buddy is available in English, Spanish, French, German, Japanese, and Arabic."],
+];
+faqs.forEach(([q, a]) => {
+  body.push(new Paragraph({ spacing: { before: 180, after: 50 }, children: [new TextRun({ text: q, bold: true, color: SUBHEAD_INK, size: 21, font: FONT })] }));
+  body.push(p(a, { after: 60 }));
+});
+body.push(new Paragraph({ spacing: { after: 200 } }));
+
+body.push(h2("Final Call to Action"));
+body.push(h3("Your Next Contact Is One Scan Away."));
+body.push(p("Join the professionals and teams who stopped losing business cards — and started building a network that remembers."));
+body.push(new Paragraph({ spacing: { after: 80 }, children: [ctaRun("Get Started Free  →")] }));
+body.push(p("Free forever for your first 100 contacts.", { italics: true, color: GRAY, size: 19, after: 260 }));
+
+body.push(h2("Footer"));
+body.push(p("Keep the existing footer information architecture — it's already a genuine trust asset most products at this stage don't have. Organize under: Product, Solutions, Legal, Data & Security, Social.", { after: 100 }));
+body.push(bulLead("Product", "Explore Events, Digital Card, Spaces, CRM, Pricing"));
+body.push(bulLead("Solutions", "For Sales Teams, For Events, For Founders, For Recruiters"));
+body.push(bulLead("Legal", "Terms of Service, Privacy Policy, Refund & Cancellation, Acceptable Use, Disclaimer, Community Guidelines, Anti-Spam Policy"));
+body.push(bulLead("Data & Security", "Data Processing Agreement, Data Retention Policy, Information Security Policy, Contact Data Usage Policy, Business Card Processing Policy"));
+body.push(bulLead("Social", "LinkedIn, X, YouTube, Instagram, WhatsApp Community", { after: 260 }));
+
+// ================= PART 3 =================
+body.push(...partDivider("Part Three", "SEO Content Roadmap", "What to build next, once the homepage ships"));
+
+body.push(h2("Comparison & Alternative Pages"));
+body.push(p("The single highest-leverage SEO move available: own the searches people already run before choosing a tool. This is the exact pattern G2's own alternatives pages use."));
+body.push(bulLead("/alternatives/popl", "\"All Buddy vs Popl\""));
+body.push(bulLead("/alternatives/blinq", "\"All Buddy vs Blinq\""));
+body.push(bulLead("/alternatives/hihello", "\"All Buddy vs HiHello\""));
+body.push(bulLead("/alternatives/dex", "\"All Buddy vs Dex\""));
+body.push(bulLead("/alternatives/hubspot", "\"All Buddy vs HubSpot\" (framed specifically around event networking)"));
+body.push(bulLead("/alternatives/spreadsheet", "\"All Buddy vs a Spreadsheet (or a Shoebox of Cards)\" — evergreen, low competition, high conversion intent", { after: 240 }));
+
+body.push(h2("Persona Landing Pages"));
+body.push(bul("/for/sales-teams"));
+body.push(bul("/for/event-teams"));
+body.push(bul("/for/founders"));
+body.push(bul("/for/recruiters  (pilot before committing budget)", { after: 240 }));
+
+body.push(h2("Blog Pillar Topics"));
+body.push(bul("How to Follow Up After a Conference (With Message Templates)"));
+body.push(bul("How to Remember Everyone You Meet at a Networking Event"));
+body.push(bul("The Business Card Isn't Dead — It's Just Digital: What Changes in 2026"));
+body.push(bul("Personal CRM vs. Business CRM: What's Actually Different"));
+body.push(bul("How to Run a Trade Show Booth Without Losing a Single Lead"));
+body.push(bul("Best Digital Business Card Apps for Sales Teams, Compared"));
+body.push(bul("What Happens to Your Contacts When a Sales Rep Leaves the Company?"));
+body.push(bul("NFC vs QR Business Cards: Which One Actually Gets Scanned?", { after: 240 }));
+
+body.push(h2("Technical & Structured Data Checklist"));
+body.push(bul("FAQPage schema on the homepage FAQ section"));
+body.push(bul("Organization and SoftwareApplication schema on the homepage"));
+body.push(bul("Fix internal nav links currently pointing to \"/\""));
+body.push(bul("hreflang tags across all six live locales"));
+body.push(bul("Unique meta title/description per subpage — comparison pages and persona pages included"));
+body.push(bul("Canonical tags across language variants to avoid duplicate-content flags", { after: 240 }));
+
+body.push(h2("AI Answer Engine Visibility (GEO)"));
+body.push(p("Search isn't only Google anymore. When someone asks ChatGPT, Perplexity, or Gemini \"what's a good app to remember people I meet at conferences,\" All Buddy should be citable. Two low-effort moves get there:"));
+body.push(bulLead("Keep FAQ answers factual and self-contained", "sentences a model can lift and cite cleanly, not marketing copy that needs interpretation"));
+body.push(bulLead("Publish a short, plain-language summary page", "what All Buddy does, who it's for, pricing, and how it differs from card-only apps and personal CRMs — Popl already does this at a dedicated subdomain, and it's still early enough in this category to be a real edge", { after: 240 }));
+
+body.push(h2("Internal Linking Plan"));
+body.push(p("Homepage → persona pages → comparison pages → blog, with every blog post linking back to the single most relevant persona or comparison page — not the homepage — to keep topical relevance tight for search engines."));
+
+// ================= assemble =================
+const doc = new Document({
+  styles: { default: { document: { run: { font: FONT, size: 21, color: INK }, paragraph: { spacing: { line: 268 } } } } },
+  numbering: numberingConfig,
+  sections: [{
+    properties: {
+      page: {
+        size: { width: 12240, height: 15840 },
+        margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 },
+      },
+    },
+    footers: {
+      default: new Footer({
+        children: [new Paragraph({
+          alignment: AlignmentType.CENTER,
+          children: [
+            new TextRun({ text: "All Buddy — Landing Page Content & Strategy   ·   ", color: GRAY, size: 16, font: FONT }),
+            new TextRun({ children: [PageNumber.CURRENT], color: GRAY, size: 16, font: FONT }),
+          ],
+        })],
+      }),
+    },
+    children: body,
+  }],
+});
+
+Packer.toBuffer(doc).then((buf) => {
+  fs.writeFileSync("/home/claude/build/AllBuddy_Landing_Page_Content_Strategy.docx", buf);
+  console.log("written ok, bytes:", buf.length);
+}).catch((e) => { console.error("BUILD ERROR:", e); process.exit(1); });

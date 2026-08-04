@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Buddy Digital Card — Documentation Specification</title>
+<meta name="description" content="Documentation specification for All Buddy Digital Card: URL, Meta Title, Meta Description, Keywords, Copywriting Content and Structure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #913175;
+    --brand-light: #f4e7ef;
+    --text-dark: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-body);
+    background-color: #ffffff;
+    line-height: 1.7;
+    padding-top: 75px !important;
+  }
+
+  /* Navbar Styles */
+  .ab-main-navbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 66px;
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e3d8e0; z-index: 10000; transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+  .ab-main-navbar.nav-hidden { transform: translateY(-100%); opacity: 0; }
+  .ab-nav-container { max-width: 1200px; margin: 0 auto; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+  .ab-brand { font-family: "Plus Jakarta Sans", sans-serif; font-size: 22px; font-weight: 800; text-decoration: none; }
+  .ab-brand-logo { color: #913175; }
+  .ab-brand-accent { color: #1a1a1a; }
+  .ab-nav-menu { display: flex; align-items: center; list-style: none; gap: 8px; margin: 0; padding: 0; }
+  .ab-nav-item { position: relative; }
+  .ab-nav-link { display: flex; align-items: center; gap: 4px; padding: 8px 14px; color: #334155; font-size: 14.5px; font-weight: 600; text-decoration: none; border-radius: 8px; }
+  .ab-nav-link:hover, .ab-nav-link.active { color: #913175; background: #f4e7ef; }
+  .ab-arrow { font-size: 11px; opacity: 0.7; transition: transform 0.2s ease; }
+  .ab-has-dropdown:hover .ab-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  .ab-has-dropdown:hover .ab-arrow { transform: rotate(180deg); }
+  .ab-dropdown { position: absolute; top: 100%; left: 0; min-width: 240px; width: max-content; background: #ffffff; border: 1px solid #e3d8e0; border-radius: 12px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12); padding: 8px; list-style: none; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.2s ease; }
+  .ab-dropdown a { display: block; padding: 8px 12px; color: #334155; font-size: 14px; font-weight: 500; text-decoration: none; border-radius: 6px; white-space: nowrap; }
+  .ab-dropdown a:hover { background: #f4e7ef; color: #913175; }
+  .ab-nav-actions { display: flex; align-items: center; gap: 16px; }
+  .ab-link-signin { color: #334155; font-size: 14.5px; font-weight: 600; text-decoration: none; }
+  .ab-btn-get-started { background: #913175; color: #ffffff; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; }
+
+  /* Surface Document Content */
+  .doc-container {
+    max-width: 860px;
+    margin: 40px auto 80px;
+    padding: 0 24px;
+  }
+
+  .doc-badge {
+    display: inline-block;
+    color: var(--brand);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+
+  h1.doc-h1 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.25;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--brand);
+  }
+
+  .meta-section {
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .meta-row {
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .meta-row strong {
+    color: var(--text-dark);
+    display: inline-block;
+    min-width: 170px;
+  }
+  .meta-code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 14px;
+    color: var(--brand);
+    background: var(--brand-light);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  h2.doc-h2 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 36px 0 16px;
+  }
+
+  h3.doc-h3 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 24px 0 6px;
+  }
+
+  p {
+    font-size: 15.5px;
+    color: var(--text-body);
+    margin-bottom: 16px;
+  }
+
+  ul, ol {
+    margin: 0 0 20px 24px;
+    color: var(--text-body);
+    font-size: 15.5px;
+  }
+  li {
+    margin-bottom: 8px;
+  }
+
+  blockquote {
+    border-left: 4px solid var(--brand);
+    padding: 12px 20px;
+    margin: 20px 0;
+    color: var(--text-dark);
+    font-style: italic;
+  }
+
+  .hr-divider {
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+    margin: 40px 0;
+  }
+
+  .ab-footer { padding: 32px 24px; text-align: center; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border-color); background: #ffffff; }
+  .ab-footer a { color: var(--text-muted); margin: 0 8px; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav class="ab-main-navbar" id="abMainNavbar">
+  <div class="ab-nav-container">
+    <a href="./reference/AllBuddy_Landing_Page_Content_Strategy.html" class="ab-brand">
+      <span class="ab-brand-logo">All</span><span class="ab-brand-accent">Buddy</span>
+    </a>
+    <ul class="ab-nav-menu">
+      <li class="ab-nav-item ab-has-dropdown">
+        <a href="#" class="ab-nav-link active">Features <span class="ab-arrow">▾</span></a>
+        <ul class="ab-dropdown">
+          <li><a href="./allbuddy_digital_card.html">Digital Card</a></li>
+          <li><a href="./allbuddy_spaces.html">Spaces</a></li>
+          <li><a href="./allbuddy_reminders.html">Reminders</a></li>
+          <li><a href="./allbuddy_crm_sync.html">CRM Sync</a></li>
+        </ul>
+      </li>
+      <li class="ab-nav-item ab-has-dropdown">
+        <a href="#" class="ab-nav-link">Use Cases <span class="ab-arrow">▾</span></a>
+        <ul class="ab-dropdown">
+          <li><a href="./allbuddy_for_sales.html">For Sales Teams</a></li>
+          <li><a href="./allbuddy_for_events.html">For Events &amp; Conferences</a></li>
+          <li><a href="./allbuddy_for_founders.html">For Founders</a></li>
+          <li><a href="./allbuddy_for_bizdev.html">For Business Development</a></li>
+          <li><a href="./allbuddy_for_teams.html">For Teams</a></li>
+        </ul>
+      </li>
+      <li class="ab-nav-item"><a href="./allbuddy_pricing.html" class="ab-nav-link">Pricing</a></li>
+      <li class="ab-nav-item"><a href="./allbuddy_blog.html" class="ab-nav-link">Blog</a></li>
+    </ul>
+    <div class="ab-nav-actions">
+      <a href="./allbuddy_signin.html" class="ab-link-signin">Sign In</a>
+      <a href="./allbuddy_signup.html" class="ab-btn-get-started">Get Started Free</a>
+    </div>
+  </div>
+</nav>
+
+<div class="doc-container">
+  <span class="doc-badge">Feature Documentation</span>
+  <h1 class="doc-h1">Feature Page: Digital Card</h1>
+
+  <!-- METADATA ON SURFACE -->
+  <div class="meta-section">
+    <div class="meta-row"><strong>URL:</strong> <span class="meta-code">/features/digital-card</span></div>
+    <div class="meta-row"><strong>Meta title:</strong> All Buddy Digital Card: One Link That's Always Up to Date</div>
+    <div class="meta-row"><strong>Meta description:</strong> Build a shareable digital business card with a QR code and a link that never goes stale. Update it once and everyone who ever saved it sees the change.</div>
+    <div class="meta-row"><strong>Primary keywords:</strong> digital business card, digital business card app, online business card</div>
+    <div class="meta-row"><strong>Secondary keywords:</strong> QR code business card, shareable digital profile, digital business card maker</div>
+  </div>
+
+  <h2 class="doc-h2">H1</h2>
+  <p style="font-size: 18px; font-weight: 700; color: var(--text-dark);">A Business Card That Updates Itself</p>
+
+  <h2 class="doc-h2">Subhead</h2>
+  <p>Build a digital business card once. Share it by QR code or a single link. When a title, number, or company changes, everyone who ever saved it sees the new version automatically.</p>
+
+  <h2 class="doc-h2">CTA</h2>
+  <p>Create Your Free Card</p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">Why it matters</h2>
+  <p>Commonly cited industry research puts the share of paper business cards thrown away within a week at around 88 percent, and even the ones that survive go out of date the moment someone changes roles or a phone number. A box of a hundred printed cards becomes a sunk cost the day one detail changes. And handing someone a card still relies on them typing it in themselves later, which is exactly the step that gets skipped.</p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">What's on the card</h2>
+
+  <h3 class="doc-h3">One editable profile</h3>
+  <p>Name, title, company, phone, email, and location, all in one place, updated in seconds whenever something changes.</p>
+
+  <h3 class="doc-h3">Share by QR code</h3>
+  <p>A dynamic QR code opens the card instantly. The person scanning it doesn't need the app to view it.</p>
+
+  <h3 class="doc-h3">A personal link</h3>
+  <p>A unique All Buddy link that drops into an email signature, a LinkedIn bio, or a text message just as easily as it works at an event.</p>
+
+  <h3 class="doc-h3">Styled like a real card</h3>
+  <p>A clean front and back layout that still feels like a business card, minus the printing.</p>
+
+  <h3 class="doc-h3">Update once, updated everywhere</h3>
+  <p>Change a job title or number and every past share of the card reflects it automatically. No reprint, no reorder, no "actually, here's my new card."</p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">How it works</h2>
+  <ol>
+    <li>Fill in a profile once, name, company, title, and contact details.</li>
+    <li>Share it by QR code at an event, or by link anywhere else.</li>
+    <li>Update it any time. Everyone who has it sees the current version, permanently.</li>
+  </ol>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">Worth knowing</h2>
+  <p>Research on business card perception also shows that people still form an impression from a card's quality, roughly seven in ten say it shapes how they judge a company. A digital card that always looks current does more for that impression than a stack of cards from two roles ago ever could.</p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">FAQ</h2>
+
+  <h3 class="doc-h3">Does the other person need the app to view my card?</h3>
+  <p>No. The card opens in a browser from the QR code or link. Only the person creating a card needs an account.</p>
+
+  <h3 class="doc-h3">Can I keep more than one version of my card?</h3>
+  <p>There's no need to. One profile stays current, so there's never a question of which version someone was handed.</p>
+
+  <h3 class="doc-h3">What happens if I change jobs?</h3>
+  <p>Update the profile once. Every QR code and link already shared automatically shows the new information.</p>
+
+  <h3 class="doc-h3">Is my card private until I choose to share it?</h3>
+  <p>Yes. Sharing happens by choice, through the QR code or link, not by default.</p>
+
+  <hr class="hr-divider">
+
+  <p><strong>Cross link to:</strong> <a href="./allbuddy_for_founders.html" style="color: var(--brand);">For Founders</a>, <a href="./allbuddy_for_sales.html" style="color: var(--brand);">For Sales Teams</a></p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">CTA</h2>
+  <p style="font-size: 17px; font-weight: 700; color: var(--text-dark);">Print runs out. Titles change. A link doesn't. Create Your Free Card →</p>
+
+</div>
+
+<footer class="ab-footer">
+  <p>© 2026 All Buddy Inc. · <a href="./reference/AllBuddy_Landing_Page_Content_Strategy.html">Home</a> · <a href="./allbuddy_for_sales.html">For Sales Teams</a> · <a href="./allbuddy_for_events.html">For Events &amp; Conferences</a> · <a href="./allbuddy_for_founders.html">For Founders</a> · <a href="./allbuddy_for_bizdev.html">For Business Development</a> · <a href="./allbuddy_for_teams.html">For Teams</a></p>
+</footer>
+
+<script>
+(function() {
+  let lastScrollY = window.scrollY;
+  const navbar = document.getElementById("abMainNavbar");
+  if (!navbar) return;
+  window.addEventListener("scroll", () => {
+    const currentScrollY = window.scrollY;
+    if (currentScrollY > lastScrollY && currentScrollY > 80) {
+      navbar.classList.add("nav-hidden");
+    } else if (currentScrollY < lastScrollY) {
+      navbar.classList.remove("nav-hidden");
+    }
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

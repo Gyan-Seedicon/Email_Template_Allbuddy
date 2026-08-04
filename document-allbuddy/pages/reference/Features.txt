@@ -1,0 +1,211 @@
+Feature Page: Digital Card
+
+URL: /features/digital card
+Meta title: All Buddy Digital Card: One Link That's Always Up to Date
+Meta description: Build a shareable digital business card with a QR code and a link that never goes stale. Update it once and everyone who ever saved it sees the change.
+Primary keywords: digital business card, digital business card app, online business card
+Secondary keywords: QR code business card, shareable digital profile, digital business card maker
+
+H1
+
+A Business Card That Updates Itself
+
+Subhead
+
+Build a digital business card once. Share it by QR code or a single link. When a title, number, or company changes, everyone who ever saved it sees the new version automatically.
+
+CTA: Create Your Free Card
+
+Why it matters
+
+Commonly cited industry research puts the share of paper business cards thrown away within a week at around 88 percent, and even the ones that survive go out of date the moment someone changes roles or a phone number. A box of a hundred printed cards becomes a sunk cost the day one detail changes. And handing someone a card still relies on them typing it in themselves later, which is exactly the step that gets skipped.
+
+What's on the card
+One editable profile. Name, title, company, phone, email, and location, all in one place, updated in seconds whenever something changes.
+Share by QR code. A dynamic QR code opens the card instantly. The person scanning it doesn't need the app to view it.
+A personal link. A unique All Buddy link that drops into an email signature, a LinkedIn bio, or a text message just as easily as it works at an event.
+Styled like a real card. A clean front and back layout that still feels like a business card, minus the printing.
+Update once, updated everywhere. Change a job title or number and every past share of the card reflects it automatically. No reprint, no reorder, no "actually, here's my new card."
+How it works
+Fill in a profile once, name, company, title, and contact details.
+Share it by QR code at an event, or by link anywhere else.
+Update it any time. Everyone who has it sees the current version, permanently.
+Worth knowing
+
+Research on business card perception also shows that people still form an impression from a card's quality, roughly seven in ten say it shapes how they judge a company. A digital card that always looks current does more for that impression than a stack of cards from two roles ago ever could.
+
+FAQ
+
+Does the other person need the app to view my card?
+No. The card opens in a browser from the QR code or link. Only the person creating a card needs an account.
+
+Can I keep more than one version of my card?
+There's no need to. One profile stays current, so there's never a question of which version someone was handed.
+
+What happens if I change jobs?
+Update the profile once. Every QR code and link already shared automatically shows the new information.
+
+Is my card private until I choose to share it?
+Yes. Sharing happens by choice, through the QR code or link, not by default.
+
+Cross link to: For Founders, For Sales Teams
+
+CTA: Print runs out. Titles change. A link doesn't. Create Your Free Card →
+
+Feature Page: Spaces
+
+URL: /features/spaces
+Meta title: All Buddy Spaces: One Shared Network for Every Event or Team
+Meta description: Spaces are shared, purpose built folders for the contacts a team collects together. Invite the team, capture into one place, and keep the network even if someone leaves.
+Primary keywords: shared contacts app for teams, collaborative contact management, team business card app
+Secondary keywords: shared lead capture app, team event contacts, collaborative networking tool
+
+H1
+
+One Shared Network. Every Contact Your Team Makes.
+
+Subhead
+
+A Space is a shared folder built for one event, meeting, or project. Invite the team, and every contact anyone captures lands in the same searchable place, instead of staying stuck in individual phones.
+
+CTA: Start a Free Space
+
+Why it matters
+
+A team of six working a trade show usually means six separate phones holding six separate, disconnected lists. Most tools that offer a shared team workspace put it behind an enterprise plan, some charge close to a thousand dollars a month for exactly this, which puts it out of reach for a small team just trying to work one event together. And when a teammate leaves the company, whatever they captured usually leaves with them, unless someone remembers to ask for an export on the way out.
+
+What a Space does
+Dedicated Spaces. Create a shared folder for any event, meeting, or project in seconds.
+Instant invites. Add teammates with a single link. No manual account setup required on your end.
+One shared home for every card. Every contact captured by anyone in the Space lands in the same searchable place.
+A live leaderboard. A real time view of who's captured the most contacts, which turns a long show floor day into some friendly competition.
+Attribution, built in. Every contact stays credited to whoever captured it, while belonging to the Space as a whole.
+Included on the free plan. Spaces aren't gated behind a sales call or an enterprise contract.
+How it works
+Create a Space for the event, meeting, or project.
+Invite the team with a single link. Everyone starts capturing into the same place within a minute.
+Search, tag, and follow up together, from one shared list instead of several personal ones.
+
+Why it matters: when a contact lives in one person's phone, the company loses it the day that person does. A Space belongs to the team, not to any one member of it.
+
+FAQ
+
+Who can see the contacts inside a Space?
+Only the teammates invited to that specific Space. Each Space is separate by design.
+
+What happens if someone leaves the team?
+Nothing is lost. Contacts captured inside a Space stay in the Space.
+
+Can a team run more than one Space at a time?
+Yes. Create a new Space for every event, project, or purpose that needs its own shared folder.
+
+Do teammates need to install anything to join?
+Just an account and the invite link. Setup takes about a minute.
+
+Cross link to: For Teams, For Events & Conferences, For Sales Teams
+
+CTA: Stop losing the network one resignation letter at a time. Start a Free Space →
+
+Feature Page: Reminders (Follow Ups)
+
+URL: /features/reminders
+Meta title: All Buddy Reminders: Never Miss a Follow Up Again
+Meta description: Industry research puts unfollowed trade show leads at close to 80 percent. All Buddy sets the reminder the moment a contact is captured, with templates ready to send.
+Primary keywords: follow up reminder app, networking follow up app, contact reminder app
+Secondary keywords: sales follow up reminders, event lead follow up, keep in touch reminders
+
+H1
+
+Up to 80 Percent of Contacts Made at Events Never Get a Follow Up
+
+Subhead
+
+Not because the conversation didn't matter. Because the moment passed. All Buddy sets a reminder the instant a contact is captured, so the follow up happens before the window closes.
+
+CTA: Get Started Free
+
+Why it matters
+
+Research from the Center for Exhibition Industry Research puts the share of trade show leads that never receive any follow up at close to 80 percent, representing a large portion of every event budget that generates no return at all. The same body of research shows teams that follow up within 24 hours convert at meaningfully higher rates than those who wait a week or more, yet most follow up still happens days later, once the context has faded. The obstacle is rarely a lack of care. It's a stack of fifty cards, a full inbox, and a memory that fades faster than anyone expects.
+
+How it helps
+A reminder the moment you capture someone. Attach a follow up task to any contact right when it's added, while the intent to reach out is still fresh.
+Templates, ready to send. Reach out over WhatsApp or email using a template built in advance, so the first touch takes seconds, not a rewritten paragraph each time.
+Reminders that match the relationship. A quick nudge for a hot lead, a longer cycle for a relationship that naturally moves slower.
+Context attached, not just a name. Every reminder carries the voice note or tag left at the time of capture, so the follow up references the actual conversation.
+Never dependent on memory alone. The reminder fires whether or not the moment gets remembered.
+How it works
+Capture a contact and set a follow up task, choosing when it should come due.
+Get reminded at the right time, with the original notes attached.
+Send the follow up using a saved template over WhatsApp or email, right from the app.
+
+"I used to leave conferences with 40 cards and follow up with maybe 5. Now I scan and message before I've left the venue."
+Rajan S., Head of Partnerships, Fintech
+
+FAQ
+
+Can reminders be set differently for different contacts?
+Yes. Set the timing that fits the relationship, from the same day to several months out.
+
+Do I have to leave the app to send a follow up?
+No. Message templates send over WhatsApp or email directly from the contact's profile.
+
+What if I capture fifty contacts at one event?
+Every one gets its own reminder, so none depend on memory once the event is over.
+
+Does this work for long relationships, not just immediate leads?
+Yes. Reminders can be set for any cadence, from a same week follow up to a quarterly check in.
+
+Cross link to: For Business Development, For Founders
+
+CTA: The conversation already happened. Don't lose it to a full inbox. Get Started Free →
+
+Feature Page: CRM Sync
+
+URL: /features/crm sync
+Meta title: All Buddy CRM Sync: Contacts In, No Manual Entry
+Meta description: Sales reps lose hours every week retyping contacts into a CRM. All Buddy pushes clean, structured data from every scan straight into HubSpot and Salesforce.
+Primary keywords: business card CRM integration, CRM sync app, digital business card CRM
+Secondary keywords: HubSpot business card scanner, Salesforce lead capture app, CRM contact sync
+
+H1
+
+Contacts In. No Manual Entry.
+
+Subhead
+
+Every card scanned at an event becomes a clean, structured record in the CRM the team already uses, HubSpot, Salesforce, and more, without a single contact retyped by hand.
+
+CTA: Get Started Free
+
+Why it matters
+
+Salesforce's own State of Sales research puts manual CRM data entry at somewhere around five to six hours of a rep's week, time that comes directly out of selling rather than administration anyone signed up for. A stack of business cards from a single event can take hours to type in after the fact, and by then fields carry typos, duplicates pile up, and some cards simply never make it in at all. Marketing hands sales a list of event leads, sales says half of it never showed up formatted correctly, and nobody involved is really wrong. The data just passed through too many manual steps.
+
+What syncing does
+Direct CRM sync, rolling out now. Push captured contacts straight into HubSpot or Salesforce, structured and ready to work, with no copy and paste.
+Clean data from the start. Every field, name, company, title, phone, email, arrives structured the same way every time, rather than however each rep happened to type it.
+Export whenever it's needed. While direct sync rolls out, any Space or contact list can be exported to a clean CSV or Excel file in one tap.
+Works alongside the rest of the stack. Contacts connect to WhatsApp, Gmail, LinkedIn, Slack, and Google Sheets, not just the CRM.
+No per rep manual step. An entire Space's worth of contacts moves into the CRM as a batch, instead of relying on each rep to do it individually.
+How it works
+Contacts get captured as usual, scanned, tapped, or entered manually, during an event.
+Every record gets normalized into clean, structured fields behind the scenes.
+Sync pushes the batch into the CRM, or export it directly, whichever the team is ready for.
+FAQ
+
+Which CRMs does All Buddy connect to?
+HubSpot and Salesforce sync is rolling out now. Export to CSV or Excel is available today for any CRM that accepts an import file.
+
+Does sync happen automatically, or does someone trigger it?
+Once live, sync happens automatically as contacts are captured. Export today is a one tap manual action.
+
+Will this create duplicate records in our CRM?
+Structured, consistent fields are the point, specifically to avoid the duplicate and mismatched records manual entry tends to create.
+
+Is CRM sync available on the free plan?
+Export is available on every plan today. Direct CRM sync is part of the Pro and Enterprise plans as it rolls out.
+
+Cross link to: For Sales Teams, For Teams
+
+CTA: Give the CRM what it needs without giving up an afternoon to type it in. Get Started Free →

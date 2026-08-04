@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Buddy Spaces — Documentation Specification</title>
+<meta name="description" content="Documentation specification for All Buddy Spaces: URL, Meta Title, Meta Description, Keywords, Copywriting Content and Structure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #913175;
+    --brand-light: #f4e7ef;
+    --text-dark: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-body);
+    background-color: #ffffff;
+    line-height: 1.7;
+    padding-top: 75px !important;
+  }
+
+  /* Navbar Styles */
+  .ab-main-navbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 66px;
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e3d8e0; z-index: 10000; transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+  .ab-main-navbar.nav-hidden { transform: translateY(-100%); opacity: 0; }
+  .ab-nav-container { max-width: 1200px; margin: 0 auto; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+  .ab-brand { font-family: "Plus Jakarta Sans", sans-serif; font-size: 22px; font-weight: 800; text-decoration: none; }
+  .ab-brand-logo { color: #913175; }
+  .ab-brand-accent { color: #1a1a1a; }
+  .ab-nav-menu { display: flex; align-items: center; list-style: none; gap: 8px; margin: 0; padding: 0; }
+  .ab-nav-item { position: relative; }
+  .ab-nav-link { display: flex; align-items: center; gap: 4px; padding: 8px 14px; color: #334155; font-size: 14.5px; font-weight: 600; text-decoration: none; border-radius: 8px; }
+  .ab-nav-link:hover, .ab-nav-link.active { color: #913175; background: #f4e7ef; }
+  .ab-arrow { font-size: 11px; opacity: 0.7; transition: transform 0.2s ease; }
+  .ab-has-dropdown:hover .ab-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  .ab-has-dropdown:hover .ab-arrow { transform: rotate(180deg); }
+  .ab-dropdown { position: absolute; top: 100%; left: 0; min-width: 240px; width: max-content; background: #ffffff; border: 1px solid #e3d8e0; border-radius: 12px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12); padding: 8px; list-style: none; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.2s ease; }
+  .ab-dropdown a { display: block; padding: 8px 12px; color: #334155; font-size: 14px; font-weight: 500; text-decoration: none; border-radius: 6px; white-space: nowrap; }
+  .ab-dropdown a:hover { background: #f4e7ef; color: #913175; }
+  .ab-nav-actions { display: flex; align-items: center; gap: 16px; }
+  .ab-link-signin { color: #334155; font-size: 14.5px; font-weight: 600; text-decoration: none; }
+  .ab-btn-get-started { background: #913175; color: #ffffff; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; }
+
+  /* Surface Document Content */
+  .doc-container {
+    max-width: 860px;
+    margin: 40px auto 80px;
+    padding: 0 24px;
+  }
+
+  .doc-badge {
+    display: inline-block;
+    color: var(--brand);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+
+  h1.doc-h1 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.25;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--brand);
+  }
+
+  .meta-section {
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .meta-row {
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .meta-row strong {
+    color: var(--text-dark);
+    display: inline-block;
+    min-width: 170px;
+  }
+  .meta-code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 14px;
+    color: var(--brand);
+    background: var(--brand-light);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  h2.doc-h2 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 36px 0 16px;
+  }
+
+  h3.doc-h3 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 24px 0 6px;
+  }
+
+  p {
+    font-size: 15.5px;
+    color: var(--text-body);
+    margin-bottom: 16px;
+  }
+
+  ul, ol {
+    margin: 0 0 20px 24px;
+    color: var(--text-body);
+    font-size: 15.5px;
+  }
+  li {
+    margin-bottom: 8px;
+  }
+
+  blockquote {
+    border-left: 4px solid var(--brand);
+    padding: 12px 20px;
+    margin: 20px 0;
+    color: var(--text-dark);
+    font-style: italic;
+  }
+
+  .hr-divider {
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+    margin: 40px 0;
+  }
+
+  .ab-footer { padding: 32px 24px; text-align: center; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border-color); background: #ffffff; }
+  .ab-footer a { color: var(--text-muted); margin: 0 8px; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav class="ab-main-navbar" id="abMainNavbar">
+  <div class="ab-nav-container">
+    <a href="./reference/AllBuddy_Landing_Page_Content_Strategy.html" class="ab-brand">
+      <span class="ab-brand-logo">All</span><span class="ab-brand-accent">Buddy</span>
+    </a>
+    <ul class="ab-nav-menu">
+      <li class="ab-nav-item ab-has-dropdown">
+        <a href="#" class="ab-nav-link active">Features <span class="ab-arrow">▾</span></a>
+        <ul class="ab-dropdown">
+          <li><a href="./allbuddy_digital_card.html">Digital Card</a></li>
+          <li><a href="./allbuddy_spaces.html">Spaces</a></li>
+          <li><a href="./allbuddy_reminders.html">Reminders</a></li>
+          <li><a href="./allbuddy_crm_sync.html">CRM Sync</a></li>
+        </ul>
+      </li>
+      <li class="ab-nav-item ab-has-dropdown">
+        <a href="#" class="ab-nav-link">Use Cases <span class="ab-arrow">▾</span></a>
+        <ul class="ab-dropdown">
+          <li><a href="./allbuddy_for_sales.html">For Sales Teams</a></li>
+          <li><a href="./allbuddy_for_events.html">For Events &amp; Conferences</a></li>
+          <li><a href="./allbuddy_for_founders.html">For Founders</a></li>
+          <li><a href="./allbuddy_for_bizdev.html">For Business Development</a></li>
+          <li><a href="./allbuddy_for_teams.html">For Teams</a></li>
+        </ul>
+      </li>
+      <li class="ab-nav-item"><a href="./allbuddy_pricing.html" class="ab-nav-link">Pricing</a></li>
+      <li class="ab-nav-item"><a href="./allbuddy_blog.html" class="ab-nav-link">Blog</a></li>
+    </ul>
+    <div class="ab-nav-actions">
+      <a href="./allbuddy_signin.html" class="ab-link-signin">Sign In</a>
+      <a href="./allbuddy_signup.html" class="ab-btn-get-started">Get Started Free</a>
+    </div>
+  </div>
+</nav>
+
+<div class="doc-container">
+  <span class="doc-badge">Feature Documentation</span>
+  <h1 class="doc-h1">Feature Page: Spaces</h1>
+
+  <!-- METADATA ON SURFACE -->
+  <div class="meta-section">
+    <div class="meta-row"><strong>URL:</strong> <span class="meta-code">/features/spaces</span></div>
+    <div class="meta-row"><strong>Meta title:</strong> All Buddy Spaces: One Shared Network for Every Event or Team</div>
+    <div class="meta-row"><strong>Meta description:</strong> Spaces are shared, purpose built folders for the contacts a team collects together. Invite the team, capture into one place, and keep the network even if someone leaves.</div>
+    <div class="meta-row"><strong>Primary keywords:</strong> shared contacts app for teams, collaborative contact management, team business card app</div>
+    <div class="meta-row"><strong>Secondary keywords:</strong> shared lead capture app, team event contacts, collaborative networking tool</div>
+  </div>
+
+  <h2 class="doc-h2">H1</h2>
+  <p style="font-size: 18px; font-weight: 700; color: var(--text-dark);">One Shared Network. Every Contact Your Team Makes.</p>
+
+  <h2 class="doc-h2">Subhead</h2>
+  <p>A Space is a shared folder built for one event, meeting, or project. Invite the team, and every contact anyone captures lands in the same searchable place, instead of staying stuck in individual phones.</p>
+
+  <h2 class="doc-h2">CTA</h2>
+  <p>Start a Free Space</p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">Why it matters</h2>
+  <p>A team of six working a trade show usually means six separate phones holding six separate, disconnected lists. Most tools that offer a shared team workspace put it behind an enterprise plan, some charge close to a thousand dollars a month for exactly this, which puts it out of reach for a small team just trying to work one event together. And when a teammate leaves the company, whatever they captured usually leaves with them, unless someone remembers to ask for an export on the way out.</p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">What a Space does</h2>
+
+  <h3 class="doc-h3">Dedicated Spaces</h3>
+  <p>Create a shared folder for any event, meeting, or project in seconds.</p>
+
+  <h3 class="doc-h3">Instant invites</h3>
+  <p>Add teammates with a single link. No manual account setup required on your end.</p>
+
+  <h3 class="doc-h3">One shared home for every card</h3>
+  <p>Every contact captured by anyone in the Space lands in the same searchable place.</p>
+
+  <h3 class="doc-h3">A live leaderboard</h3>
+  <p>A real time view of who's captured the most contacts, which turns a long show floor day into some friendly competition.</p>
+
+  <h3 class="doc-h3">Attribution, built in</h3>
+  <p>Every contact stays credited to whoever captured it, while belonging to the Space as a whole.</p>
+
+  <h3 class="doc-h3">Included on the free plan</h3>
+  <p>Spaces aren't gated behind a sales call or an enterprise contract.</p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">How it works</h2>
+  <ol>
+    <li>Create a Space for the event, meeting, or project.</li>
+    <li>Invite the team with a single link. Everyone starts capturing into the same place within a minute.</li>
+    <li>Search, tag, and follow up together, from one shared list instead of several personal ones.</li>
+  </ol>
+
+  <p><strong>Why it matters:</strong> when a contact lives in one person's phone, the company loses it the day that person does. A Space belongs to the team, not to any one member of it.</p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">FAQ</h2>
+
+  <h3 class="doc-h3">Who can see the contacts inside a Space?</h3>
+  <p>Only the teammates invited to that specific Space. Each Space is separate by design.</p>
+
+  <h3 class="doc-h3">What happens if someone leaves the team?</h3>
+  <p>Nothing is lost. Contacts captured inside a Space stay in the Space.</p>
+
+  <h3 class="doc-h3">Can a team run more than one Space at a time?</h3>
+  <p>Yes. Create a new Space for every event, project, or purpose that needs its own shared folder.</p>
+
+  <h3 class="doc-h3">Do teammates need to install anything to join?</h3>
+  <p>Just an account and the invite link. Setup takes about a minute.</p>
+
+  <hr class="hr-divider">
+
+  <p><strong>Cross link to:</strong> <a href="./allbuddy_for_teams.html" style="color: var(--brand);">For Teams</a>, <a href="./allbuddy_for_events.html" style="color: var(--brand);">For Events &amp; Conferences</a>, <a href="./allbuddy_for_sales.html" style="color: var(--brand);">For Sales Teams</a></p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">CTA</h2>
+  <p style="font-size: 17px; font-weight: 700; color: var(--text-dark);">Stop losing the network one resignation letter at a time. Start a Free Space →</p>
+
+</div>
+
+<footer class="ab-footer">
+  <p>© 2026 All Buddy Inc. · <a href="./reference/AllBuddy_Landing_Page_Content_Strategy.html">Home</a> · <a href="./allbuddy_for_sales.html">For Sales Teams</a> · <a href="./allbuddy_for_events.html">For Events &amp; Conferences</a> · <a href="./allbuddy_for_founders.html">For Founders</a> · <a href="./allbuddy_for_bizdev.html">For Business Development</a> · <a href="./allbuddy_for_teams.html">For Teams</a></p>
+</footer>
+
+<script>
+(function() {
+  let lastScrollY = window.scrollY;
+  const navbar = document.getElementById("abMainNavbar");
+  if (!navbar) return;
+  window.addEventListener("scroll", () => {
+    const currentScrollY = window.scrollY;
+    if (currentScrollY > lastScrollY && currentScrollY > 80) {
+      navbar.classList.add("nav-hidden");
+    } else if (currentScrollY < lastScrollY) {
+      navbar.classList.remove("nav-hidden");
+    }
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

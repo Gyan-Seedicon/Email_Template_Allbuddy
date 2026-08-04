@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Buddy for Events & Conferences — Documentation Specification</title>
+<meta name="description" content="Documentation specification for All Buddy for Events & Conferences: URL, Meta Title, Meta Description, Keywords, Copywriting Content and Structure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #913175;
+    --brand-light: #f4e7ef;
+    --text-dark: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-body);
+    background-color: #ffffff;
+    line-height: 1.7;
+    padding-top: 75px !important;
+  }
+
+  /* Navbar Styles */
+  .ab-main-navbar {
+    position: fixed; top: 0; left: 0; right: 0; height: 66px;
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e3d8e0; z-index: 10000; transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+  .ab-main-navbar.nav-hidden { transform: translateY(-100%); opacity: 0; }
+  .ab-nav-container { max-width: 1200px; margin: 0 auto; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+  .ab-brand { font-family: "Plus Jakarta Sans", sans-serif; font-size: 22px; font-weight: 800; text-decoration: none; }
+  .ab-brand-logo { color: #913175; }
+  .ab-brand-accent { color: #1a1a1a; }
+  .ab-nav-menu { display: flex; align-items: center; list-style: none; gap: 8px; margin: 0; padding: 0; }
+  .ab-nav-item { position: relative; }
+  .ab-nav-link { display: flex; align-items: center; gap: 4px; padding: 8px 14px; color: #334155; font-size: 14.5px; font-weight: 600; text-decoration: none; border-radius: 8px; }
+  .ab-nav-link:hover, .ab-nav-link.active { color: #913175; background: #f4e7ef; }
+  .ab-arrow { font-size: 11px; opacity: 0.7; transition: transform 0.2s ease; }
+  .ab-has-dropdown:hover .ab-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  .ab-has-dropdown:hover .ab-arrow { transform: rotate(180deg); }
+  .ab-dropdown { position: absolute; top: 100%; left: 0; min-width: 240px; width: max-content; background: #ffffff; border: 1px solid #e3d8e0; border-radius: 12px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12); padding: 8px; list-style: none; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.2s ease; }
+  .ab-dropdown a { display: block; padding: 8px 12px; color: #334155; font-size: 14px; font-weight: 500; text-decoration: none; border-radius: 6px; white-space: nowrap; }
+  .ab-dropdown a:hover { background: #f4e7ef; color: #913175; }
+  .ab-nav-actions { display: flex; align-items: center; gap: 16px; }
+  .ab-link-signin { color: #334155; font-size: 14.5px; font-weight: 600; text-decoration: none; }
+  .ab-btn-get-started { background: #913175; color: #ffffff; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; }
+
+  /* Surface Document Content */
+  .doc-container {
+    max-width: 860px;
+    margin: 40px auto 80px;
+    padding: 0 24px;
+  }
+
+  .doc-badge {
+    display: inline-block;
+    color: var(--brand);
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+
+  h1.doc-h1 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--text-dark);
+    line-height: 1.25;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--brand);
+  }
+
+  .meta-section {
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .meta-row {
+    margin-bottom: 10px;
+    font-size: 15px;
+  }
+  .meta-row strong {
+    color: var(--text-dark);
+    display: inline-block;
+    min-width: 170px;
+  }
+  .meta-code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 14px;
+    color: var(--brand);
+    background: var(--brand-light);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  h2.doc-h2 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 36px 0 16px;
+  }
+
+  h3.doc-h3 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 24px 0 6px;
+  }
+
+  p {
+    font-size: 15.5px;
+    color: var(--text-body);
+    margin-bottom: 16px;
+  }
+
+  ul, ol {
+    margin: 0 0 20px 24px;
+    color: var(--text-body);
+    font-size: 15.5px;
+  }
+  li {
+    margin-bottom: 8px;
+  }
+
+  blockquote {
+    border-left: 4px solid var(--brand);
+    padding: 12px 20px;
+    margin: 20px 0;
+    color: var(--text-dark);
+    font-style: italic;
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--brand);
+  }
+
+  .hr-divider {
+    border: 0;
+    height: 1px;
+    background: var(--border-color);
+    margin: 40px 0;
+  }
+
+  .ab-footer { padding: 32px 24px; text-align: center; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border-color); background: #ffffff; }
+  .ab-footer a { color: var(--text-muted); margin: 0 8px; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<nav class="ab-main-navbar" id="abMainNavbar">
+  <div class="ab-nav-container">
+    <a href="./reference/AllBuddy_Landing_Page_Content_Strategy.html" class="ab-brand">
+      <span class="ab-brand-logo">All</span><span class="ab-brand-accent">Buddy</span>
+    </a>
+    <ul class="ab-nav-menu">
+      <li class="ab-nav-item ab-has-dropdown">
+        <a href="#" class="ab-nav-link">Features <span class="ab-arrow">▾</span></a>
+        <ul class="ab-dropdown">
+          <li><a href="./allbuddy_digital_card.html">Digital Card</a></li>
+          <li><a href="./allbuddy_spaces.html">Spaces</a></li>
+          <li><a href="./allbuddy_reminders.html">Reminders</a></li>
+          <li><a href="./allbuddy_crm_sync.html">CRM Sync</a></li>
+        </ul>
+      </li>
+      <li class="ab-nav-item ab-has-dropdown">
+        <a href="#" class="ab-nav-link active">Use Cases <span class="ab-arrow">▾</span></a>
+        <ul class="ab-dropdown">
+          <li><a href="./allbuddy_for_sales.html">For Sales Teams</a></li>
+          <li><a href="./allbuddy_for_events.html">For Events &amp; Conferences</a></li>
+          <li><a href="./allbuddy_for_founders.html">For Founders</a></li>
+          <li><a href="./allbuddy_for_bizdev.html">For Business Development</a></li>
+          <li><a href="./allbuddy_for_teams.html">For Teams</a></li>
+        </ul>
+      </li>
+      <li class="ab-nav-item"><a href="./allbuddy_pricing.html" class="ab-nav-link">Pricing</a></li>
+      <li class="ab-nav-item"><a href="./allbuddy_blog.html" class="ab-nav-link">Blog</a></li>
+    </ul>
+    <div class="ab-nav-actions">
+      <a href="./allbuddy_signin.html" class="ab-link-signin">Sign In</a>
+      <a href="./allbuddy_signup.html" class="ab-btn-get-started">Get Started Free</a>
+    </div>
+  </div>
+</nav>
+
+<div class="doc-container">
+  <span class="doc-badge">Use Case Documentation</span>
+  <h1 class="doc-h1">2. For Events &amp; Conferences</h1>
+
+  <!-- METADATA ON SURFACE -->
+  <div class="meta-section">
+    <div class="meta-row"><strong>URL:</strong> <span class="meta-code">/for/events</span></div>
+    <div class="meta-row"><strong>Meta title:</strong> All Buddy for Events &amp; Conferences: Capture Every Contact You Make</div>
+    <div class="meta-row"><strong>Meta description:</strong> From a single meetup to a multi day conference, All Buddy helps attendees and exhibitor teams capture, remember, and follow up on every contact they make.</div>
+    <div class="meta-row"><strong>Primary keywords:</strong> conference networking app, event contact capture app, business card scanner for conferences</div>
+    <div class="meta-row"><strong>Secondary keywords:</strong> trade show lead capture, team networking app for events, exhibitor contact management</div>
+  </div>
+
+  <h2 class="doc-h2">H1</h2>
+  <p style="font-size: 18px; font-weight: 700; color: var(--text-dark);">Never Let a Conference Contact Disappear Into a Pocket Full of Cards</p>
+
+  <h2 class="doc-h2">Subhead</h2>
+  <p>All Buddy turns every event, from a local meetup to a multi day trade show, into a searchable, shareable record of the people you actually met and why they mattered.</p>
+
+  <h2 class="doc-h2">CTA</h2>
+  <p>Explore Events · Create a Free Event Space</p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">A quick clarification</h2>
+  <p>All Buddy is not a registration or agenda platform, and it doesn't compete with tools built to run ticketing, sessions, or matchmaking algorithms. It's the layer that makes sure the people met at an event, whether hosting it or simply attending, don't get lost once the doors close.</p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">The problem</h2>
+  <ul>
+    <li>A three day conference can mean over a hundred conversations. By day two, half the names are already a blur.</li>
+    <li>Physical cards get lost, badges get tossed, and a LinkedIn request sent a week later rarely gets a reply.</li>
+    <li>Exhibitor teams often have no shared record of who visited the booth, only whatever each rep happened to jot down.</li>
+    <li>Attendees want to start networking before the event even opens, not just react once they're standing in the hall.</li>
+  </ul>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">Built for how people actually experience events</h2>
+
+  <h3 class="doc-h3">Attendee Networking</h3>
+  <p>Browse who else is attending an event and connect ahead of time, so the first on-site conversation isn't a cold one.</p>
+
+  <h3 class="doc-h3">Smart Contact Capture</h3>
+  <p>Scan a badge or card in seconds and add a note while the conversation is still fresh.</p>
+
+  <h3 class="doc-h3">Dedicated Event Spaces</h3>
+  <p>One shared folder for the entire event, so a booth team, delegation, or travelling group all capture into the same place.</p>
+
+  <h3 class="doc-h3">Live Leaderboard</h3>
+  <p>Turns a long exhibition floor day into some friendly competition over who's capturing the most contacts.</p>
+
+  <h3 class="doc-h3">Bulk Messaging &amp; Outreach</h3>
+  <p>Follow up with an entire event's worth of contacts at once, instead of one message at a time.</p>
+
+  <h3 class="doc-h3">Event Analytics</h3>
+  <p>Attendance, engagement, and follow up rates for the events a team hosts or attends.</p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">If you're attending</h2>
+  <p>Browse the event before it starts and see who's already going. Scan cards and badges as conversations happen, tagged by session or interest. Send a first follow up before leaving the venue, while the context is still shared.</p>
+
+  <h2 class="doc-h2">If you're hosting or exhibiting</h2>
+  <p>Create a Space for the event and invite the whole team or booth staff. Track engagement and booth visits in one dashboard. Send a single bulk message to everyone who stopped by, instead of typing the same note fifty separate times.</p>
+
+  Quote:
+  <blockquote>
+    <p>"Analytics, bulk messaging, attendee management, and a networking CRM in one free app is exactly what serious events needed."</p>
+    <cite>Vivek M., Founder, Executive Events Agency</cite>
+  </blockquote>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">FAQ</h2>
+
+  <h3 class="doc-h3">Does All Buddy handle event registration and ticketing?</h3>
+  <p>No. All Buddy focuses on the networking and contact capture side of an event, not registration, ticketing, or session scheduling.</p>
+
+  <h3 class="doc-h3">Can a whole exhibitor team use one Space for the same event?</h3>
+  <p>Yes, that's exactly what Spaces are built for. Invite the team with one link and every scan lands in the same shared folder.</p>
+
+  <h3 class="doc-h3">What if the event isn't listed in the directory yet?</h3>
+  <p>A Space can still be created for any event, listed or not, and contact capture starts immediately.</p>
+
+  <h3 class="doc-h3">Can everyone met at an event be messaged in one go?</h3>
+  <p>Yes. Bulk outreach follows up with an entire event's worth of contacts at once, using a single template.</p>
+
+  <hr class="hr-divider">
+
+  <h2 class="doc-h2">CTA</h2>
+  <p style="font-size: 17px; font-weight: 700; color: var(--text-dark);">Your next conference deserves better than a business card graveyard in a bag. Create a Free Event Space →</p>
+
+</div>
+
+<footer class="ab-footer">
+  <p>© 2026 All Buddy Inc. · <a href="./reference/AllBuddy_Landing_Page_Content_Strategy.html">Home</a> · <a href="./allbuddy_for_sales.html">For Sales Teams</a> · <a href="./allbuddy_for_events.html">For Events &amp; Conferences</a> · <a href="./allbuddy_for_founders.html">For Founders</a> · <a href="./allbuddy_for_bizdev.html">For Business Development</a> · <a href="./allbuddy_for_teams.html">For Teams</a></p>
+</footer>
+
+<script>
+(function() {
+  let lastScrollY = window.scrollY;
+  const navbar = document.getElementById("abMainNavbar");
+  if (!navbar) return;
+  window.addEventListener("scroll", () => {
+    const currentScrollY = window.scrollY;
+    if (currentScrollY > lastScrollY && currentScrollY > 80) {
+      navbar.classList.add("nav-hidden");
+    } else if (currentScrollY < lastScrollY) {
+      navbar.classList.remove("nav-hidden");
+    }
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

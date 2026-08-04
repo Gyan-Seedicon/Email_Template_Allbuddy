@@ -1,0 +1,279 @@
+1. For Sales Teams
+
+URL: /for/sales-teams
+Meta title: All Buddy for Sales Teams: Turn Events Into Pipeline
+Meta description: Capture every lead at every event, sync it to your CRM, and never let a follow up slip. All Buddy for Sales Teams turns conference contacts into pipeline your whole team can see.
+Primary keywords: event lead capture app for sales, digital business card for sales teams, CRM sync business card scanner
+Secondary keywords: sales team networking app, conference lead capture, sales rep follow up reminders
+
+H1
+
+Turn Every Handshake Into Pipeline Your CRM Can See
+
+Subhead
+
+All Buddy gives sales teams one shared way to capture, qualify, and follow up on every contact made at an event, then syncs it straight into the CRM your team already runs on.
+
+CTA: Start a Free Sales Space · Talk to Sales
+
+The problem
+Reps leave a conference with a pocket full of cards and a mental note to follow up Monday. Monday becomes never.
+Leads get typed into the CRM two weeks late, if at all, by which point the prospect has forgotten the conversation.
+When a rep leaves the company, their contacts leave with them, unless someone remembers to export first.
+Managers have no visibility into who actually talked to whom at a booth that cost the company real money.
+Built for how reps actually work an event
+Scan & Tag Instantly. Capture badges and cards the moment a conversation ends, tagged by event, product interest, or deal stage.
+Contextual Voice Notes. Log budget, timeline, and objections while they're fresh, not reconstructed from memory back at the hotel.
+Smart Follow-Ups & Reminders. Send a first touch over WhatsApp or email before leaving the venue, using team approved templates.
+Spaces for the whole booth team. Every rep working the floor adds to one shared pipeline instead of four separate phones.
+CRM Sync, rolling out now. Push enriched, de-duplicated contacts straight into HubSpot or Salesforce. Clean CSV export is available today.
+Deep Smart Search. Pull up any prospect by company, tag, or event, even a year after the show closed.
+How a booth team actually uses it
+Before the event: create a Space for the show and invite the booth team with one link. Agree on tags in advance, for example "Hot," "Demo Requested," "Not Now."
+During the event: each rep scans into the shared Space and drops a fifteen second voice note per conversation.
+Walking out: hot leads get a templated first touch before the flight home, not after.
+Monday morning: the manager opens the Space, sees who captured the most qualified leads, and exports or syncs the full list to the CRM.
+Why sales teams choose it
+
+Most digital card tools charge extra for the features that actually matter to a sales team: CRM sync, team seats, and full contact visibility. All Buddy's free plan includes Spaces and unlimited events from day one, which is a direct answer to the most common complaint sales teams raise about competitors in this category: paywalls that show up right when a team is ready to scale.
+
+"I used to leave conferences with 40 cards and follow up with maybe 5. Now I scan and message before I've left the venue."
+Rajan S., Head of Partnerships, Fintech
+
+FAQ
+
+Does All Buddy replace our CRM?
+No. All Buddy is the capture layer that feeds your CRM, not a replacement for it. It's built to get contacts in cleanly, not to run your pipeline.
+
+Can reps use All Buddy before CRM sync is fully live?
+Yes. Capture, tagging, and follow up work fully today. CRM sync is rolling out, and CSV export is available right now.
+
+What happens to a rep's leads if they leave mid quarter?
+Nothing is lost. Leads captured inside a Space belong to the Space, not the individual rep.
+
+Can we see which rep captured which lead?
+Yes. Every contact in a Space is attributed to the rep who captured it, and the leaderboard shows real time totals.
+
+CTA: Give your next booth team one shared pipeline instead of four separate phones. Start a Free Sales Space →
+
+2. For Events & Conferences
+
+URL: /for/events
+Meta title: All Buddy for Events & Conferences: Capture Every Contact You Make
+Meta description: From a single meetup to a multi day conference, All Buddy helps attendees and exhibitor teams capture, remember, and follow up on every contact they make.
+Primary keywords: conference networking app, event contact capture app, business card scanner for conferences
+Secondary keywords: trade show lead capture, team networking app for events, exhibitor contact management
+
+H1
+
+Never Let a Conference Contact Disappear Into a Pocket Full of Cards
+
+Subhead
+
+All Buddy turns every event, from a local meetup to a multi day trade show, into a searchable, shareable record of the people you actually met and why they mattered.
+
+CTA: Explore Events · Create a Free Event Space
+
+A quick clarification
+
+All Buddy is not a registration or agenda platform, and it doesn't compete with tools built to run ticketing, sessions, or matchmaking algorithms. It's the layer that makes sure the people met at an event, whether hosting it or simply attending, don't get lost once the doors close.
+
+The problem
+A three day conference can mean over a hundred conversations. By day two, half the names are already a blur.
+Physical cards get lost, badges get tossed, and a LinkedIn request sent a week later rarely gets a reply.
+Exhibitor teams often have no shared record of who visited the booth, only whatever each rep happened to jot down.
+Attendees want to start networking before the event even opens, not just react once they're standing in the hall.
+Built for how people actually experience events
+Attendee Networking. Browse who else is attending an event and connect ahead of time, so the first on-site conversation isn't a cold one.
+Smart Contact Capture. Scan a badge or card in seconds and add a note while the conversation is still fresh.
+Dedicated Event Spaces. One shared folder for the entire event, so a booth team, delegation, or travelling group all capture into the same place.
+Live Leaderboard. Turns a long exhibition floor day into some friendly competition over who's capturing the most contacts.
+Bulk Messaging & Outreach. Follow up with an entire event's worth of contacts at once, instead of one message at a time.
+Event Analytics. Attendance, engagement, and follow up rates for the events a team hosts or attends.
+If you're attending
+
+Browse the event before it starts and see who's already going. Scan cards and badges as conversations happen, tagged by session or interest. Send a first follow up before leaving the venue, while the context is still shared.
+
+If you're hosting or exhibiting
+
+Create a Space for the event and invite the whole team or booth staff. Track engagement and booth visits in one dashboard. Send a single bulk message to everyone who stopped by, instead of typing the same note fifty separate times.
+
+"Analytics, bulk messaging, attendee management, and a networking CRM in one free app is exactly what serious events needed."
+Vivek M., Founder, Executive Events Agency
+
+FAQ
+
+Does All Buddy handle event registration and ticketing?
+No. All Buddy focuses on the networking and contact capture side of an event, not registration, ticketing, or session scheduling.
+
+Can a whole exhibitor team use one Space for the same event?
+Yes, that's exactly what Spaces are built for. Invite the team with one link and every scan lands in the same shared folder.
+
+What if the event isn't listed in the directory yet?
+A Space can still be created for any event, listed or not, and contact capture starts immediately.
+
+Can everyone met at an event be messaged in one go?
+Yes. Bulk outreach follows up with an entire event's worth of contacts at once, using a single template.
+
+CTA: Your next conference deserves better than a business card graveyard in a bag. Create a Free Event Space →
+
+3. For Founders
+
+URL: /for/founders
+Meta title: All Buddy for Founders: Your Network Is an Asset. Treat It Like One.
+Meta description: Investors, advisors, early customers, future hires. All Buddy helps founders remember who they met, why it mattered, and when to follow up, without a CRM login.
+Primary keywords: personal CRM for founders, app to remember investors, networking app for founders
+Secondary keywords: startup founder networking tool, keep in touch with investors app, fundraising contact tracker
+
+H1
+
+Your Network Is One of Your Most Valuable Assets. Treat It Like One.
+
+Subhead
+
+Investors, advisors, early customers, and future hires all pass through the same handshake. All Buddy helps a founder remember who someone is, why the conversation mattered, and when to follow up. No CRM login required.
+
+CTA: Get Started Free
+
+The problem
+A founder's calendar moves faster than their memory. A promising investor conversation in March is a vague impression by June.
+Installing a full sales CRM for a personal network of advisors and early believers feels like using a sledgehammer to hang a picture frame.
+The relationships that actually move a company forward, the warm intro, the advisor who offered to make a call, tend to be exactly the ones that quietly go cold from neglect, not from a bad conversation.
+Founders wear every hat, so anything that adds friction to remembering someone gets skipped the moment things get busy.
+Built for how founders actually network
+Contextual Voice Notes. Capture what an investor said about check size, what an advisor offered to do, or what a candidate cares about, in fifteen seconds, right after the conversation ends.
+Smart Follow-Ups & Reminders. Get nudged before a relationship goes quiet, and send a personal note instead of a generic LinkedIn request.
+Deep Smart Search. Find every conversation with anyone from a specific fund, company, or event, even a year later when it's time to reconnect.
+One Digital Card. A single, always current profile to share, instead of a stack of cards that go out of date the moment the company pivots.
+CRM Sync, rolling out now. The moment a personal relationship becomes a real deal, a customer, a hire, a lead investor, push it into the company's CRM without retyping anything.
+How a founder actually uses it
+
+After every investor meeting, coffee chat, or demo day conversation: scan the card or add the contact manually, then leave a fifteen second voice note on what was said and what was promised. Set a follow up reminder that matches the relationship, a week for a hot lead, a quarter for a "let's stay in touch." Before reaching out again, search the name, hear the note, and open the conversation already knowing exactly where things left off.
+
+Why founders choose it
+
+Founders don't need a sales pipeline. They need to remember why two hundred different people each matter, and All Buddy is built around exactly that scale of relationship: personal, high context, and moving at its own pace rather than a quarterly quota.
+
+"Analytics, bulk messaging, attendee management, and a networking CRM in one free app is exactly what serious events needed."
+Vivek M., Founder, Executive Events Agency
+
+FAQ
+
+Do I need a team to use All Buddy?
+No. All Buddy works fully for a single founder managing their own network, with Spaces available whenever collaboration makes sense.
+
+Is this a replacement for a CRM like HubSpot?
+No. All Buddy is built for the personal, high context relationships a founder manages day to day. Once a relationship becomes a company deal, it can sync into the team's CRM.
+
+What if I meet someone outside of a formal event?
+All Buddy isn't limited to events. Contacts can be added manually at any time, from a coffee meeting to an email introduction.
+
+How is this different from just saving someone to my phone contacts?
+Phone contacts store a name and a number. All Buddy stores the context: what was discussed, what was promised, and when to follow up.
+
+CTA: Two hundred relationships is too many to keep in your head. Get Started Free →
+
+4. For Business Development
+
+URL: /for/business-development
+Meta title: All Buddy for Business Development: Track Every Relationship That Could Become a Deal
+Meta description: Partnerships, referrals, and warm introductions move slower than sales pipelines and get tracked less carefully. All Buddy helps BD professionals remember who can open which door.
+Primary keywords: business development networking app, partnership relationship tracker, referral network CRM
+Secondary keywords: warm introduction tracker, BD contact management app, relationship building app for partnerships
+
+H1
+
+In BD, Your Network Is Your Net Worth. All Buddy Keeps the Fortune in the Follow-Up.
+
+Subhead
+
+Business development runs on relationships that rarely close in a single call. All Buddy helps track who can open which door, remembers every warm introduction, and follows up before the window closes.
+
+CTA: Get Started Free
+
+The problem
+BD relationships rarely close in one meeting. A partnership conversation from a chamber mixer six months ago can still turn into a deal, if someone remembers it happened.
+Referrals and introductions live in someone's memory of who knows who, not in a system anyone else on the team can search.
+A sales pipeline tool tracks deal stages. It was never built to track reciprocity: who introduced whom, and who owes a favor.
+The best BD professionals are, in effect, running a private network of trust. Losing track of a single connection can break links that took years to build.
+Built for how BD actually moves
+Scan & Tag Instantly. Tag contacts by relationship type: partner, referral source, prospective client, industry connector, so the network is organized by how people actually help each other, not just by deal stage.
+Contextual Voice Notes. Log exactly what was discussed and offered in a partnership conversation, before the details blur into every other mixer that month.
+Smart Follow-Ups & Reminders. Set a longer cycle reminder for relationships that move slowly, and a short one for an introduction that needs to happen this week.
+Deep Smart Search. Instantly find who in the network already knows someone at a target company, turning a cold outreach into a warm one.
+Spaces for cross-team visibility. Share a Space with partnerships, sales, and leadership, so a referral introduced by one person can be acted on by another.
+How a BD professional actually uses it
+
+After a mixer, chamber event, or partner meeting: capture every contact and tag them by how the relationship might matter, referral source, potential partner, or connector. Log the specifics, what was offered, what was asked for, and who introduced whom. Set a follow up cadence that matches the relationship's actual pace, not a generic three day sales reminder. When an opportunity surfaces later, search the network for anyone already connected to the target company, and reach out through a warm path instead of a cold one.
+
+"Spaces changed our expo workflow. Six of us collected contacts, and everything landed in one shared folder by morning."
+Ananya T., Business Development Director
+
+FAQ
+
+How is this different from a sales CRM?
+Sales CRMs are built around deal stages and quotas. All Buddy is built around relationships and context, which fits how partnerships and referrals actually move, often without a defined pipeline stage at all.
+
+Can introductions be tracked, not just contacts?
+Yes. Notes and tags can capture who introduced whom, so the network reflects which relationships opened which doors.
+
+Can the whole partnerships team see the same contacts?
+Yes. A shared Space keeps referral sources and partner relationships visible to the whole team, not locked inside one person's phone.
+
+What if a relationship doesn't turn into anything for a year?
+That's normal in BD. Long cycle reminders keep the relationship warm without demanding constant attention.
+
+CTA: The deal closed next year might depend on the contact almost forgotten today. Get Started Free →
+
+5. For Teams
+
+URL: /for/teams
+Meta title: All Buddy for Teams: One Shared Network Instead of Twenty Separate Phones
+Meta description: Give your whole team a shared, centralized way to capture and manage contacts from every event, meeting, and project, protected even when people leave.
+Primary keywords: team digital business card app, shared contacts app for teams, centralized contact management for teams
+Secondary keywords: team networking CRM, company contact database app, business card app for organizations
+
+H1
+
+One Shared Network, Instead of Twenty Separate Phones
+
+Subhead
+
+All Buddy gives every team, sales, marketing, events, or leadership, one centralized, collaborative way to capture and manage contacts. The company keeps the network, even when an individual leaves.
+
+CTA: Get Started Free
+
+The problem
+Every team member networks a little differently, and every one of those networks lives in a different personal phone.
+When someone leaves the company, their contacts leave with them, unless someone remembers to export a spreadsheet on the way out.
+There's no shared, searchable record of who on the team already knows whom, so the same prospect ends up cold emailed by three different people.
+Admins have limited visibility into how contact data is being captured, tagged, or shared across the organization.
+Built for how teams actually collaborate
+Dedicated Spaces. A shared folder for every event, project, or purpose, so contacts are organized by why they matter, not by whose phone they happen to be sitting in.
+Instant Invites. Add teammates to a Space with a single link, no manual account setup required.
+One Shared Home for Every Card. Every contact captured by anyone on the team lands in the same searchable, central place.
+Live Leaderboard. A lightweight, built-in way to see engagement and activity across the team in real time.
+Attribution, Built In. Every contact is credited to the teammate who captured it, so the leaderboard reflects real contributions, while the contact itself belongs to the Space.
+CRM Sync, rolling out now. Push a Space's contacts into the company CRM as a batch, instead of relying on individuals to do it one by one.
+How a team actually rolls this out
+
+An admin creates the team's first Space, scoped to a specific event, department, or ongoing purpose. Teammates join with one invite link and start capturing contacts immediately, no training required. Anyone on the team can search the shared network to check whether a prospect, partner, or candidate is already known to someone else. If a team member leaves, their captured contacts stay exactly where they are, inside the Space, owned by the company.
+
+"Spaces changed our expo workflow. Six of us collected contacts, and everything landed in one shared folder by morning."
+Ananya T., Business Development Director
+
+FAQ
+
+What happens to contacts if a team member leaves?
+Nothing is lost. Contacts captured inside a Space belong to the Space, not the individual, so the team's network stays intact.
+
+Can access be limited to specific Spaces?
+Yes, by design. Each Space is separate, and only the teammates invited to a given Space can see what's inside it.
+
+Is there a limit on how many people can join a Space?
+The free plan supports full team collaboration up to the plan's contact limit. Pro and Enterprise plans remove that limit for larger organizations.
+
+Can the team's contacts be exported if needed?
+Yes. Any Space can be exported to a clean CSV or Excel file at any time, and direct CRM sync is rolling out now.
+
+CTA: Stop losing the team's network one resignation letter at a time. Get Started Free →

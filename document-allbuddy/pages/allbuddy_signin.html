@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — All Buddy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ab-primary: #913175;
+    --ab-primary-light: #f4e7ef;
+    --ab-primary-tint: #fbf5f8;
+    --ab-ink: #222222;
+    --ab-subhead: #1a1a1a;
+    --ab-muted: #6e6e6e;
+    --ab-border: #e3d8e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", sans-serif; color: var(--ab-ink); background-color: #fff; line-height: 1.6; padding-top: 75px !important; }
+
+  /* Navbar Styles */
+  .ab-main-navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 66px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e3d8e0;
+    z-index: 10000;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+  .ab-main-navbar.nav-hidden { transform: translateY(-100%); opacity: 0; }
+  .ab-nav-container { max-width: 1200px; margin: 0 auto; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+  .ab-brand { font-family: "Plus Jakarta Sans", sans-serif; font-size: 22px; font-weight: 800; text-decoration: none; }
+  .ab-brand-logo { color: #913175; }
+  .ab-brand-accent { color: #1a1a1a; }
+  .ab-nav-menu { display: flex; align-items: center; list-style: none; gap: 8px; margin: 0; padding: 0; }
+  .ab-nav-item { position: relative; }
+  .ab-nav-link { display: flex; align-items: center; gap: 4px; padding: 8px 14px; color: #334155; font-size: 14.5px; font-weight: 600; text-decoration: none; border-radius: 8px; transition: all 0.2s ease; }
+  .ab-nav-link:hover, .ab-nav-link.active { color: #913175; background: #f4e7ef; }
+  .ab-arrow { font-size: 11px; opacity: 0.7; transition: transform 0.2s ease; }
+  .ab-has-dropdown:hover .ab-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+  .ab-has-dropdown:hover .ab-arrow { transform: rotate(180deg); }
+  .ab-dropdown { position: absolute; top: 100%; left: 0; min-width: 240px; width: max-content; background: #ffffff; border: 1px solid #e3d8e0; border-radius: 12px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12); padding: 8px; list-style: none; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.2s ease; }
+  .ab-dropdown a { display: block; padding: 8px 12px; color: #334155; font-size: 14px; font-weight: 500; text-decoration: none; border-radius: 6px; white-space: nowrap; }
+  .ab-dropdown a:hover { background: #f4e7ef; color: #913175; }
+  .ab-nav-actions { display: flex; align-items: center; gap: 16px; }
+  .ab-link-signin { color: #334155; font-size: 14.5px; font-weight: 600; text-decoration: none; }
+  .ab-btn-get-started { background: #913175; color: #ffffff; padding: 9px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; text-decoration: none; }
+
+  /* Page Content */
+  .ab-hero { text-align: left; padding: 64px 24px 48px; max-width: 1040px; margin: 0 auto; }
+  .ab-eyebrow { text-transform: uppercase; font-size: 12px; font-weight: 800; color: var(--ab-primary); letter-spacing: 1.5px; margin-bottom: 12px; display: block; }
+  .ab-hero h1 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 42px; font-weight: 800; color: var(--ab-subhead); line-height: 1.2; margin-bottom: 16px; }
+  .ab-hero p { font-size: 18px; color: var(--ab-muted); margin-bottom: 28px; }
+  .ab-section { padding: 48px 24px; max-width: 1040px; margin: 0 auto; }
+  .ab-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .ab-card { background: #fff; border: 1px solid var(--ab-border); border-radius: 12px; padding: 24px; }
+  .ab-card h3 { font-size: 18px; font-weight: 700; color: var(--ab-primary); margin-bottom: 10px; }
+  .ab-card p { font-size: 14.5px; color: var(--ab-muted); margin: 0; }
+  .ab-footer { padding: 32px 24px; text-align: center; font-size: 13px; color: var(--ab-muted); border-top: 1px solid var(--ab-border); margin-top: 60px; }
+  .ab-footer a { color: var(--ab-muted); margin: 0 8px; text-decoration: none; }
+</style>
+</head>
+<body>
+  
+<nav class="ab-main-navbar" id="abMainNavbar">
+  <div class="ab-nav-container">
+    <a href="./reference/AllBuddy_Landing_Page_Content_Strategy.html" class="ab-brand">
+      <span class="ab-brand-logo">All</span><span class="ab-brand-accent">Buddy</span>
+    </a>
+    <ul class="ab-nav-menu">
+      <li class="ab-nav-item ab-has-dropdown">
+        <a href="./reference/AllBuddy_Landing_Page_Content_Strategy.html#product" class="ab-nav-link">Features <span class="ab-arrow">▾</span></a>
+        <ul class="ab-dropdown">
+          <li><a href="./allbuddy_digital_card.html">Digital Card</a></li>
+          <li><a href="./allbuddy_spaces.html">Spaces</a></li>
+          <li><a href="./allbuddy_reminders.html">Reminders</a></li>
+          <li><a href="./allbuddy_crm_sync.html">CRM Sync</a></li>
+        </ul>
+      </li>
+      <li class="ab-nav-item ab-has-dropdown">
+        <a href="#" class="ab-nav-link active">Use Cases <span class="ab-arrow">▾</span></a>
+        <ul class="ab-dropdown">
+          <li><a href="./allbuddy_for_sales.html">For Sales Teams</a></li>
+          <li><a href="./allbuddy_for_events.html">For Events &amp; Conferences</a></li>
+          <li><a href="./allbuddy_for_founders.html">For Founders</a></li>
+          <li><a href="./allbuddy_for_bizdev.html">For Business Development</a></li>
+          <li><a href="./allbuddy_for_teams.html">For Teams</a></li>
+        </ul>
+      </li>
+      <li class="ab-nav-item"><a href="./allbuddy_pricing.html" class="ab-nav-link">Pricing</a></li>
+      <li class="ab-nav-item"><a href="./allbuddy_blog.html" class="ab-nav-link">Blog</a></li>
+    </ul>
+    <div class="ab-nav-actions">
+      <a href="./allbuddy_signin.html" class="ab-link-signin">Sign In</a>
+      <a href="./allbuddy_signup.html" class="ab-btn-get-started">Get Started Free</a>
+    </div>
+  </div>
+</nav>
+
+  <header class="ab-hero">
+    <span class="ab-eyebrow">Welcome Back</span>
+    <h1>Sign In to Your All Buddy Account</h1>
+    <p>Access your contacts, voice notes, and team Spaces.</p>
+    <a href="./allbuddy_signup.html" class="ab-btn-get-started" style="font-size:15px; padding:12px 24px; display:inline-block;">Get Started Free →</a>
+  </header>
+
+  <section class="ab-section">
+    <div class="ab-grid-3">
+      
+    <div class="ab-card">
+      <h3>Sign In with Email</h3>
+      <p>Enter your registered work email to receive a secure login link or passkey.</p>
+    </div>
+  
+    <div class="ab-card">
+      <h3>Single Sign-On (SSO)</h3>
+      <p>Sign in with Google Workspace, Microsoft 365, or Okta for your team.</p>
+    </div>
+  
+    </div>
+  </section>
+
+  <footer class="ab-footer">
+    <p>© 2026 All Buddy Inc. · <a href="./reference/AllBuddy_Landing_Page_Content_Strategy.html">Home</a> · <a href="./allbuddy_for_sales.html">For Sales Teams</a> · <a href="./allbuddy_for_events.html">For Events &amp; Conferences</a> · <a href="./allbuddy_for_founders.html">For Founders</a> · <a href="./allbuddy_for_bizdev.html">For Business Development</a> · <a href="./allbuddy_for_teams.html">For Teams</a></p>
+  </footer>
+
+  
+<script>
+(function() {
+  let lastScrollY = window.scrollY;
+  const navbar = document.getElementById("abMainNavbar");
+  if (!navbar) return;
+  window.addEventListener("scroll", () => {
+    const currentScrollY = window.scrollY;
+    if (currentScrollY > lastScrollY && currentScrollY > 80) {
+      navbar.classList.add("nav-hidden");
+    } else if (currentScrollY < lastScrollY) {
+      navbar.classList.remove("nav-hidden");
+    }
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

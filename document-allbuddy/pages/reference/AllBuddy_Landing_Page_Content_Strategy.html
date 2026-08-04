@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en"><head><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+
+  /* Top Navigation Bar */
+  body {
+    padding-top: 75px !important;
+  }
+
+  .ab-main-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 66px;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e3d8e0;
+    z-index: 10000;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  }
+
+  .ab-main-navbar.nav-hidden {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  .ab-nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .ab-brand {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+
+  .ab-brand-logo { color: #913175; }
+  .ab-brand-accent { color: #1a1a1a; }
+
+  .ab-nav-menu {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ab-nav-item {
+    position: relative;
+  }
+
+  .ab-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 14px;
+    color: #334155;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+  }
+
+  .ab-nav-link:hover, .ab-nav-link.active {
+    color: #913175;
+    background: #f4e7ef;
+  }
+
+  .ab-arrow {
+    font-size: 11px;
+    opacity: 0.7;
+    transition: transform 0.2s ease;
+  }
+
+  .ab-has-dropdown:hover .ab-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .ab-has-dropdown:hover .ab-arrow {
+    transform: rotate(180deg);
+  }
+
+  .ab-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 240px;
+    width: max-content;
+    background: #ffffff;
+    border: 1px solid #e3d8e0;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    padding: 8px;
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+  }
+
+  .ab-dropdown a {
+    display: block;
+    padding: 8px 12px;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 6px;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+
+  .ab-dropdown a:hover {
+    background: #f4e7ef;
+    color: #913175;
+  }
+
+  .ab-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .ab-link-signin {
+    color: #334155;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .ab-link-signin:hover {
+    color: #913175;
+  }
+
+  .ab-btn-get-started {
+    background: #913175;
+    color: #ffffff;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 10px rgba(145, 49, 117, 0.2);
+  }
+
+  .ab-btn-get-started:hover {
+    background: #7a2862;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba(145, 49, 117, 0.3);
+  }
+
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Buddy — Landing Page Content &amp; Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #913175;
+    --brand-light: #f4e7ef;
+    --brand-tint: #fbf5f8;
+    --text-dark: #1a1a1a;
+    --text-body: #222222;
+    --text-muted: #6e6e6e;
+    --border-color: #e3d8e0;
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-body);
+    background-color: #ffffff;
+    line-height: 1.6;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 20px 0;
+  }
+
+  header.doc-header {
+    text-align: center;
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--brand-light);
+  }
+
+  .doc-title {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--brand);
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .doc-subtitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+
+  .doc-tagline {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 24px;
+  }
+
+  .doc-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    background: #f1f5f9;
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .part-divider {
+    margin: 50px 0 30px 0;
+    padding-top: 30px;
+    border-top: 3px solid var(--brand);
+  }
+
+  .part-kicker {
+    text-transform: uppercase;
+    color: var(--brand);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+  }
+
+  .part-title {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+
+  .part-deck {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  h2 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 36px 0 16px 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--brand-light);
+  }
+
+  h3 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #3a3a3a;
+    margin: 24px 0 12px 0;
+  }
+
+  .label-tag {
+    text-transform: uppercase;
+    color: var(--brand);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 24px;
+    margin-bottom: 4px;
+  }
+
+  p {
+    margin-bottom: 14px;
+    font-size: 15px;
+    color: var(--text-body);
+  }
+
+  ul {
+    margin-bottom: 16px;
+    padding-left: 24px;
+  }
+
+  li {
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+
+  li strong {
+    color: var(--text-dark);
+  }
+
+  blockquote {
+    border-left: 4px solid var(--brand);
+    background: var(--brand-tint);
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  blockquote p {
+    font-style: italic;
+    color: #3a3a3a;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+
+  blockquote cite {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--brand);
+    font-size: 13px;
+    display: block;
+  }
+
+  .callout-box {
+    background: var(--brand-light);
+    border: 1px solid var(--brand);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 24px 0;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    color: var(--brand);
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .callout-body {
+    font-size: 14px;
+    color: var(--text-body);
+    margin: 0;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+    margin: 24px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  th {
+    background: var(--brand);
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 14px;
+    border: 1px solid var(--brand);
+  }
+
+  td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: var(--brand-tint);
+  }
+
+  .hero-option {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--brand);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .hero-label {
+    font-weight: 800;
+    color: var(--brand);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+  }
+
+  .hero-headline {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    color: var(--text-body);
+    margin-bottom: 14px;
+  }
+
+  .cta-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .btn-primary {
+    background: var(--brand);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    display: inline-block;
+  }
+
+  .btn-ghost {
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 16px;
+    display: inline-block;
+  }
+
+  .hero-micro {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 24px 0;
+  }
+
+  .pricing-card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    background: #fff;
+  }
+
+  .pricing-card.pro {
+    background: var(--brand-tint);
+    border-color: var(--brand);
+  }
+
+  .pricing-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 4px;
+  }
+
+  .pricing-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+
+  .pricing-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+  }
+
+  .pricing-features li {
+    font-size: 13px;
+    margin-bottom: 6px;
+    position: relative;
+    padding-left: 18px;
+  }
+
+  .pricing-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--brand);
+    font-weight: bold;
+  }
+  
+  .faq-item {
+    margin-bottom: 20px;
+  }
+  
+  .faq-q {
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  /* Rich Editor Controls & Toolbar Styles */
+  [contenteditable="true"] {
+    outline: none;
+    transition: background-color 0.2s;
+  }
+  [contenteditable="true"]:hover {
+    background-color: rgba(145, 49, 117, 0.015);
+  }
+  [contenteditable="true"]:focus {
+    background-color: rgba(145, 49, 117, 0.025);
+    box-shadow: 0 0 0 2px rgba(145, 49, 117, 0.15);
+    border-radius: 4px;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-body);
+    background-color: #ffffff;
+    line-height: 1.6;
+    padding: 40px 20px 40px 100px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 20px 0;
+  }
+
+  .editor-toolbar-container {
+    position: fixed;
+    top: 30px;
+    left: 24px;
+    width: 56px;
+    z-index: 9999;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    border-radius: 14px;
+    padding: 10px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-family: "Inter", sans-serif;
+  }
+
+  .toolbar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    border-bottom: 1px solid #e2e8f0;
+    border-right: none;
+    padding-bottom: 10px;
+    padding-right: 0;
+  }
+
+  .toolbar-group-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .toolbar-group:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .tool-btn {
+    background: transparent;
+    color: #475569;
+    border: 1px solid transparent;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .tool-btn:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+
+  .tool-btn.active {
+    background: var(--brand-light);
+    color: var(--brand);
+    border-color: var(--brand);
+  }
+
+  .tool-select {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .save-status {
+    font-size: 12px;
+    color: #059669;
+    font-weight: 600;
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+
+  /* Rich Custom Hover Tooltips */
+  .tool-btn, .save-status {
+    position: relative;
+  }
+
+  .tool-btn[data-tooltip]::after, .save-status[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%) translateX(10px);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    z-index: 10000;
+    font-family: "Inter", sans-serif;
+  }
+
+  .tool-btn[data-tooltip]::before, .save-status[data-tooltip]::before {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%) translateX(4px);
+    border: 5px solid transparent;
+    border-right-color: #0f172a;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 10000;
+  }
+
+  .tool-btn[data-tooltip]:hover::after, .tool-btn[data-tooltip]:hover::before,
+  .save-status[data-tooltip]:hover::after, .save-status[data-tooltip]:hover::before {
+    opacity: 1;
+    transform: translateY(-50%) translateX(14px);
+  }
+
+  .save-btn {
+    background: var(--brand);
+    color: #ffffff;
+    border: none;
+  }
+  .save-btn:hover {
+    background: #7a2862;
+    color: #ffffff;
+  }
+
+  .action-btn-primary {
+    background: #0284c7;
+    color: #ffffff;
+  }
+  .action-btn-primary:hover {
+    background: #0369a1;
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+
+<!-- ALL BUDDY TOP NAVIGATION BAR -->
+<nav class="ab-main-navbar" id="abMainNavbar">
+  <div class="ab-nav-container">
+    <a href="./AllBuddy_Landing_Page_Content_Strategy.html" class="ab-brand">
+      <span class="ab-brand-logo">All</span><span class="ab-brand-accent">Buddy</span>
+    </a>
+
+    <ul class="ab-nav-menu">
+      <!-- Product Dropdown -->
+      <li class="ab-nav-item ab-has-dropdown">
+        <a href="#product" class="ab-nav-link">
+          Features <span class="ab-arrow">▾</span>
+        </a>
+        <ul class="ab-dropdown">
+          <li><a href="../allbuddy_digital_card.html">Digital Card</a></li>
+          <li><a href="../allbuddy_spaces.html">Spaces</a></li>
+          <li><a href="../allbuddy_reminders.html">Reminders</a></li>
+          <li><a href="../allbuddy_crm_sync.html">CRM Sync</a></li>
+        </ul>
+      </li>
+
+      <!-- Explore Dropdown -->
+      <li class="ab-nav-item ab-has-dropdown">
+        <a href="#" class="ab-nav-link">
+          Use Cases <span class="ab-arrow">▾</span>
+        </a>
+        <ul class="ab-dropdown">
+          <li><a href="../allbuddy_for_sales.html">For Sales Teams</a></li>
+          <li><a href="../allbuddy_for_events.html">For Events &amp; Conferences</a></li>
+          <li><a href="../allbuddy_for_founders.html">For Founders</a></li>
+          <li><a href="../allbuddy_for_bizdev.html">For Business Development</a></li>
+          <li><a href="../allbuddy_for_teams.html">For Teams</a></li>
+        </ul>
+      </li>
+
+      <!-- Pricing & Blog -->
+      <li class="ab-nav-item">
+        <a href="../allbuddy_pricing.html" class="ab-nav-link">Pricing</a>
+      </li>
+      <li class="ab-nav-item">
+        <a href="../allbuddy_blog.html" class="ab-nav-link">Blog</a>
+      </li>
+    </ul>
+
+    <!-- Auth / CTA Actions -->
+    <div class="ab-nav-actions">
+      <a href="../allbuddy_signin.html" class="ab-link-signin">Sign In</a>
+      <a href="../allbuddy_signup.html" class="ab-btn-get-started">Get Started Free</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Rich Formatting & Document Controls Toolbar -->
+<div class="editor-toolbar-container">
+  <!-- Edit Mode Toggle -->
+  <div class="toolbar-group">
+    <button class="tool-btn action-btn-edit" id="toggleEditBtn" onclick="toggleEditMode()" data-tooltip="Click Pencil to Enable Editing">✏️</button>
+  </div>
+
+  <!-- Text Formatting -->
+  <div class="toolbar-group">
+    <button class="tool-btn" onclick="execCmd(bold)" data-tooltip="Bold Text (Ctrl+B)"><b>B</b></button>
+    <button class="tool-btn" onclick="execCmd(italic)" data-tooltip="Italic Text (Ctrl+I)"><i>I</i></button>
+    <button class="tool-btn" onclick="execCmd(underline)" data-tooltip="Underline Text (Ctrl+U)"><u>U</u></button>
+  </div>
+
+  <!-- Heading & Lists -->
+  <div class="toolbar-group">
+    <button class="tool-btn" onclick="execCmd(formatBlock, H2)" data-tooltip="Apply Section Header (H2)"><b>H2</b></button>
+    <button class="tool-btn" onclick="execCmd(formatBlock, H3)" data-tooltip="Apply Sub Header (H3)"><b>H3</b></button>
+    <button class="tool-btn" onclick="execCmd(insertUnorderedList)" data-tooltip="Insert Bullet List">•</button>
+  </div>
+
+  <!-- Table Operations -->
+  <div class="toolbar-group">
+    <button class="tool-btn" onclick="addTableRow()" data-tooltip="Add Table Row Below">➕📄</button>
+    <button class="tool-btn" onclick="addTableCol()" data-tooltip="Add Table Column Right">➕📊</button>
+    <button class="tool-btn" onclick="deleteTableRow()" data-tooltip="Delete Selected Table Row">🗑️</button>
+  </div>
+
+  <!-- Export & Save Actions -->
+  <div class="toolbar-group">
+    <button class="tool-btn save-btn" onclick="saveContent()" data-tooltip="Save All Edits">💾</button>
+    <button class="tool-btn action-btn-primary" onclick="downloadHTML()" data-tooltip="Download HTML File">📥</button>
+    <button class="tool-btn" onclick="window.print()" data-tooltip="Print / Export PDF">🖨️</button>
+    <button class="tool-btn" onclick="resetContent()" data-tooltip="Reset Document to Default">↺</button>
+  </div>
+
+  <div class="save-status" id="saveStatus" style="font-size: 14px; cursor: pointer; color: rgb(5, 150, 105);" data-tooltip="Auto-Saved to Browser"><span>✓</span></div>
+</div>
+
+<div class="container" id="editableDoc" contenteditable="false" spellcheck="true">
+  <header class="doc-header">
+    <div class="doc-title">ALL BUDDY</div>
+    <div class="doc-subtitle">Landing Page Content &amp; GTM / SEO Strategy</div>
+    <div class="doc-tagline">From first hello to CRM-synced relationship</div>
+    <div class="doc-meta">Prepared August 2026 · Based on a live audit of allbuddy.ai and the competitive field</div>
+  </header>
+
+  <h2>How This Document Is Organized</h2>
+  <p>This is a single working document, not a mockup — the focus is content, structure, and strategy, styled just enough to be easy to navigate. Hand Part 2 directly to design/dev as the copy source of truth.</p>
+  <ul>
+    <li><strong>Part 1 — Strategic Foundation:</strong> where All Buddy actually sits against the competitive field, who the homepage needs to convince, and the SEO plan behind the copy.</li>
+    <li><strong>Part 2 — Landing Page Copy:</strong> section-by-section, ready to build: SEO metadata, hero options, features, Spaces, pricing, FAQ, and everything between.</li>
+    <li><strong>Part 3 — SEO Content Roadmap:</strong> what to build next once the homepage ships — comparison pages, blog pillars, and technical SEO items.</li>
+  </ul>
+
+  <div class="callout-box">
+    <div class="callout-title">Two things flagged up front</div>
+    <div class="callout-body">1) The live product uses "All Buddy" (two words) throughout its UI, so this document does too — flag if "AllBuddy" as one word is the intended direction going forward. 2) CRM sync is marked "coming soon" on the current site and the public events directory currently shows 0 of 0 events — copy below is written to stay accurate to what's actually live today, with coming-soon items clearly marked as such.</div>
+  </div>
+
+  <!-- —  PART ONE  — -->
+  <div class="part-divider">
+    <div class="part-kicker">Part One</div>
+    <div class="part-title">Strategic Foundation</div>
+    <div class="part-deck">Where All Buddy sits, who it needs to convince, and the SEO logic behind the page</div>
+  </div>
+
+  <h2>1.1 Where All Buddy Sits in a Market That Split Into Five</h2>
+  <p>Two years ago, "digital business card" was one category. It isn't anymore. Your own research shows it clearly: five distinct segments now compete for the same moment — someone meeting someone new. All Buddy's opening is that almost nobody else tries to own more than one of them at a time.</p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Segment</th>
+          <th>Representative Players</th>
+          <th>What They Own</th>
+          <th>The Opening for All Buddy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Digital Business Card &amp; NFC</strong></td>
+          <td>Popl, Blinq, HiHello, Wave Connect, Linq, Mobilo, V1CE, Uniqode, Tapt, Dot, Haystack, Beaconstac</td>
+          <td>The moment of exchange — sharing contact info fast, and sharing it well</td>
+          <td>Most stop at the handshake. Few remember why the contact mattered a month later.</td>
+        </tr>
+        <tr>
+          <td><strong>Event Networking &amp; Lead Capture</strong></td>
+          <td>Swapcard, Brella, vFairs, Cvent, Whova, EventMobi, Leadature, iCapture</td>
+          <td>The event itself — agendas, matchmaking, badge scanning at scale</td>
+          <td>Built for the organizer running the event, not the attendee who has to remember 40 people afterward.</td>
+        </tr>
+        <tr>
+          <td><strong>CRM &amp; Contact Intelligence</strong></td>
+          <td>HubSpot, Salesforce, Pipedrive, Zoho CRM, Attio, Clay, Folk</td>
+          <td>What happens after a contact lands in the system — pipeline, deals, enrichment</td>
+          <td>Nobody opens a full CRM after a coffee chat. Too heavy for the moment of capture.</td>
+        </tr>
+        <tr>
+          <td><strong>Professional Identity</strong></td>
+          <td>Linktree, Bento, Carrd, About.me, Taplink</td>
+          <td>The public, broadcast-facing profile or bio link</td>
+          <td>One-way personal branding tools, not two-way relationship memory.</td>
+        </tr>
+        <tr>
+          <td><strong>AI Networking &amp; Contact Memory</strong></td>
+          <td>Dex, Clay Earth, Monica, Affinity</td>
+          <td>Remembering individual relationships and nudging you to reach out</td>
+          <td>Almost entirely solo tools — no shared way for a team to build one network from one event.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>All Buddy's opening: it's already touching four of these five tiers in one app — a shareable digital card, event discovery, contextual contact memory, and team Spaces — with CRM sync rolling out now to close the loop on the third.</p>
+
+  <h2>1.2 Positioning Statement</h2>
+  <blockquote>
+    <p>"For professionals and teams who network in person, All Buddy is the app that turns every handshake into a remembered, followed-up, CRM-ready contact — without ever opening a spreadsheet. Unlike card-only apps, All Buddy remembers the context. Unlike personal CRMs, All Buddy works for a team, not just one person in it."</p>
+    <cite>— working positioning statement, for internal alignment</cite>
+  </blockquote>
+
+  <h2>1.3 Who the Homepage Has to Convince</h2>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Persona</th>
+          <th>What They're Actually Googling</th>
+          <th>What Wins Them Over</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>For Sales Teams</strong></td>
+          <td>"event lead capture app", "digital business card for sales teams"</td>
+          <td>CRM sync, the leaderboard, Spaces</td>
+        </tr>
+        <tr>
+          <td><strong>For Events &amp; Conferences</strong></td>
+          <td>"team digital business card", "shared contacts app for events", "conference networking app"</td>
+          <td>Spaces, instant invites, live leaderboard</td>
+        </tr>
+        <tr>
+          <td><strong>For Founders</strong></td>
+          <td>"app to remember people I meet", "personal CRM for founders"</td>
+          <td>Voice notes, gentle reminders, zero setup</td>
+        </tr>
+        <tr>
+          <td><strong>For Business Development</strong></td>
+          <td>"bizdev contact manager", "strategic partnership relationship app"</td>
+          <td>Fast tagging, follow-up cadences, relationship context</td>
+        </tr>
+        <tr>
+          <td><strong>For Teams</strong></td>
+          <td>"company contact directory app", "team card management"</td>
+          <td>Centralized company workspace, employee card controls</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>1.4 Four Messaging Pillars</h2>
+  <p>Every section of the page should be proving one of these four promises. If a section doesn't clearly serve one, cut it.</p>
+  <ul>
+    <li><strong>Capture anything, instantly:</strong> scan, tap, or type — nothing gets lost in the shuffle of an event</li>
+    <li><strong>Remember why it mattered:</strong> voice notes and context, not just a name and a job title</li>
+    <li><strong>Never miss a follow-up:</strong> reminders and templates that turn "I'll reach out" into done</li>
+    <li><strong>Built for teams, not just individuals:</strong> Spaces make the network the company's, not just one rep's</li>
+  </ul>
+
+  <h2>1.5 Audit — What allbuddy.ai Already Gets Right, and What to Fix</h2>
+  <p>A live pass on the current site before writing new copy. This isn't a criticism list — several of these are genuine, underused strengths.</p>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Finding</th>
+          <th>Recommendation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Hero headline</strong></td>
+          <td>"Never Forget Who You Met, Where You Met, or What You Discussed" is strong and memorable, but carries zero target keywords</td>
+          <td>Keep the headline as-is; move keyword weight into the subheadline (see Part 2)</td>
+        </tr>
+        <tr>
+          <td><strong>Primary navigation</strong></td>
+          <td>"Event Features," "Digital Card," "Network Features," and "CRM" all currently link to "/"</td>
+          <td>Point each to a real on-page anchor or subpage — both for UX and for internal-linking SEO value</td>
+        </tr>
+        <tr>
+          <td><strong>Testimonials eyebrow</strong></td>
+          <td>Currently reads "...people who use Seedicon..." — Seedicon is the parent company, not the product</td>
+          <td>Replace with "All Buddy" (fixed copy in Part 2)</td>
+        </tr>
+        <tr>
+          <td><strong>"Smart Relationship Management" subhead</strong></td>
+          <td>Contains a duplicated, garbled fragment from what reads like a past edit</td>
+          <td>Rewrite clean (fixed copy in Part 2)</td>
+        </tr>
+        <tr>
+          <td><strong>Public events directory</strong></td>
+          <td>Live, but currently shows 0 of 0 events</td>
+          <td>Don't lead marketing with "browse events" until it's seeded; use a waitlist / "coming to your city" state instead</td>
+        </tr>
+        <tr>
+          <td><strong>Legal &amp; security footer</strong></td>
+          <td>Already unusually thorough for this stage — DPA, data retention policy, InfoSec policy, a dedicated business-card-processing policy</td>
+          <td>Surface this as a trust row directly on the homepage, not just buried in the footer</td>
+        </tr>
+        <tr>
+          <td><strong>Language switcher</strong></td>
+          <td>Six languages already live in the UI</td>
+          <td>Confirm hreflang tags are implemented so this localization work also earns international SEO credit</td>
+        </tr>
+        <tr>
+          <td><strong>Free plan</strong></td>
+          <td>Genuinely generous — 100 contacts, unlimited events, no time limit, not a crippled trial</td>
+          <td>State this explicitly and often. It directly answers the #1 complaint in Popl, HiHello, Wave, and Blinq reviews: cost and paywalls</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>1.6 SEO Strategy Behind the Copy</h2>
+  <h3>1.6.1 Keyword Clusters</h3>
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Cluster</th>
+          <th>Example Terms</th>
+          <th>Where It Lives On-Page</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Category / card</strong></td>
+          <td>digital business card app, NFC business card app, business card scanner app</td>
+          <td>Meta title, hero subhead, features H2</td>
+        </tr>
+        <tr>
+          <td><strong>CRM / relationship</strong></td>
+          <td>personal CRM app, networking CRM, contact management app</td>
+          <td>Meta description, integrations section, FAQ</td>
+        </tr>
+        <tr>
+          <td><strong>Event / team</strong></td>
+          <td>event lead capture app, shared contacts app for teams, team business card app</td>
+          <td>Spaces section, personas section</td>
+        </tr>
+        <tr>
+          <td><strong>Long-tail informational</strong></td>
+          <td>how to remember people you meet at events, how to follow up after networking</td>
+          <td>Blog pillar content, FAQ (see Part 3)</td>
+        </tr>
+        <tr>
+          <td><strong>Competitor / branded</strong></td>
+          <td>Popl alternative, Blinq alternative, best digital business card apps</td>
+          <td>Dedicated comparison pages (see Part 3)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>1.6.2 The Comparison-Page Pattern Already Works in This Category</h3>
+  <p>G2's own "Blinq Alternatives" page — the one your research cites — follows a simple, proven structure: a short intro, a ranked list of alternatives with one honest line each, and an FAQ block answering "how does X compare to Y." That structure is exactly why aggregator pages outrank the products themselves for their own competitor names. All Buddy should own that structure for its own name (see Part 3 for the specific pages to build).</p>
+
+  <h3>1.6.3 AI Answer Engines Are Now a Discovery Channel</h3>
+  <p>Popl already publishes a dedicated machine-readable summary of its own positioning for AI models to read and cite. That's still novel enough in this category to be a real edge rather than table stakes. Keep FAQ answers on the homepage factual, specific, and self-contained — sentences a model can lift and cite cleanly — and consider a short plain-language summary page listing what All Buddy does, who it's for, and how it differs from a card-only app or a personal CRM (full recommendation in Part 3).</p>
+
+  <h2>1.7 Go-to-Market Notes</h2>
+  <ul>
+    <li><strong>The free plan is the wedge:</strong> frictionless signup, real value proven at one event, before Pro ever comes up</li>
+    <li><strong>Spaces is a built-in viral loop:</strong> one person invites five teammates to a Space, and that's five new signups per event at zero acquisition cost — this is worth stating plainly to the team, not just to visitors</li>
+    <li><strong>The leaderboard is a free activation hook:</strong> gamified booth competition demonstrates team value inside the free tier, which is a low-cost path toward a Pro conversation</li>
+    <li><strong>Upgrade the testimonials next:</strong> generic five-star quotes are a soft trust signal at this stage; named, verifiable customer logos or short case studies will outperform them as soon as a few are available</li>
+  </ul>
+
+  <!-- —  PART TWO  — -->
+  <div class="part-divider">
+    <div class="part-kicker">Part Two</div>
+    <div class="part-title">Landing Page Copy</div>
+    <div class="part-deck">Ready to hand to design and development, section by section</div>
+  </div>
+
+  <h2>SEO Metadata</h2>
+  <ul>
+    <li><strong>Title tag (option A, benefit-led):</strong> "All Buddy — Never Forget Who You Met or Why It Mattered"</li>
+    <li><strong>Title tag (option B, keyword-led):</strong> "All Buddy: Digital Business Card &amp; Networking CRM App"</li>
+    <li><strong>Meta description (~155 characters):</strong> "Scan a card, tap NFC, or leave a voice note — All Buddy remembers who you met, reminds you to follow up, and syncs to your CRM. Free to start."</li>
+    <li><strong>URL:</strong> allbuddy.ai (keep)</li>
+    <li><strong>Open Graph title/description:</strong> reuse Title Option A and the meta description above for consistent link previews on LinkedIn, X, and WhatsApp share cards</li>
+  </ul>
+
+  <h2>Primary Navigation</h2>
+  <p><strong>Logo · Product ▾ (Digital Card, Spaces, Reminders, CRM Sync) ·&nbsp;</strong><span style="font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;"><b>Explore ▾ (For Founders, For Sales, For Events, For Recruiters, For Teams) </b></span><strong style="font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;">&nbsp;· Pricing · Blog · Sign In · [ Get Started Free ]</strong></p>
+  <p><em>Every item should route to a real anchor or page — this alone fixes the dead-link issue flagged in the audit.</em></p>
+
+  <h2>Hero Section — Three Headline Directions</h2>
+  <p>Three directions worth testing against each other rather than picking blind. Option A is closest to what's already live and proven; B and C are built for different traffic sources.</p>
+
+  <div class="hero-option">
+    <div class="hero-label">Option A — Emotional / brand (keep close to current, strengthen the subhead)</div>
+    <div class="hero-headline">Never Forget Who You Met, Where You Met, or What You Discussed.</div>
+    <div class="hero-sub">All Buddy is the networking app that turns every business card, badge scan, and voice note into a contact you'll actually follow up with — synced straight to your CRM.</div>
+    <div class="cta-group">
+      <span class="btn-primary">Get Started Free</span>
+      <span class="btn-ghost">See How Spaces Works</span>
+    </div>
+    <div class="hero-micro">Free forever for your first 100 contacts. No credit card.</div></div>
+
+  <h2>Trust Bar</h2>
+  <p>A stats strip rather than customer logos is the more honest choice at this stage — it turns real, verifiable product facts into a scannable line directly under the hero:</p>
+
+  <div class="callout-box" style="background:#f8fafc; border-color:#e2e8f0; text-align:center;">
+    <p style="margin:0; font-weight:700; color:#1a1a1a;">100 free contacts, no time limit &nbsp;·&nbsp; Unlimited events &nbsp;·&nbsp; 6 languages supported &nbsp;·&nbsp; DPA available on request</p>
+  </div>
+
+  <h2>The Problem</h2>
+  <div class="label-tag">The problem</div>
+  <h3>You Have 1,000+ Contacts. But Can You Find the One That Matters?</h3>
+  <p>Cards get lost before you're back at your desk. Contacts get saved with a name and nothing else. The follow-up you meant to send is still sitting, unsent, three weeks later. And when the rep who met them leaves the company, the relationship leaves too.</p>
+  <ul>
+    <li>Cards get lost before you're back at your desk</li>
+    <li>Contacts get saved with a name and nothing else</li>
+    <li>Follow-ups you meant to send — still haven't</li>
+  </ul>
+
+  <h2>All Buddy Digital Card — Core Features</h2>
+  <div class="label-tag">All Buddy Digital Card</div>
+  <h3>Save Contacts in Seconds. Never Lose a Valuable Connection Again.</h3>
+
+  <h3>Scan &amp; Tag Instantly</h3>
+  <p>Point your camera at a physical card, or type the details manually. Tag every contact the moment you meet them, so nothing gets lost in a pile of cards at the bottom of a bag.</p>
+
+  <h3>Record Contextual Voice Notes</h3>
+  <p>Say what you'll forget. Attach a quick voice memo right after the conversation — what you talked about, what they need, what to bring up next time.</p>
+
+  <h3>Smart Follow-Ups &amp; Reminders</h3>
+  <p>Reach out personally over WhatsApp or email using your own templates, or set a follow-up task and let All Buddy remind you before the moment passes.</p>
+
+  <h3>Deep Smart Search</h3>
+  <p>Find anyone in seconds, even years later. Search and filter by name, company, tag, or the event where you met them.</p>
+
+  <h2>How It Works</h2>
+  <div class="label-tag">How it works</div>
+  <h3>From Handshake to Follow-Up in Three Steps</h3><h3><strong style="font-size: 15px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;">1. Capture:</strong><span style="font-size: 15px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;"><font color="#222222"> scan a card, or share your digital card at any event<br></font></span><strong style="font-size: 15px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;">2. Remember:</strong><span style="font-size: 15px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;"><font color="#222222"> add a voice note or tag while the conversation is still fresh<br></font></span><strong style="font-size: 15px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;">3. Follow up:</strong><span style="font-size: 15px; color: rgb(34, 34, 34); font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;"> get reminded, send a templated message, and watch it sync to your CRM</span></h3>
+
+  <h2>The Team Feature That Changes Everything — Spaces</h2>
+  <div class="label-tag">The team feature that changes everything</div>
+  <h3>Build a Shared Contact Hub for Every Event.</h3>
+  <p>A Space is a shared, purpose-built folder for one event, meeting, or project. Invite the team, and every card anyone scans lands in the same place — searchable, attributed, and safe even if someone leaves the company.</p>
+  <ul>
+    <li><strong>Dedicated Spaces:</strong> spin up a shared folder for any event in seconds — no setup, no spreadsheet</li>
+    <li><strong>Instant Invites:</strong> add teammates with a single link; they're capturing into the same Space within a minute</li>
+    <li><strong>One Shared Home for Every Card:</strong> every contact scanned by anyone on the team lands in one central, searchable Space — not forty different phones</li>
+    <li><strong>Live Leaderboard:</strong> see who's collected the most contacts in real time — turns a quiet booth shift into friendly competition</li>
+  </ul>
+
+  <div class="callout-box">
+    <div class="callout-title">Why Spaces matter</div>
+    <div class="callout-body">When a contact lives in one rep's personal phone, the company loses it the day that rep does. Spaces make the network something the team owns together — not something that walks out the door.</div>
+  </div>
+
+  <h2>Works With Your Stack — Integrations</h2>
+  <div class="label-tag">Works with your stack — coming soon</div>
+  <h3>Drop Into Your Existing CRM — No Manual Entry</h3>
+  <p>Scan a card at a conference and push clean, structured contact data straight into the tools your team already runs on.</p>
+  <p><strong>HubSpot · Salesforce · Gmail · WhatsApp · LinkedIn · Slack · Google Sheets</strong></p>
+  <p><em>Direct CRM sync is rolling out now. Until then, export every contact to a clean Excel or CSV file in one tap — no re-typing, no lost fields.</em></p>
+
+  <h2>Built for How You Actually Network — Personas</h2>
+  <div class="label-tag">Built for how you actually network</div>
+  <h3>Whether You're Working a Booth or Working a Room</h3>
+
+  <h3>For Sales Teams</h3>
+  <p>Turn every conference into pipeline the CRM can see. Spaces keep the whole team's leads in one place, so no rep has to type a card into Salesforce by hand. (<a href="../allbuddy_for_sales.html" style="color:var(--brand); font-weight:bold;">Links to /for/sales-teams</a>)</p>
+
+  <h3>For Events &amp; Conferences</h3>
+  <p>Capture every contact from a three day show floor without losing a single one to a coat pocket. One Space holds the whole team's contacts, and the leaderboard keeps a long day interesting. (<a href="../allbuddy_for_events.html" style="color:var(--brand); font-weight:bold;">Links to /for/events</a>)</p>
+
+  <h3>For Founders</h3>
+  <p>No CRM login required to remember someone matters. Scan, leave a voice note, and let All Buddy send the reminder before the relationship goes cold. (<a href="../allbuddy_for_founders.html" style="color:var(--brand); font-weight:bold;">Links to /for/founders</a>)</p>
+
+  <h3>For Business Development</h3>
+  <p>Manage partnerships, referrals, and valuable relationships with detailed notes attached to every contact and reminders that keep the follow up on schedule. (<a href="../allbuddy_for_bizdev.html" style="color:var(--brand); font-weight:bold;">Links to /for/business-development</a>)</p>
+
+  <h3>For Teams</h3>
+  <p>Give the whole company one shared network instead of twenty personal phone books, with Spaces, attribution, and contact sync that keeps everything organized as the team grows. (<a href="../allbuddy_for_teams.html" style="color:var(--brand); font-weight:bold;">Links to /for/teams</a>)</p>
+
+  <h2>Why Teams Choose All Buddy — Comparison</h2>
+  <div class="label-tag">Why teams choose All Buddy</div>
+  <h3>One App Instead of Four</h3>
+  <p>Most tools in this space are good at one thing. All Buddy is built to be good at the whole arc — from the handshake to the CRM. This is a category-level comparison by design, not a named-competitor takedown, so it stays accurate as any one competitor's product changes.</p>
+
+  <div class="table-responsive">
+    <table>
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Card-Only Apps</th>
+          <th>Personal CRMs</th>
+          <th>Event Lead Tools</th>
+          <th>All Buddy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Digital card &amp; QR sharing</strong></td>
+          <td>Yes</td>
+          <td>No</td>
+          <td>Sometimes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Voice notes &amp; context capture</strong></td>
+          <td>Rare</td>
+          <td>Sometimes</td>
+          <td>No</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Follow-up reminders &amp; templates</strong></td>
+          <td>Rare</td>
+          <td>Yes</td>
+          <td>Sometimes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Shared team Space for one event</strong></td>
+          <td>Sometimes, paid</td>
+          <td>No — solo tools</td>
+          <td>Yes, enterprise-priced</td>
+          <td>Yes, on the free plan</td>
+        </tr>
+        <tr>
+          <td><strong>CRM sync</strong></td>
+          <td>Sometimes, paid</td>
+          <td>Rare</td>
+          <td>Yes</td>
+          <td>Rolling out</td>
+        </tr>
+        <tr>
+          <td><strong>Usable free plan</strong></td>
+          <td>Rare</td>
+          <td>Sometimes</td>
+          <td>Rare</td>
+          <td>Yes</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Transparent Pricing</h2>
+  <div class="label-tag">Transparent pricing</div>
+  <h3>Free to Start. Built to Scale.</h3>
+  <p>Host and attend unlimited events, then manage contacts free. Upgrade when the team needs more.</p>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-name">Free</div>
+      <div class="pricing-price">₹0 / forever</div>
+      <ul class="pricing-features">
+        <li>Unlimited event hosting and attendance</li>
+        <li>Up to 100 contacts with full context</li>
+        <li>Business card scanning</li>
+        <li>Digital business card and Spaces</li>
+      </ul>
+      <span class="btn-primary">Get Started Free</span>
+    </div>
+    <div class="pricing-card pro">
+      <div class="pricing-name">Pro &amp; Enterprise</div>
+      <div class="pricing-price">Custom / flexible pricing</div>
+      <ul class="pricing-features">
+        <li>Everything in Free</li>
+        <li>Unlimited contacts &amp; team Spaces</li>
+        <li>CRM integrations &amp; custom data exports</li>
+        <li>Advanced analytics, dedicated support &amp; onboarding</li>
+      </ul>
+      <span class="btn-primary">Talk to Us</span>
+    </div>
+  </div>
+
+  <h2>Real Professionals, Real Results — Testimonials</h2>
+  <h3>Real Professionals. Real Results.</h3>
+  <p><em>The people who use All Buddy don't go back to the old way.</em></p>
+
+  <blockquote>
+    <p>"I used to leave conferences with 40 cards and follow up with maybe 5. Now I scan and message before I've left the venue."</p>
+    <cite>Rajan S. — Head of Partnerships, Fintech</cite>
+  </blockquote>
+
+  <blockquote>
+    <p>"Spaces changed our expo workflow. Six of us collected contacts, and everything landed in one shared folder by morning."</p>
+    <cite>Ananya T. — Business Development Director</cite>
+  </blockquote>
+
+  <blockquote>
+    <p>"Analytics, bulk messaging, attendee management, and a networking CRM in one free app — exactly what serious events needed."</p>
+    <cite>Vivek M. — Founder, Executive Events Agency</cite>
+  </blockquote>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <div class="faq-q">What is All Buddy?</div>
+    <div class="faq-a">All Buddy is a networking app that helps you save contacts, remember what you talked about, get reminded to follow up, and keep a whole team's event contacts in one shared place.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Is All Buddy free to use?</div>
+    <div class="faq-a">Yes. The free plan includes unlimited event hosting and attendance, up to 100 contacts with full context, business card scanning, and a digital card with Spaces — no credit card required.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What is a Space?</div>
+    <div class="faq-a">A Space is a shared folder for one event, meeting, or project. Invite the team, and everyone's scanned contacts land in the same searchable place, instead of staying trapped in individual phones.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Does All Buddy connect to my CRM?</div>
+    <div class="faq-a">Direct CRM sync with tools like HubSpot and Salesforce is rolling out now. In the meantime, every contact can be exported to a clean CSV or Excel file whenever the team is ready to import them.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">How do follow-up reminders work?</div>
+    <div class="faq-a">Add a follow-up task to any contact and All Buddy sends a reminder before it slips. Reach out using message templates over WhatsApp or email, right from the app.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What happens to a Space if someone leaves the team?</div>
+    <div class="faq-a">Nothing. Contacts captured inside a Space belong to the Space, not to any one person, so the team's network stays intact even if a teammate moves on.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Is my contact data secure?</div>
+    <div class="faq-a">Yes. All Buddy is built on documented data-processing, retention, and information-security policies, with a Data Processing Agreement available for teams that need one.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Can I use All Buddy without a team?</div>
+    <div class="faq-a">Yes. All Buddy works just as well for individual networking as it does for teams — Spaces are there whenever collaboration makes sense.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Which languages does All Buddy support?</div>
+    <div class="faq-a">All Buddy is available in English, Spanish, French, German, Japanese, and Arabic.</div>
+  </div>
+
+  <h2>Final Call to Action</h2>
+  <h3>Your Next Contact Is One Scan Away.</h3>
+  <p>Join the professionals and teams who stopped losing business cards — and started building a network that remembers.</p>
+  <div style="margin-bottom:8px;"><span class="btn-primary" style="font-size:15px; padding:12px 24px;">Get Started Free →</span></div>
+  <p><em>Free forever for your first 100 contacts.</em></p>
+
+  <h2>Footer Structure &amp; Content Architecture</h2>
+
+  <h3>Footer CTA</h3>
+  <p style="font-size: 18px; font-weight: 700; color: var(--text-dark);">Stop Losing Valuable Connections.</p>
+  <p>Capture contacts, stay connected, and never miss a follow-up.</p>
+  <p><strong>[ Get Started Free ]</strong></p>
+
+  <h3>Product</h3>
+  <ul>
+    <li><a href="../allbuddy_digital_card.html">Digital Business Card</a></li>
+    <li><a href="../allbuddy_spaces.html">Spaces</a></li>
+    <li><a href="../allbuddy_reminders.html">AI Follow-ups</a></li>
+    <li><a href="../allbuddy_crm_sync.html">CRM Sync</a></li>
+    <li><a href="../allbuddy_pricing.html">Pricing</a></li>
+  </ul>
+
+  <h3>Use Cases</h3>
+  <ul>
+    <li><a href="../allbuddy_for_sales.html">For Sales Teams</a></li>
+    <li><a href="../allbuddy_for_events.html">For Events &amp; Conferences</a></li>
+    <li><a href="../allbuddy_for_founders.html">For Founders</a></li>
+    <li><a href="../allbuddy_for_bizdev.html">For Business Development</a></li>
+    <li><a href="../allbuddy_for_teams.html">For Teams</a></li>
+  </ul>
+
+  <h3>Compare</h3>
+  <ul>
+    <li><a href="../allbuddy_vs_popl.html">AllBuddy vs Popl</a></li>
+    <li><a href="../allbuddy_vs_blinq.html">AllBuddy vs Blinq</a></li>
+    <li>AllBuddy vs HiHello</li>
+    <li>AllBuddy vs HubSpot</li>
+    <li>AllBuddy vs Spreadsheets</li>
+  </ul>
+
+  <h3>Resources</h3>
+  <ul>
+    <li><a href="../allbuddy_blog.html">Blog</a></li>
+    <li>Integrations</li>
+    <li>Help Center</li>
+    <li>Community</li>
+    <li>Contact Us</li>
+  </ul>
+
+  <h3>Company</h3>
+  <ul>
+    <li>About</li>
+    <li>Careers</li>
+    <li>Press</li>
+    <li>Privacy &amp; Security</li>
+  </ul>
+
+  <h3>Trust Row</h3>
+  <p><strong>Secure Contact Management • Privacy First • Available Worldwide</strong></p>
+  <p><em>(Keep this simple until you have certifications like SOC 2 or ISO 27001.)</em></p>
+
+  <h3>Legal</h3>
+  <ul>
+    <li>Terms of Service</li>
+    <li>Privacy Policy</li>
+    <li>Refund &amp; Cancellation Policy</li>
+    <li>Acceptable Use Policy</li>
+    <li>Disclaimer</li>
+  </ul>
+
+  <h3>Bottom Bar</h3>
+  <p>© 2026 Seedicon India Pvt. Ltd. All rights reserved.</p>
+  <p><strong>LinkedIn · X · YouTube · Instagram</strong></p>
+
+  <!-- —  PART THREE  — -->
+  <div class="part-divider">
+    <div class="part-kicker">Part Three</div>
+    <div class="part-title">SEO Content Roadmap</div>
+    <div class="part-deck">What to build next, once the homepage ships</div>
+  </div>
+
+  <h2>Comparison &amp; Alternative Pages</h2>
+  <p>The single highest-leverage SEO move available: own the searches people already run before choosing a tool. This is the exact pattern G2's own alternatives pages use.</p>
+  <ul>
+    <li><a href="../allbuddy_vs_popl.html" style="color:var(--brand); font-weight:bold;">All Buddy vs Popl Page</a> (<strong>/alternatives/popl</strong>)</li>
+    <li><a href="../allbuddy_vs_blinq.html" style="color:var(--brand); font-weight:bold;">All Buddy vs Blinq Page</a> (<strong>/alternatives/blinq</strong>)</li>
+    <li><strong>/alternatives/hihello</strong> — "All Buddy vs HiHello"</li>
+    <li><strong>/alternatives/dex</strong> — "All Buddy vs Dex"</li>
+    <li><strong>/alternatives/hubspot</strong> — "All Buddy vs HubSpot" (framed specifically around event networking)</li>
+    <li><strong>/alternatives/spreadsheet</strong> — "All Buddy vs a Spreadsheet (or a Shoebox of Cards)" — evergreen, low competition, high conversion intent</li>
+  </ul>
+
+  <h2>Persona Landing Pages</h2>
+  <ul>
+    <li><a href="../allbuddy_for_sales.html" style="color:var(--brand); font-weight:bold;">All Buddy for Sales Teams Page</a> (<strong>/for/sales-teams</strong>)</li>
+    <li><a href="../allbuddy_for_events.html" style="color:var(--brand); font-weight:bold;">All Buddy for Events &amp; Conferences Page</a> (<strong>/for/events-conferences</strong>)</li>
+    <li><a href="../allbuddy_for_founders.html" style="color:var(--brand); font-weight:bold;">All Buddy for Founders Page</a> (<strong>/for/founders</strong>)</li>
+    <li><a href="../allbuddy_for_bizdev.html" style="color:var(--brand); font-weight:bold;">All Buddy for Business Development Page</a> (<strong>/for/business-development</strong>)</li>
+    <li><a href="../allbuddy_for_teams.html" style="color:var(--brand); font-weight:bold;">All Buddy for Teams Page</a> (<strong>/for/teams</strong>)</li>
+  </ul>
+
+  <h2>Blog Pillar Topics</h2>
+  <ul>
+    <li>How to Follow Up After a Conference (With Message Templates)</li>
+    <li>How to Remember Everyone You Meet at a Networking Event</li>
+    <li>The Business Card Isn't Dead — It's Just Digital: What Changes in 2026</li>
+    <li>Personal CRM vs. Business CRM: What's Actually Different</li>
+    <li>How to Run a Trade Show Booth Without Losing a Single Lead</li>
+    <li>Best Digital Business Card Apps for Sales Teams, Compared</li>
+    <li>What Happens to Your Contacts When a Sales Rep Leaves the Company?</li>
+    <li>NFC vs QR Business Cards: Which One Actually Gets Scanned?</li>
+  </ul>
+
+  <h2>Technical &amp; Structured Data Checklist</h2>
+  <ul>
+    <li>FAQPage schema on the homepage FAQ section</li>
+    <li>Organization and SoftwareApplication schema on the homepage</li>
+    <li>Fix internal nav links currently pointing to "/"</li>
+    <li>hreflang tags across all six live locales</li>
+    <li>Unique meta title/description per subpage — comparison pages and persona pages included</li>
+    <li>Canonical tags across language variants to avoid duplicate-content flags</li>
+  </ul>
+
+  <h2>AI Answer Engine Visibility (GEO)</h2>
+  <p>Search isn't only Google anymore. When someone asks ChatGPT, Perplexity, or Gemini "what's a good app to remember people I meet at conferences," All Buddy should be citable. Two low-effort moves get there:</p>
+  <ul>
+    <li><strong>Keep FAQ answers factual and self-contained:</strong> sentences a model can lift and cite cleanly, not marketing copy that needs interpretation</li>
+    <li><strong>Publish a short, plain-language summary page:</strong> what All Buddy does, who it's for, pricing, and how it differs from card-only apps and personal CRMs — Popl already does this at a dedicated subdomain, and it's still early enough in this category to be a real edge</li>
+  </ul>
+
+  <h2>Internal Linking Plan</h2>
+  <p>Homepage → persona pages → comparison pages → blog, with every blog post linking back to the single most relevant persona or comparison page — not the homepage — to keep topical relevance tight for search engines.</p>
+
+</div>
+
+<script>
+  const STORAGE_KEY = "allbuddy_doc_content_v3";
+  const editableDoc = document.getElementById("editableDoc");
+  const saveStatus = document.getElementById("saveStatus");
+
+  // Load saved content from browser memory on page load
+  window.addEventListener("DOMContentLoaded", () => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      editableDoc.innerHTML = saved;
+      updateStatus("✓", "#059669", "Loaded saved edits");
+    }
+  });
+
+  // Auto-save typing edits to localStorage continuously
+  editableDoc.addEventListener("input", () => {
+    localStorage.setItem(STORAGE_KEY, editableDoc.innerHTML);
+    updateStatus("●", "#d97706", "Saving...");
+    clearTimeout(window.saveTimer);
+    window.saveTimer = setTimeout(() => {
+      updateStatus("✓", "#059669", "Auto-Saved to Browser");
+    }, 600);
+  });
+
+  // Rich Text Commands Execution
+  function execCmd(command, value = null) {
+    document.execCommand(command, false, value);
+    editableDoc.focus();
+  }
+
+  // Add Table Row Helper
+  function addTableRow() {
+    const sel = window.getSelection();
+    if (!sel.rangeCount) return;
+    const td = sel.anchorNode.parentElement?.closest("td, th");
+    if (td) {
+      const row = td.parentElement;
+      const newRow = row.cloneNode(true);
+      Array.from(newRow.children).forEach(cell => {
+        if (cell.tagName === "TH") {
+          const newTd = document.createElement("td");
+          newTd.innerHTML = "New cell";
+          cell.replaceWith(newTd);
+        } else {
+          cell.innerHTML = "New cell";
+        }
+      });
+      row.after(newRow);
+      updateStatus("✓", "#0284c7", "Table Row Added");
+    } else {
+      alert("Click inside a table cell first to add a row.");
+    }
+  }
+
+  // Add Table Column Helper
+  function addTableCol() {
+    const sel = window.getSelection();
+    if (!sel.rangeCount) return;
+    const td = sel.anchorNode.parentElement?.closest("td, th");
+    if (td) {
+      const colIndex = td.cellIndex;
+      const table = td.closest("table");
+      Array.from(table.rows).forEach((row, idx) => {
+        const isHeader = idx === 0 && row.cells[colIndex].tagName === "TH";
+        const newCell = document.createElement(isHeader ? "th" : "td");
+        newCell.innerHTML = isHeader ? "New Header" : "New cell";
+        row.cells[colIndex].after(newCell);
+      });
+      updateStatus("✓", "#0284c7", "Table Column Added");
+    } else {
+      alert("Click inside a table cell first to add a column.");
+    }
+  }
+
+  // Delete Table Row Helper
+  function deleteTableRow() {
+    const sel = window.getSelection();
+    if (!sel.rangeCount) return;
+    const td = sel.anchorNode.parentElement?.closest("td, th");
+    if (td && td.parentElement) {
+      td.parentElement.remove();
+      updateStatus("✓", "#d97706", "Table Row Removed");
+    } else {
+      alert("Click inside a table cell first to delete a row.");
+    }
+  }
+
+  // Export & Download Updated HTML File directly to disk
+  function downloadHTML() {
+    const fullHTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([fullHTML], { type: "text/html" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "AllBuddy_Landing_Page_Content_Strategy.html";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    updateStatus("✓", "#0284c7", "HTML Downloaded!");
+  }
+
+  function toggleEditMode() {
+    const doc = document.getElementById("editableDoc");
+    const btn = document.getElementById("toggleEditBtn");
+    const isEditing = doc.getAttribute("contenteditable") === "true";
+    
+    if (isEditing) {
+      doc.setAttribute("contenteditable", "false");
+      btn.classList.remove("active");
+      btn.innerHTML = "✏️";
+      btn.setAttribute("data-tooltip", "Click Pencil to Enable Editing");
+      updateStatus("✓", "#059669", "Edit Mode Disabled — Document Locked");
+    } else {
+      doc.setAttribute("contenteditable", "true");
+      btn.classList.add("active");
+      btn.innerHTML = "🔒";
+      btn.setAttribute("data-tooltip", "Click Lock to Lock & Disable Editing");
+      updateStatus("✏️", "#913175", "Edit Mode Enabled — Click text to edit");
+    }
+  }
+
+  function saveContent() {
+    localStorage.setItem(STORAGE_KEY, editableDoc.innerHTML);
+    updateStatus("✓", "#059669", "Saved Successfully!");
+  }
+
+  function resetContent() {
+    if (confirm("Are you sure you want to reset all edits to original default document?")) {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+  }
+
+  function updateStatus(symbol, color, tooltipMsg = "") {
+    saveStatus.innerHTML = `<span>${symbol}</span>`;
+    saveStatus.style.color = color;
+    if (tooltipMsg) saveStatus.setAttribute("data-tooltip", tooltipMsg);
+  }
+</script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+<div id="highlighter--hover-tools" style="display: none;">
+    <div id="highlighter--hover-tools--container">
+        <div class="highlighter--icon highlighter--icon-copy" title="Copy"></div>
+        <div class="highlighter--icon highlighter--icon-change-color" title="Change Color"></div>
+        <div class="highlighter--icon highlighter--icon-delete" title="Delete"></div>
+    </div>
+</div>
+<script>
+(function() {
+  let lastScrollY = window.scrollY;
+  const navbar = document.getElementById("abMainNavbar");
+  if (!navbar) return;
+
+  window.addEventListener("scroll", () => {
+    const currentScrollY = window.scrollY;
+    
+    // Hide navbar when scrolling down past 80px, show when scrolling up
+    if (currentScrollY > lastScrollY && currentScrollY > 80) {
+      navbar.classList.add("nav-hidden");
+    } else if (currentScrollY < lastScrollY) {
+      navbar.classList.remove("nav-hidden");
+    }
+    
+    lastScrollY = currentScrollY;
+  }, { passive: true });
+})();
+</script>
+
+</body></html>
