@@ -5,6 +5,8 @@ This repository contains production-ready, responsive HTML email templates for *
 ## 📂 Repository Structure
 
 * 📄 [Welcome_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Welcome_Template.html) - The primary onboarding and welcoming email template.
+* 📄 [Onboarding_Incomplete_Reminder_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Onboarding_Incomplete_Reminder_Template.html) - Incomplete onboarding re-engagement email template with progress bar and value highlights.
+* 📄 [Weekly_AI_Contact_Digest_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Weekly_AI_Contact_Digest_Template.html) - Weekly relationship digest showcasing active contacts, AI summaries, updates count, and links.
 * 📄 [Space_Invitation_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Space_Invitation_Template.html) - Networking Space invitation email template.
 * 📄 [Payout_Verification_Template.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/Payout_Verification_Template.html) - Bank account payout verification template.
 * 📄 [index.html](file:///Users/fwcuser/Desktop/AllBuddy_Email_Template/index.html) - Root entry point that automatically redirects to the Developer Documentation.

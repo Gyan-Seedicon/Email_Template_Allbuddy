@@ -35,6 +35,7 @@ const colors = {
 const EMAIL_TAXONOMY = [
   // Part 1: Events & Hosting
   { seq: '1', title: 'User Onboarding', file: 'Welcome_Template.html', section: 'part1', recipient: 'Onboarded User' },
+  { seq: '1B', title: 'Incomplete Onboarding Reminder', file: 'Onboarding_Incomplete_Reminder_Template.html', section: 'part1', recipient: 'User with Incomplete Onboarding' },
   { seq: '2', title: 'Bank Account Verified', file: 'Payout_Bank_Verification_Success_Template.html', section: 'part1', recipient: 'Event Host / Organizer' },
   { seq: '3', title: 'Bank Account Verification Failed', file: 'Payout_Bank_Verification_Error_Template.html', section: 'part1', recipient: 'Event Host / Organizer' },
   { seq: '4', title: 'Event Created (Host)', file: 'Event_Created_Success_Template.html', section: 'part1', recipient: 'Event Host' },
@@ -49,6 +50,7 @@ const EMAIL_TAXONOMY = [
   { seq: '18', title: 'Weekly Discovery Notification (All)', file: 'Weekly_Discovery_Notification_Template.html', section: 'part1', recipient: 'All Registered Users' },
 
   // Part 2: Networking (If email files exist)
+  { seq: 'N1', title: 'Weekly AI Contact Digest', file: 'Weekly_AI_Contact_Digest_Template.html', section: 'part2', recipient: 'Active User with Contact Updates' },
   { seq: 'N2', title: 'Space Invitation (Invited Member)', file: 'Space_Invitation_Template.html', section: 'part2', recipient: 'Invited Member' }
 ];
 

@@ -547,7 +547,7 @@
     <h1>Email notification templates</h1>
     <p class="hero-copy">The production reference for system-triggered emails across user onboarding, event hosting, networking, and payout verification workflows.</p>
     <div class="stats" aria-label="Document summary">
-      <div class="stat"><strong id="stat-template-count">14</strong><span>active email templates</span></div>
+      <div class="stat"><strong id="stat-template-count">16</strong><span>active email templates</span></div>
       <div class="stat"><strong id="stat-module-count">2</strong><span>notification parts</span></div>
       <div class="stat"><strong>v1.0</strong><span>21 July 2026</span></div>
       
@@ -562,8 +562,9 @@
       <nav id="sidebar-nav">
         <a href="#overview">Implementation contract</a>
         
-        <p class="nav-group-title">Part 1: Events &amp; Hosting (13)</p>
+        <p class="nav-group-title">Part 1: Events &amp; Hosting (14)</p>
         <a href="#notification-1" class="nav-item-link"><span class="nav-seq">1</span> User Onboarding</a>
+        <a href="#notification-1b" class="nav-item-link"><span class="nav-seq">1B</span> Incomplete Onboarding Reminder</a>
         <a href="#notification-2" class="nav-item-link"><span class="nav-seq">2</span> Bank Account Verified</a>
         <a href="#notification-3" class="nav-item-link"><span class="nav-seq">3</span> Bank Account Verification Failed</a>
         <a href="#notification-4" class="nav-item-link"><span class="nav-seq">4</span> Event Created (Host)</a>
@@ -577,7 +578,8 @@
         <a href="#notification-17" class="nav-item-link"><span class="nav-seq">17</span> Earnings Settled &amp; Withdrawal (Host)</a>
         <a href="#notification-18" class="nav-item-link"><span class="nav-seq">18</span> Weekly Discovery Notification (All)</a>
 
-        <p class="nav-group-title">Part 2: Networking (1)</p>
+        <p class="nav-group-title">Part 2: Networking (2)</p>
+        <a href="#notification-n1" class="nav-item-link"><span class="nav-seq">N1</span> Weekly AI Contact Digest</a>
         <a href="#notification-n2" class="nav-item-link"><span class="nav-seq">N2</span> Space Invitation (Invited Member)</a>
       </nav>
       <p class="sidebar-note">Search filters the notification entries in real-time. Use Copy Email Template to copy raw HTML source.</p>
@@ -606,7 +608,7 @@
             <h2>Part 1: Events &amp; Hosting Email Templates</h2>
             <p>Onboarding, bank account verification, event creation, ticket bookings, reminders, cancellations, and settlements.</p>
           </div>
-          <span class="count">13 templates</span>
+          <span class="count">14 templates</span>
         </div>
         
         <!-- NOTIFICATION 1 -->
@@ -627,6 +629,27 @@
           <div class="preview-wrap">
             <p class="preview-label">Exact body preview</p>
             <iframe class="template-iframe" src="../Welcome_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
+        
+        <!-- NOTIFICATION 1B -->
+        <article class="template-card" id="notification-1b" data-template="Onboarding_Incomplete_Reminder_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification 1B</p>
+            <div class="card-title-row">
+              <h3>Incomplete Onboarding Reminder</h3>
+              <a class="source-link" href="../Onboarding_Incomplete_Reminder_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">User with Incomplete Onboarding</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; Complete Profile in 30s</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{First Name}}</code><code>{{Completion_Percentage}}</code></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Onboarding_Incomplete_Reminder_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Onboarding_Incomplete_Reminder_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
           </div>
         </article>
         
@@ -890,8 +913,29 @@
             <h2>Part 2: Networking Email Templates</h2>
             <p>Space invitations and member onboarding notifications.</p>
           </div>
-          <span class="count">1 templates</span>
+          <span class="count">2 templates</span>
         </div>
+        
+        <!-- NOTIFICATION N1 -->
+        <article class="template-card" id="notification-n1" data-template="Weekly_AI_Contact_Digest_Template.html">
+          <div class="card-head">
+            <p class="card-kicker">Notification N1</p>
+            <div class="card-title-row">
+              <h3>Weekly AI Contact Digest</h3>
+              <a class="source-link" href="../Weekly_AI_Contact_Digest_Template.html" target="_blank">Open source HTML</a>
+            </div>
+            <div class="meta-grid">
+              <div class="meta"><span class="meta-label">Recipients</span><div class="meta-value">Active User with Contact Updates</div></div>
+              <div class="meta"><span class="meta-label">CTA</span><div class="meta-value">allbuddy &amp; Read full AI summary &amp;rarr; &amp; View All Contacts</div></div>
+              <div class="meta"><span class="meta-label">Runtime variables</span><div class="variables"><code>{{First Name}}</code><code>{{Contact 1 Name}}</code><code>{{Contact 1 Designation}}</code><code>{{Contact 1 Company}}</code><code>{{Contact 1 Updates Count}}</code><span class="more-vars" style="display:none;"><code>{{Contact 1 AI Summary}}</code><code>{{Contact 2 Name}}</code><code>{{Contact 2 Designation}}</code><code>{{Contact 2 Company}}</code><code>{{Contact 2 Updates Count}}</code><code>{{Contact 2 AI Summary}}</code><code>{{Contact 3 Name}}</code><code>{{Contact 3 Designation}}</code><code>{{Contact 3 Company}}</code><code>{{Contact 3 Updates Count}}</code><code>{{Contact 3 AI Summary}}</code></span> <button type="button" class="var-toggle-btn" data-count="11" onclick="window.toggleVars(this)">+11 more</button></div></div>
+              <div class="meta"><span class="meta-label">Source file</span><div class="meta-value">Weekly_AI_Contact_Digest_Template.html</div></div>
+            </div>
+          </div>
+          <div class="preview-wrap">
+            <p class="preview-label">Exact body preview</p>
+            <iframe class="template-iframe" src="../Weekly_AI_Contact_Digest_Template.html" style="width: 100%; height: 500px; border: none; display: block; margin: 0 auto;" title="Preview"></iframe>
+          </div>
+        </article>
         
         <!-- NOTIFICATION N2 -->
         <article class="template-card" id="notification-n2" data-template="Space_Invitation_Template.html">
